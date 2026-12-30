@@ -9278,6 +9278,51 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   decision;#267 reporter3/3 evidence;#2533/3 evidence;#258 no new
   request. No Shark-en device action.
 
+### 16:00 JST Dec30 patrol: no new activity; #273 static research
+
+- Scope15:30-16:00JST. Open issues3 (#258c2,#267c6,#273c1),
+  issuecomments9; only #273 own comment8212366044 in period, no new
+  external replies. PR#253c4/rev0/reviewcomments0/needs-info,
+  CLEAN/MERGEABLE unchanged. Latest Shark-en_2.6.13; CI c3b4fc6
+  android-build52695242367 success. #272/#271/#265 remain closed.
+- #273 own-side static follow-up: user supplied
+  boot_CPH2573_16.0.10.501.img, size201326592, SHA256
+  3398a76de46626ea72e19eaae7978f5aa3ec28eb96d1bfd80e5bae06e65b18f0.
+  Embedded Linux version reproduces release
+  6.1.141-android14-11-o-g9bf0b7a7c4cb. Built public
+  YuKongA/CVE-2026-98260 timer-extract in separate research folder
+  (not Shark): exit0, vulnerable YES, begin_new_exec ordering and
+  posix_cpu_timer_del pid_task NULL at +0x3dd944; task BTF0x12c0/
+  max0x16c0,selinux cred blob0,profile missing. Static only,not an
+  exploit success; no profile --add,no Shark change.
+- Public98260 support search: YuKongA README lists4 kernels,none
+  OP12; exact kernel code search7 files were kernel/device configs,
+  not exploit profiles; commit search0. TimerRoot has four6.1.141
+  profiles,but hashes differ(g43b5e9582321/g6ed3e67335d5/
+  g7598c3221214/gffc54a6d2287),none g9bf0b7a7c4cb. Oplus-Multi-Root
+  no match. Upstream Shark-Releases v2.6.35 APK
+  SHA25678ab80d704bd1caafce0af38e87877f3c83b010e9d9c4385b024ba1313cb2d7c
+  inspected: no6.1.141/g9bf strings,native libs include6.1.157 not
+  this OP12 build. No confirmed public98260 success for this kernel.
+- Real-device gate: only7T connected at check; OP12 not connected.
+  The OP12 was last observed on ColorOS17/6.1.157; testing6.1.141
+  needs fullA16 firmware rollback (boot.img alone insufficient),with
+  wipe/boot-failure risks. No flash/rollback/device test performed.
+  #273 requester wants to self-build; no private experiment source
+  promised. Next: OP12 connection and explicit rollback plan; public
+  target-side work is only static until then.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  run52508313126 success; no newer run,no dispatch.
+- Awesome rotation CVE-2026-80770: upstream=forksha
+  3723b01d73310740cb4fc3b071fbeb082f5b72be,commit2026-12-22T18:46:22Z
+  "61821: add gc3cd730ba182 target and bound raw trace reads";
+  identical,ahead0/behind0,openPR0/openissues0,no releases.
+  MPL-2.0,matches baseline,research/watch only/no adoption.
+- Waits: #273 reporter required device details/logs and any self-built
+  test result; #267 reporter3/3 evidence; PR#2533/3 evidence;#258
+  enhancement no newrequest.
+
 ### 00:00 JST Dec30 patrol: no new activity
 
 - Scope23:30-00:00JST. Open issues2 (#258c2,#267c6), issue comments8
