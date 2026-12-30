@@ -9458,6 +9458,71 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   shark-98260-op12-research/official-stable-2614/. OP12 at last check
   remained on boot77425981... with Next root active; stable APK installed.
 
+### 20:11 JST Dec30 patrol + hotfix: #275 FLOURITE warning gate, Shark-en 2.6.15
+
+- Scope 19:00-20:11 JST. At start open issues4 (#258,#267,#273,
+  new#275); one new issue#275 created2026-12-30T11:02:54Z by Megan-TA:
+  "Success report: Xiaomi 14 Pro (shennong) on HyperOS 4 — 3/3 clean-boot
+  success on CVE-2026-98260-6.1.157-flourite (untracked kernel collision,
+  no untested warning)". Exact kernel
+  g14047afecd8b-ab16012876, model23116PN5BC/device+product shennong,
+  Shark-en2.6.13/20613 official APK, KernelSU3.3.1 32680-5, Shizuku via
+  wired ADB, 3/3 fresh-boot successes (11714/11857/14185ms); run3
+  contained a transient init-log permission/warning but still
+  RESULT=SUCCESS, uid0, module live. No reporter request for support;
+  no evidence promotion.
+- Code review confirmed the gap: untestedProfile only listed kunzite,
+  non-V2562, and OP13R gf068. CVE61157_FLOURITE g14047 (verified only on
+  POCO M8 Pro5G EEA flourite_p_eea) and CVE61157_FLOURITE_308 g78a
+  (verified only on POCO M8 Pro5G global flourite_p_global) did not gate
+  other products. Added isUntestedFlouriteVariant(mapped): only exact
+  kernel + brandPOCO + matching validated product skips the
+  Untested device profile warning/confirmation; all other products now
+  warn. Covers xiaomi shennong, peridot, zorn, Redmi Note15Pro+ and
+  regional products; no profiles/runners/managers changed and no
+  untracked device promoted. Built local release with ALLOW_EXPERIMENTAL
+  false:2.6.15/20615, 38,708,082B sha
+  0ec9547ebe3971d5e591230696a67f5f451d070684eb4f8bee4a99ea9ed032c1.
+- Commit7297c296f935b79b4f54323742e166ff784274b6 updated MainActivity,
+  default2.6.15/20615, README/policy/release-notes, new badge.
+  Tag Shark-en_2.6.15 pushed. release run52737002186 success2m59s,
+  published2026-12-30T11:09:37Z, Latest/non-prerelease:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.15
+  android-build52736997634 success. Official APK46179010B SHA-256
+  65084eb78da249b18ac13aeb840ec412c0f20e6e44019f4a8d8f3d716c0a7b50
+  matches asset digest/SHA256SUMS; aapt2 20615/2.6.15; official v2 cert
+  6fdce1b1...9f36. DEX contains flourite_p_eea/global,
+  isUntestedFlouriteVariant, and6.1.141 release; stored under
+  shark-98260-op12-research/official-stable-2615/. No device test.
+- #275 labeled bug; comment8218943567 explains that warning gate fixed
+  and Xiaomi14Pro is not verified/no support; closed COMPLETED at
+  11:10:12Z. #273 comment8218946924:2.6.14 added exact OP12 6.1.141
+  profile with KSU3.3.1+Next3.4.2 verified, in stable2.6.15; source
+  experiments still unavailable, asks for official test log/no promise;
+  remains open needs-info, deadline reset to2027-01-01T11:10:19Z
+  (20:10:19JST). #267 remains needs-info/bug, deadline
+  2026-12-30T22:36:29Z (Dec31 07:36:29JST). #258 unchanged.
+- Final live: open issues3 (#258 c2,#267 c6,#273 c2) =10 open-issue
+  comments total; open PR#253 c4/rev0/reviewcomments0, needs-info,
+  MERGEABLE/CLEAN; no PR updates. Window activity: new issue1 (#275),
+  new normal comments2 (both owner), reviews0, reviewcomments0,
+  closed1 (#275 completed); no new external comments. Latest official
+  release2.6.15; Lock closed issues52737632699 success.
+- gbl_root_hawi: upstream main d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff
+  (Dec14, Read default Hawi startup entry), Release1.1.28/tag1.1.28
+  Dec14, openPR0. Fork main c135862b95d887492ba6b6fcb81ca51ea418195e,
+  compare ahead5/behind0; no dispatch. Latest scheduled Sync upstream
+  run52734797812 success (created2026-12-30T10:52:36Z, fork SHA unchanged).
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d, identical/ahead0/behind0,
+  commit2026-12-24T22:01:16Z "Fix documentation and profile comments
+  for6.18.21 targets"; no releases (latest404), upstream openPR0;
+  GPL-2.0, no new kernel/validation evidence, unchanged baseline/no adoption.
+- Only waits: #267 reporter3/3 new-boot evidence (preview20629 or stable
+  >=2.6.13), #273 reporter official test/log after2.6.14/15 notice,
+  PR#2533/3 evidence; #258 no new request. No further own-side issue
+  task; #275 warning-gate bug fixed and shipped.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
