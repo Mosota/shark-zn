@@ -9523,6 +9523,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   PR#2533/3 evidence; #258 no new request. No further own-side issue
   task; #275 warning-gate bug fixed and shipped.
 
+### 20:30 JST Dec30 own-side check: no new activity, waits only
+
+- Live check at 20:30 JST: main=origin
+  80f8e8c2438cbc7eabd1924a5611ba3dc5fd4051; android-build
+  52737792589 success. Latest release remains Shark-en_2.6.15
+  (Latest/non-prerelease, published 11:09:37Z); 2.6.14/13 remain older
+  stable. No open-issue comments or PR review comments created since
+  20:11 JST; no PR updates. Open issues3 (#258 c2,#267 c6,#273 c2),
+  total10 comments; openPR#253 c4/rev0/reviewcomments0,
+  MERGEABLE/CLEAN.
+- Rechecked possible follow-up work after the 2.6.15 FLOURITE warning-gate
+  hotfix: the release artifact is verified (official APK SHA-256
+  65084eb78da249b18ac13aeb840ec412c0f20e6e44019f4a8d8f3d716c0a7b50,
+  v2 cert,20615/2.6.15, gate strings present); no new reporter reply
+  after #275 closure. No code/doc/build follow-up is actionable without
+  new input.
+- Waits: #267 reporter's3/3 single-attempt evidence (preview20629 or
+  stable>=2.6.13; auto-close deadline 2026-12-31 07:36:29 JST);
+  #273 OP12 reporter official-build log after2.6.14/15 notice
+  (deadline2027-01-01 20:10:19JST); PR#253 author3/3 evidence (PR not
+  subject to48h auto-close); #258 no new request. No device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
