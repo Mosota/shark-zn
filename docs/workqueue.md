@@ -9338,6 +9338,27 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   reporter3/3 evidence;PR#2533/3 evidence;#258 no newrequest. No
   own-side Shark-en code task; no Shark-en device action.
 
+### 17:00 JST Dec30 patrol: no new activity
+
+- Scope16:00-17:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
+  comments9 total, openPR#253c4/rev0/reviewcomments0/needs-info;
+  no new comments/updates/closes. PR CLEAN/MERGEABLE. Latest
+  Shark-en_2.6.13; CI docse9841b5 android-build52703487758 success,
+  prior1569074/52699277592 success. #273 remains open needs-info,no
+  reporter reply. Owner's stop instruction for Flasher_Builder
+  OP12 work remains in force;not touched.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  run52508313126 success; no newer run,no dispatch.
+- Awesome rotation CVE-2026-64366: upstream=forksha
+  8e31de08c716c565e64bd33e8e963a8070aaa073,commit2026-12-22T18:46:13Z
+  "61821: add gc3cd730ba182 profile and drain stale trace before
+  calibration"; identical,ahead0/behind0,openPR0/openissues0,no
+  releases. MPL-2.0,matches baseline,research/watch only/no adoption.
+- Only waits: #273 reporter data/logs and test-build decision;#267
+  reporter3/3 evidence;PR#2533/3 evidence;#258 no newrequest. No
+  own-side Shark-en code task; no Shark-en device action.
+
 ### 00:00 JST Dec30 patrol: no new activity
 
 - Scope23:30-00:00JST. Open issues2 (#258c2,#267c6), issue comments8
