@@ -10072,6 +10072,25 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   2027-01-02 07:01:16 JST; PR#253 author3/3 (not auto-closed); #258
   no new request. No other own-side task.
 
+### 07:30 JST Dec31 own-side: #267 48h deadline reached and closed not planned
+
+- At07:30 JST live: open issues3 (#276 c3,#267 c6,#258 c2), total11
+  comments; PR#253 c4/rev0/reviewcomments0, MERGEABLE/CLEAN. Latest
+  release Shark-en_2.6.16 unchanged; main=origin
+  9e82409921027e2c83b8c0ae9595102714dd9702, android-build
+  52849821577 success. No new comments since07:00.
+- #267 last comment was2026-12-28T22:36:29Z, so the48h needs-info
+  deadline was2026-12-30T22:36:29Z. Waited until07:36:39JST and
+  rechecked: still 6 comments and updatedAt unchanged, no new evidence.
+  Closed per policy: short English comment8236821992 ("Closing as not
+  planned:48 hours... no requested3/3 new-boot evidence..."), added
+  wontfix, removed needs-info, state CLOSED/NOT_PLANNED at22:36:47Z.
+  Current open issues2 (#276 c3,#258 c2), total5 open-issue comments.
+  PR#253 unchanged/MERGEABLE. Lock closed issues52854439953 queued.
+- Waits remaining: #276 backend/root-state/full-log reply, deadline
+  2027-01-02 07:01:16 JST; PR#253 author3/3 evidence (not subject to
+  48h auto-close); #258 no new request. No device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
