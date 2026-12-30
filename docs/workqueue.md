@@ -9060,6 +9060,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   PR#2533/3 evidence;#258 enhancement no newrequest. No own-side code
   task; no device action.
 
+### 10:00 JST Dec30 patrol: new Lenovo #272 closed not planned
+
+- Scope09:30-10:00JST. New issue#272 created2026-12-30T00:56:46Z:
+  "[Kernel Support] Lenovo Legion Y700 (TB322FC) -
+  6.6.139-android15-8-g5d4cdf2ffe45-ab16023396-4k", author Huna-maker.
+  Body: Lenovo Legion Y700 TB322FC, ZUXOS2.5.10.038, Android17,
+  security2026-11-05, exact kernel above, Unsupported device/kernel,
+  attached chillets-lab-logs-20261230-085245.zip. No labels/comments
+  before triage. New device family→new-device policy; attachment not
+  validated. Posted one short English policy comment8205503401, added
+  wontfix, closed NOT_PLANNED at2026-12-30T01:00:29Z. No support.
+- Final open issues2 (#258c2,#267c6), open-issue comments8. PR#253c4/
+  rev0/reviewcomments0/needs-info unchanged; mergeability raw UNKNOWN,
+  no content change. New external comments0 (own#272 comment1);
+  closes1#272. #271/#265 remain closed not planned.
+- Latest Shark-en_2.6.13; CI docs8544919 android-build52646291474
+  success; Device request dedupe52650224232 skipped; Lock closed issues
+  52650745197 queued at check. Earlier54000de/52641757676 success.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  run52508313126 success; no newer run,no dispatch.
+- Awesome rotation CVE-2026-97935: upstream=forksha
+  e42795d4682428426a4003445f7d36231026a26d,commit2026-12-24T22:01:16Z
+  "Fix documentation and profile comments for 6.18.21 targets";
+  identical,ahead0/behind0,openPR0/openissues0,no releases.
+  GPL-2.0-only/P2 research/possible fallback unchanged,no adoption.
+- Only waits: #267 reporter3/3 evidence(preview20629 orstable2.6.13),
+  PR#2533/3 evidence;#258 enhancement no newrequest. No own-side code
+  task; no device action.
+
 ### 00:00 JST Dec30 patrol: no new activity
 
 - Scope23:30-00:00JST. Open issues2 (#258c2,#267c6), issue comments8
