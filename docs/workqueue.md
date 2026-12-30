@@ -9418,6 +9418,27 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   3/3 evidence;#273 reporter data/logs and test-build decision;PR#253
   3/3 evidence;#258 no newrequest. No own-side Shark-en code task.
 
+### 19:00 JST Dec30 patrol: no new activity
+
+- Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
+  comments9 total, openPR#253c4/rev0/reviewcomments0/needs-info;
+  no new external comments/updates/closes (only own #274 closure
+  comment09:30:30Z already recorded). PR CLEAN/MERGEABLE. Latest
+  Shark-en_2.6.13; CI docs69a6912 android-build52721694707 success;
+  Lock closed issues52721651411 success. #274 remains closed.
+- gbl_root_hawi unchanged: upstreammaind9a0f4b4...,release1.1.28,
+  openPR0;forkmainc135862...ahead5 behind0. Latest scheduled Sync
+  run52508313126 success; no newer run,no dispatch.
+- Awesome rotation CVE-2026-80521: upstream=forksha
+  769eb8d16f2ca02220d78a65644235ff46f591ec,commit2026-12-16T05:04:46Z
+  "Merge pull request #1 from Aoki-Shinshi/adapt-6.18.21-clean-lkm";
+  identical,ahead0/behind0,openPR0/openissues0,no releases.
+  GPL-2.0-only,matches baseline,research/watch only/no adoption.
+- Only waits: #267 reporter3/3 evidence(preview20629 orstable2.6.13),
+  #273 reporter data/logs and test-build decision, PR#2533/3 evidence;
+  #258 no newrequest. Flasher_Builder remains stopped per owner. No
+  own-side Shark-en code task; no device action.
+
 ### 00:00 JST Dec30 patrol: no new activity
 
 - Scope23:30-00:00JST. Open issues2 (#258c2,#267c6), issue comments8
