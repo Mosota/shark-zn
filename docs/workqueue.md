@@ -9981,6 +9981,31 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   GPL-2.0, baseline unchanged, research/watch only, no code adoption
   or device action.
 
+### 06:30 JST Dec31 own-side: new #276 iQOO 15R wake-delay bug needs-info
+
+- Live check at06:30 JST: main=origin
+  f6844e87be4c2a6127a3977b9243e4d976e02af1; android-build
+  52838975619 success; latest release Shark-en_2.6.15. New issue #276
+  created2026-12-30T21:28:14Z by Neeweex:
+  "~1.6s screen wake-up delay after temp root on iQOO 15R (Kernel
+  6.12.58 / OriginOS)". Body reports KernelSU Next via Shark-en,
+  ~1.5-1.6s delay every wake, dmesg excerpt around vivo_ts/goodix and
+  vfcs-reserved-block error=-13; no comments before triage.
+- This is a bug report, not a new-device support request; not closed.
+  Triage: iQOO15R is not a Shark-en verified device family (support not
+  promised/own risk), and required fields are missing: exact full
+  uname -r (only6.12.58), model/device/fingerprint, Shark-en
+  versionName/versionCode/APK SHA, exact manager version/backend,
+  complete START-through-RESULT clean-boot log, boot ID/uptime/reboot
+  method, and no-root baseline. Added bug + needs-info; comment
+  8235257448 asks for the missing data and states no fix/ETA promise.
+  Issue remains open. Last-comment deadline = 2027-01-02 06:30:25 JST.
+- After triage: open issues4 (#258 c2,#267 c6,#273 c2,#276 c1), total11
+  open-issue comments. PR#253 c4/rev0/reviewcomments0 unchanged. Other
+  waits: #267 deadline2026-12-31 07:36:29JST; #273 deadline
+  2027-01-01 20:10:19JST; PR#253 author3/3 evidence. No device action;
+  no own-side code/build task.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
