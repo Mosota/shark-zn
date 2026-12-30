@@ -73,7 +73,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.15.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.16.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -120,16 +120,26 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.15)
+## Current stable (2.6.16)
 
-`Shark-en_2.6.15` is the current stable release. Verified devices and exact
+`Shark-en_2.6.16` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-verified are stable. Shark-en 2.6.15 fixes the missing Untested device
-profile warning on unverified devices that share the two FLOURITE kernel
-releases, and retains the OnePlus 12 CPH2573 Android 16
-`CPH2573_16.0.10.501(EX01)` profile with both KernelSU and KernelSU Next
-verified plus all earlier fixes.
+verified are stable. Shark-en 2.6.16 adds the Untested device profile
+warning gate for other OnePlus 12 variants sharing the new 6.1.141 kernel,
+and retains the 2.6.15 FLOURITE warning fix, the OnePlus 12 CPH2573 Android
+16 `CPH2573_16.0.10.501(EX01)` profile with both KernelSU and KernelSU Next
+verified, and all earlier fixes.
 
+- **Untested-device warning fix — OnePlus 12 variants on the 6.1.141
+  kernel**: verification applies only to the exact CPH2573 / OP595DL1 /
+  CPH2573IN configuration. Since 2.6.16 other models or products sharing
+  `6.1.141-android14-11-o-g9bf0b7a7c4cb` (for example CPH2583 in
+  [#273](https://github.com/kpgc10kai/Shark-en/issues/273)) receive the
+  Untested device profile warning and confirmation. The reporter's single
+  success with FinaSU 1.8.3 + Shizuku does not add that variant to the
+  verified table; it remains an untracked device collision at the user's
+  own risk, and FinaSU remains an untested manager for this profile.
+  Profiles, native runners and manager choices are unchanged.
 - **Untested-device warning fix — FLOURITE kernel collisions**: for
   `6.1.157-android14-11-g14047afecd8b-ab16012876`
   (`CVE61157_FLOURITE`) and
@@ -214,11 +224,11 @@ verified plus all earlier fixes.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.15>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.16>
 
-Stable 2.6.15 uses versionCode **20615**. Normal stable 2.6.14 and 2.6.13
-install update in place. If you have a test build with versionCode 20615
-or higher, uninstall it before installing 2.6.15.
+Stable 2.6.16 uses versionCode **20616**. Normal stable 2.6.15 and earlier
+install update in place. If you have a test build with versionCode 20616
+or higher, uninstall it before installing 2.6.16.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
@@ -237,7 +247,7 @@ kernel releases remain unsupported.
 | Brand | Device | System | Full kernel version |
 | --- | --- | --- | --- |
 | OnePlus | OnePlus 12 (CPH2573) | ColorOS 17 | `6.1.157-android14-11-o-g3d5d51510424` — 3/3 clean-boot verified ([notes](ports/op12-61157/README.md)); BakaSU manager option added in 2.6.5 (3/3 app-UI, base CVE61157 variant)<br>`6.1.157-android14-11-o-g8d67660c4543` (17.0.2.300) — **4/4 clean-boot verified with KernelSU 3.3.1 + Shizuku-Next 14.0.47-next; KernelSU recommended**. **SukiSU Nova v3.0.0 (35000-6) + Shizuku-Next verified 3/3 new-boot runs on test build 20628** (one full power-cycle + two adb reboots; [#254](https://github.com/kpgc10kai/Shark-en/issues/254), [notes](docs/op12-61157-nova-ksud-candidate.md)). BakaSU not validated on this kernel (5/9; not recommended) ([notes](docs/op12-17.0.2.300-profile-candidate.md)) |
-| OnePlus | OnePlus 12 (CPH2573) | Android 16 / `CPH2573_16.0.10.501(EX01)` | `6.1.141-android14-11-o-g9bf0b7a7c4cb` — **verified with KernelSU v3.3.1 (3/3 fresh boots) and KernelSU Next v3.4.2 (6 consecutive successes; 8/10 cumulative, including two disclosed failures)** ([evidence](docs/op12-16.0.10.501-6141-stable.md)) |
+| OnePlus | OnePlus 12 (CPH2573) | Android 16 / `CPH2573_16.0.10.501(EX01)` | `6.1.141-android14-11-o-g9bf0b7a7c4cb` — **verified on CPH2573/OP595DL1/CPH2573IN with KernelSU v3.3.1 (3/3 fresh boots) and KernelSU Next v3.4.2 (6 consecutive successes; 8/10 cumulative, including two disclosed failures)**; other variants sharing this kernel (e.g. CPH2583) receive the Untested device warning ([evidence](docs/op12-16.0.10.501-6141-stable.md)) |
 | OnePlus | OnePlus 12 (PJD110, CN) | ColorOS 17 | `6.1.157-android14-11-o-ge6e1b4945763` — same profile as CPH2573; all derived offsets/sites/symbols match; mapped in 2.5.25, 3/3 pending |
 | OnePlus | OnePlus 12 (CPH2581 GLO) | Android 16 / `CPH2581_16.0.3.500(EX01)` | `6.1.118-android14-11-o-g64180ab070e5` — **verified 3/3, stable** with KernelSU Next v3.4.2 (33355-5) + Shizuku on test build 20620; fresh late-load, uid0, module resident, Working/LKM. KernelSU Next is the only verified manager ([evidence](docs/op12-16.0.3.500-61118-candidate.md)) |
 | OnePlus | OnePlus 12 (CPH2581 EU) | Android 16 / `CPH2581_16.0.1.300(EX01)` | `6.1.118-android14-11-o-gac2e718ebee6` — **verified 3/3, stable** with KernelSU Next v3.4.2 (33355-5) + Shizuku on test build 20626; fresh late-load, uid0, module resident, Working/LKM. KernelSU Next is the only verified manager; cold boot requires full power off/on ([evidence](docs/op12-16.0.1.300-61118-eu-candidate.md), [#269](https://github.com/kpgc10kai/Shark-en/issues/269)) |

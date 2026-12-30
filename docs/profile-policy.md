@@ -1,11 +1,14 @@
 # Profile-based access and self-risk policy
 
-Updated: 2026-12-30. The device-profile policy is included since Shark-en
+Updated: 2026-12-31. The device-profile policy is included since Shark-en
 2.6.7; the corrected manager-aware policy is included in Shark-en 2.6.9
 (2.6.8 exposed manager choices that its old variant libs did not honor).
-Shark-en 2.6.15 fixes the Untested device profile warning for non-verified
-devices sharing the two FLOURITE kernels; only the validated POCO M8 Pro 5G
-products are exempt. Shark-en 2.6.14 added OnePlus 12 CPH2573 Android 16 build
+Shark-en 2.6.16 adds the Untested device profile warning for other
+OnePlus 12 variants sharing the 6.1.141 kernel; only the validated
+CPH2573/OP595DL1/CPH2573IN configuration is exempt. It retains Shark-en
+2.6.15's Untested device warning fix for non-verified devices sharing the
+two FLOURITE kernels (only the validated POCO M8 Pro 5G products are
+exempt). Shark-en 2.6.14 added OnePlus 12 CPH2573 Android 16 build
 `CPH2573_16.0.10.501(EX01)` on kernel
 `6.1.141-android14-11-o-g9bf0b7a7c4cb`, verified with KernelSU v3.3.1 and
 KernelSU Next v3.4.2. It retains the Shark-en 2.6.13 K61269 post-success
@@ -76,7 +79,7 @@ Home shows **Untested manager**, One-click root requires an explicit risk
 confirmation, and auto-root-on-boot is skipped. The user proceeds at their
 own risk; no support is promised.
 
-Selectable sets in Shark-en 2.6.15:
+Selectable sets in Shark-en 2.6.16:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
   selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU.
@@ -127,7 +130,10 @@ Selectable sets in Shark-en 2.6.15:
   The full ten-attempt dataset is 8/10 (two disclosed failures: one reboot
   during fake-cred and one fake-euid burst-miss timeout); the owner
   accepted that aggregate and both managers are verified for this exact
-  kernel. The other five real managers remain selectable with the
+  kernel, on the exact CPH2573/OP595DL1/CPH2573IN configuration only.
+  Since Shark-en 2.6.16 other models or products sharing this kernel
+  (for example CPH2583 in #273) receive the Untested device profile
+  warning and confirmation. The other five real managers remain selectable with the
   untested warning and confirmation. Fresh installs default to KernelSU;
   SUSFS is disabled. Reboot before any retry after a failed attempt.
   Evidence: `docs/op12-16.0.10.501-6141-stable.md`.

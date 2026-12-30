@@ -8,6 +8,39 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.16
+
+Shark-en 2.6.16 fixes the missing **Untested device profile** warning on
+other OnePlus 12 variants that share the new 6.1.141 kernel. It retains the
+2.6.15 FLOURITE warning fix, the verified CPH2573 6.1.141 profile and all
+earlier fixes.
+
+### Fixed: untracked OnePlus 12 variants on kernel 6.1.141 skipped the warning
+
+- The new profile is verified only on the exact CPH2573 / OP595DL1 /
+  CPH2573IN configuration. Other models or products that share
+  `6.1.141-android14-11-o-g9bf0b7a7c4cb` now receive the Untested device
+  profile warning and confirmation. This follows a user report in
+  [#273](https://github.com/kpgc10kai/Shark-en/issues/273) from CPH2583
+  (Shark-en 2.6.15, FinaSU 1.8.3, Shizuku; one RESULT=SUCCESS in 7195ms).
+- CPH2583 is not added to the verified table. That report is a single
+  untracked-device/all-manager success at the user's own risk; FinaSU 1.8.3
+  remains an untested manager for this profile. Only KernelSU v3.3.1 and
+  KernelSU Next v3.4.2 are verified managers.
+- This warning-gate change does not alter profiles, native runners, manager
+  choices, or successful behavior on the verified CPH2573IN target.
+- One attempt per fresh boot remains required. Reboot before any retry
+  after a failure.
+
+### Upgrade
+
+- Stable 2.6.16 uses versionCode **20616**. Normal stable 2.6.15 and earlier
+  install update in place. If a test build with versionCode 20616 or higher
+  is installed, uninstall it before installing 2.6.16.
+- All 2.6.15 changes remain, including the Untested device warning gate
+  for both FLOURITE kernels (non-verified products; exact POCO products
+  exempt).
+
 ## What's new in 2.6.15
 
 Shark-en 2.6.15 fixes the missing **Untested device profile** warning on

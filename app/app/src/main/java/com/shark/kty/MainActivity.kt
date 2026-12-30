@@ -510,6 +510,7 @@ class MainActivity : ComponentActivity() {
         untestedProfile = mapped != ExploitKind.UNSUPPORTED &&
             (isUntestedKunziteVariant() ||
                 isUntestedFlouriteVariant(mapped) ||
+                isUntestedOp12Cve61141Variant(mapped) ||
                 (mapped == ExploitKind.V2562 && !isV2562Device()) ||
                 (mapped == ExploitKind.CVE61157 &&
                     kernelVersion == "6.1.157-android14-11-o-gf068d80bf43b"))
@@ -3279,6 +3280,22 @@ class MainActivity : ComponentActivity() {
         }
         return !(Build.BRAND.equals("POCO", ignoreCase = true) &&
             Build.PRODUCT.equals(verifiedProduct, ignoreCase = true))
+    }
+
+    /**
+     * The 6.1.141 OP12 profile was verified only on CPH2573IN.
+     * Other variants sharing the exact kernel (for example CPH2583 in #273)
+     * stay selectable under the profile-based self-risk policy but require
+     * the Untested device profile warning and confirmation.
+     */
+    private fun isUntestedOp12Cve61141Variant(mapped: ExploitKind): Boolean {
+        if (mapped != ExploitKind.CVE61141_OP12)
+            return false
+        val verifiedDevice =
+            Build.MODEL.equals("CPH2573", ignoreCase = true) &&
+                Build.DEVICE.equals("OP595DL1", ignoreCase = true) &&
+                Build.PRODUCT.equals("CPH2573IN", ignoreCase = true)
+        return !verifiedDevice
     }
 
     /** The CVE61157 native runners currently take a fixed "ksu" argument. */
