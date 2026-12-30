@@ -9545,6 +9545,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   (deadline2027-01-01 20:10:19JST); PR#253 author3/3 evidence (PR not
   subject to48h auto-close); #258 no new request. No device action.
 
+### 21:00 JST Dec30 patrol: no new activity
+
+- Scope 20:11-21:00 JST. Open issues3 (#258 c2,#267 c6,#273 c2),
+  open-issue normal comments10 total; open PR#253 c4/rev0/
+  reviewcomments0, needs-info, MERGEABLE/CLEAN. No new comments,
+  reviews, review comments, issues, PR updates, or closes since20:11;
+  full open-issue bodies/comments re-read via fresh JSON and byte-hashes
+  unchanged. No correction needed to own comments.
+- #258/#267/#273 remain waiting; #267's 48h deadline is
+  2026-12-31 07:36:29 JST, #273's is 2027-01-01 20:10:19 JST, and PR#253
+  is excluded from48h auto-close. Latest release remains Shark-en_2.6.15
+  (Latest/non-prerelease); main=origin
+  a756e6f11d1053376455264a60e731d4bcb7ae78; android-build
+  52740850862 success. No new own-side code/build task.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release/tag1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0,
+  no dispatch. Latest scheduled Sync upstream run52734797812 success,
+  fork SHA unchanged.
+- Awesome rotation CVE-2026-80770: upstream=fork main
+  3723b01d73310740cb4fc3b071fbeb082f5b72be, identical/ahead0/behind0,
+  commit2026-12-22T18:46:22Z "61821: add gc3cd730ba182 target and bound
+  raw trace reads"; no releases (latest404), upstream openPR0;
+  MPL-2.0 (file-level obligations remain), baseline unchanged, no update
+  requiring reassessment, research/watch only without code adoption.
+- Waits only: #267 reporter3/3 single-attempt evidence (preview20629 or
+  stable>=2.6.13), #273 OP12 reporter official-build log after2.6.14/15
+  notice, PR#253 author3/3 evidence; #258 no new request. No device
+  action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
