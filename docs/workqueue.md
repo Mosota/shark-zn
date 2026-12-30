@@ -9251,6 +9251,33 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   PR#2533/3 evidence;#258 enhancement no newrequest. No own-side code
   task; no device action.
 
+### 15:30 JST Dec30 own-side: #273 answered, source unavailable
+
+- Scope15:00-15:30JST. New issue#273 created2026-12-30T06:29:38Z by
+  iamkroot: "Need `experiments/ic-timer-lpe` to rebuild the runner".
+  They say they are trying to add OP12 at kernel6.1.141, not a prebuilt
+  runner, and an LLM says experiments/ic-timer-lpe was untracked.
+  Verified `experiments/ic-timer-lpe` exists only untracked locally;
+  git ls-files experiments is empty, no tree in history, 84b821e not
+  a valid local object. Prior docs record its baseline rebuild does
+  not match shipped runner hash. It cannot be supplied as public
+  builder source / reproducible baseline.
+- Replied comment8212366044 at06:30:41Z: checkout unavailable; for an
+  unmapped kernel on OP12 (original-five families) a dedicated test
+  build may be considered only with exact full uname -r, model/device/
+  full build fingerprint, Shark-en versionName/versionCode, manager/
+  backend, complete single-attempt clean-boot log; no support/success/
+  ETA promise. Added needs-info,left open (not a new-device request and
+  not closed). Needs-info deadline Jan1 15:30:41JST.
+- After reply open issues3 (#258c2,#267c6,#273c1), issue comments9;
+  PR#253c4/rev0/reviewcomments0/needs-info/CLEAN-MERGEABLE unchanged.
+  Latest Shark-en_2.6.13; CI docs81ee797 android-build52691092478
+  success; Device request dedupe52695058110 skipped. #272/#271/#265
+  remain closed not planned.
+- Only waits: #273 reporter required details/logs and testable build
+  decision;#267 reporter3/3 evidence;#2533/3 evidence;#258 no new
+  request. No Shark-en device action.
+
 ### 00:00 JST Dec30 patrol: no new activity
 
 - Scope23:30-00:00JST. Open issues2 (#258c2,#267c6), issue comments8
