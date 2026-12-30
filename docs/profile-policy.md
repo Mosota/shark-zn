@@ -1,12 +1,14 @@
 # Profile-based access and self-risk policy
 
-Updated: 2026-12-29. The device-profile policy is included since Shark-en
+Updated: 2026-12-30. The device-profile policy is included since Shark-en
 2.6.7; the corrected manager-aware policy is included in Shark-en 2.6.9
 (2.6.8 exposed manager choices that its old variant libs did not honor).
-Shark-en 2.6.13 fixes K61269 post-success trace-buffer cleanup for
-6.12.69 kernels. Shark-en 2.6.12 added SukiSU Nova verification for the
-exact OnePlus 12 CPH2573 kernel
-`6.1.157-android14-11-o-g8d67660c4543`; both retain the verified CPH2581
+Shark-en 2.6.14 adds OnePlus 12 CPH2573 Android 16 build
+`CPH2573_16.0.10.501(EX01)` on kernel
+`6.1.141-android14-11-o-g9bf0b7a7c4cb`, verified with KernelSU v3.3.1 and
+KernelSU Next v3.4.2. It retains the Shark-en 2.6.13 K61269 post-success
+trace-buffer cleanup fix, SukiSU Nova verification for the exact OnePlus 12
+CPH2573 kernel `6.1.157-android14-11-o-g8d67660c4543`, the verified CPH2581
 EU/GLO profiles and the manager-aware fixes.
 
 Shark-en matches the **exact full kernel release** (`uname -r`) to a known
@@ -62,7 +64,7 @@ Home shows **Untested manager**, One-click root requires an explicit risk
 confirmation, and auto-root-on-boot is skipped. The user proceeds at their
 own risk; no support is promised.
 
-Selectable sets in Shark-en 2.6.13:
+Selectable sets in Shark-en 2.6.14:
 
 - generic OnePlus 12 `CVE61157`: verified KernelSU, FinaSU, BakaSU; untested
   selectable additions are KernelSU Next, SukiSU Ultra, SukiSU Nova, YukiSU.
@@ -103,6 +105,20 @@ Selectable sets in Shark-en 2.6.13:
   and confirmation. Fresh installs default to KernelSU Next; SUSFS is
   disabled for this profile. A warm reboot from the power menu is not a
   cold boot: fully power off, then power on, and use one attempt per boot.
+- OnePlus 12 CPH2573 Android 16 / `CPH2573_16.0.10.501(EX01)`, kernel
+  `6.1.141-android14-11-o-g9bf0b7a7c4cb` (`CVE61141_OP12`): **verified
+  with KernelSU v3.3.1 (32680-5) and KernelSU Next v3.4.2 (33355-5)**.
+  KernelSU completed 3/3 fresh-boot successes, one attempt per boot
+  (6285 / 6144 / 6122ms; uid0, `u:r:ksu:s0`, Enforcing, module Live).
+  KernelSU Next's original three-run series was 2/3; after the failures
+  were cleared by reboot, the final six attempts were all successful.
+  The full ten-attempt dataset is 8/10 (two disclosed failures: one reboot
+  during fake-cred and one fake-euid burst-miss timeout); the owner
+  accepted that aggregate and both managers are verified for this exact
+  kernel. The other five real managers remain selectable with the
+  untested warning and confirmation. Fresh installs default to KernelSU;
+  SUSFS is disabled. Reboot before any retry after a failed attempt.
+  Evidence: `docs/op12-16.0.10.501-6141-stable.md`.
 
 `Dynamic Switching` is not a normal manager; it uses the universal KernelSU
 LKM and remains restricted to supported kernels. Profiles that already

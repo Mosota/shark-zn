@@ -2972,6 +2972,7 @@ class MainActivity : ComponentActivity() {
                     )
                     ExploitKind.CVE61118_OP12 -> arrayOf("$nativeDir/libk61118.so", "ksu")
                     ExploitKind.CVE61118_OP12_EU -> arrayOf("$nativeDir/libk61118eu.so", "ksu")
+                    ExploitKind.CVE61141_OP12 -> arrayOf("$nativeDir/libk61141.so", "ksu")
                     ExploitKind.CVE61157_K80 -> arrayOf(managerAwareRunner(nativeDir, "libk61157k80.so", "libk61157k80_mgr.so"), "ksu")
                     ExploitKind.CVE61157_ACE5 -> arrayOf(managerAwareRunner(nativeDir, "libkace5.so", "libkace5_mgr.so"), "ksu")
                     ExploitKind.CVE61157_FLOURITE -> arrayOf(managerAwareRunner(nativeDir, "libflourite.so", "libflourite_mgr.so"), "ksu")
@@ -3108,7 +3109,7 @@ class MainActivity : ComponentActivity() {
             "PYB110_FILES_DIR=${filesDir.absolutePath}",
             "PYB110_SUSFS_KO=$susfsKo",
             "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so",
-        ) + if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61118_OP12 || exploit == ExploitKind.CVE61118_OP12_EU || exploit == ExploitKind.CVE61157_K80 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) arrayOf("PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh ${initialManager.pkg}") else emptyArray()
+        ) + if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61118_OP12 || exploit == ExploitKind.CVE61118_OP12_EU || exploit == ExploitKind.CVE61141_OP12 || exploit == ExploitKind.CVE61157_K80 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) arrayOf("PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh ${initialManager.pkg}") else emptyArray()
         val p = PrivService.newProcess(cmd, env, dir)
         val out = p.getInputStream()
         val err = p.getErrorStream()
@@ -3192,6 +3193,7 @@ class MainActivity : ComponentActivity() {
         CVE61157_OP12G00D("CVE-2026-98260-6.1.157-OP12-g00d"),
         CVE61118_OP12("CVE-2026-98260-6.1.118-OP12"),
         CVE61118_OP12_EU("CVE-2026-98260-6.1.118-OP12-EU"),
+        CVE61141_OP12("CVE-2026-98260-6.1.141-OP12"),
         UNSUPPORTED("Unsupported device")
     }
 
@@ -3283,6 +3285,7 @@ class MainActivity : ComponentActivity() {
         !isGateKernel() && exploit != ExploitKind.CVE66118 &&
             exploit != ExploitKind.CVE61118_OP12 &&
             exploit != ExploitKind.CVE61118_OP12_EU &&
+            exploit != ExploitKind.CVE61141_OP12 &&
             exploit != ExploitKind.V2562 &&
             exploit != ExploitKind.CPH2841 &&
             exploit != ExploitKind.CVE99491_X300PRO &&
@@ -3306,6 +3309,12 @@ class MainActivity : ComponentActivity() {
             // 18:23:03), each with fresh late-load and a Working manager.
             // Other managers remain untested warning-only choices.
             exploit == ExploitKind.CVE61118_OP12_EU -> listOf(ManagerKind.NEXT)
+            // OnePlus 12 CPH2573 Android 16 .501 (6.1.141): owner accepted
+            // KernelSU 3/3 fresh boots plus KernelSU Next at 8/10 cumulative
+            // (six consecutive successes at the end). These two managers are
+            // verified; the remaining real managers keep the warning.
+            exploit == ExploitKind.CVE61141_OP12 ->
+                listOf(ManagerKind.KERNELSU, ManagerKind.NEXT)
             // CPH2841: KernelSU is the default; Next has a successful
             // test record through the same stock late-load path.
             exploit == ExploitKind.CPH2841 ->
@@ -3358,7 +3367,7 @@ class MainActivity : ComponentActivity() {
      * the other real managers stay selectable with the untested warning.
      */
     private fun managerChoices(): List<ManagerKind> = when {
-        isCve61157Family() || exploit == ExploitKind.CVE61118_OP12 || exploit == ExploitKind.CVE61118_OP12_EU ->
+        isCve61157Family() || exploit == ExploitKind.CVE61118_OP12 || exploit == ExploitKind.CVE61118_OP12_EU || exploit == ExploitKind.CVE61141_OP12 ->
             ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         else -> verifiedManagerChoices()
     }
@@ -3422,6 +3431,8 @@ class MainActivity : ComponentActivity() {
             "6.1.118-android14-11-o-g64180ab070e5" to ExploitKind.CVE61118_OP12,
             // OnePlus 12 CPH2581 EU, CPH2581_16.0.1.300(EX01).
             "6.1.118-android14-11-o-gac2e718ebee6" to ExploitKind.CVE61118_OP12_EU,
+            // OnePlus 12 CPH2573 Android 16 / CPH2573_16.0.10.501(EX01).
+            "6.1.141-android14-11-o-g9bf0b7a7c4cb" to ExploitKind.CVE61141_OP12,
             "6.1.157-android14-11-o-g3d5d51510424" to ExploitKind.CVE61157,
             "6.1.157-android14-11-o-ge6e1b4945763" to ExploitKind.CVE61157,
             // CPH2573_17.0.2.300: exact generic k61157 (OP12) timer profile.

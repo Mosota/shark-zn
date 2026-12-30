@@ -8,6 +8,57 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.14
+
+Shark-en 2.6.14 adds a stable profile for OnePlus 12 CPH2573 on Android 16
+build `CPH2573_16.0.10.501(EX01)`, kernel
+`6.1.141-android14-11-o-g9bf0b7a7c4cb`, with **KernelSU v3.3.1** and
+**KernelSU Next v3.4.2** verified. It retains all 2.6.13 fixes and the
+previously verified profiles.
+
+### New stable profile: OnePlus 12 CPH2573, kernel 6.1.141
+
+- Device/build: CPH2573IN / OP595DL1, Android 16,
+  `CPH2573_16.0.10.501(EX01)`.
+- Exact kernel: `6.1.141-android14-11-o-g9bf0b7a7c4cb`.
+- New profile `CVE61141_OP12` and runner `libk61141.so`, derived from the
+  stock boot image (boot SHA-256
+  `3398a76de46626ea72e19eaae7978f5aa3ec28eb96d1bfd80e5bae06e65b18f0`).
+- **KernelSU v3.3.1 (32680-5) + Shizuku-Next 14.0.47-next**: three
+  consecutive fresh-boot successes, one attempt per boot, at
+  19:24:10 / 19:27:18 / 19:28:32 JST. Durations 6285 / 6144 / 6122ms.
+  All reached `late-load rc=0`, uid0 with context `u:r:ksu:s0`, SELinux
+  Enforcing, and a Live `kernelsu` module. Manager showed Working
+  [Jailbreak mode] / LKM / v3.3.1 (32680-5).
+- **KernelSU Next v3.4.2 (33355-5) + Shizuku-Next 14.0.47-next**: the
+  complete ten-attempt dataset is **8 successes / 10 attempts**.
+  The original 3-run series was 2/3: attempt 1 rebooted during fake-cred
+  before manager handoff, and after two successes attempt 3 missed the
+  fake_euid burst and held a zombie until its 120.28s timeout. After a
+  cleanup reboot, the final six attempts were **6/6 consecutive successes**
+  (7488 / 6527 / 7356 / 6962 / 6600 / 6696ms). All eight successes ended
+  with uid0 / `u:r:ksu:s0` / Enforcing / Live `kernelsu` module; the
+  manager showed Working / LKM (GKI2) / v3.4.2 (33355-5).
+  The owner accepted the aggregate 8/10 result and both KernelSU and
+  KernelSU Next are verified for this exact kernel.
+- The other five real managers remain selectable only with the Untested
+  manager warning and confirmation. Fresh installs default to KernelSU.
+  SUSFS is disabled for this profile. After any failed attempt, reboot
+  before trying again; do not retry in the same boot.
+- Full per-attempt data, boot IDs, durations and the profile derivation
+  are recorded in `docs/op12-16.0.10.501-6141-stable.md`.
+
+### Upgrade
+
+- Stable 2.6.14 uses versionCode **20614**. Normal stable 2.6.13 installs
+  update in place. If the local OP12 6.1.141 test build (also versionCode
+  20614) or another build with versionCode 20614 or higher is installed,
+  uninstall it before installing 2.6.14.
+- All 2.6.13 changes remain, including the K61269 post-success
+  trace-buffer cleanup fix, the verified OnePlus 12 CPH2573 SukiSU Nova
+  handoff on kernel `6.1.157-android14-11-o-g8d67660c4543`, the CPH2581
+  GLO/EU profiles, and the manager-aware handoff fixes.
+
 ## What's new in 2.6.13
 
 Shark-en 2.6.13 fixes post-success trace-buffer cleanup on 6.12.69 kernels.
