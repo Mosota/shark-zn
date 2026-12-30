@@ -10006,6 +10006,72 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   2027-01-01 20:10:19JST; PR#253 author3/3 evidence. No device action;
   no own-side code/build task.
 
+### 07:00 JST Dec31 patrol + hotfix: #277/#273 closed, #276 follow-up, 2.6.16
+
+- Scope 2026-12-31 06:00-07:06 JST. Start after #276 was already triaged at
+  06:30. Live timeline: #276 updated21:43Z; new #277 created21:44:14Z;
+  #273 comment21:57:44Z. Final open issues3 (#258 c2,#267 c6,#276 c3),
+  comments11 total; open PR#253 c4/rev0/reviewcomments0,
+  MERGEABLE/CLEAN. Period: new issues2 (#276,#277), updated issues3
+  (#273,#276,#277), closed2 (#273,#277), new normal comments7
+  (owner5, external2), reviews0, review comments0. #258/#267 bodies and
+  PR unchanged from06:00.
+- #277: OnePlus Ace5, ColorOS17.0.1.200, kernel
+  6.1.157-android14-11-0-gdc612721d560, Shark-en2.6.15, unsupported
+  kernel support question. Ace5 is outside the five families eligible
+  for future kernel updates. Comment8235985250 short English policy
+  notice; added wontfix; closed NOT_PLANNED 22:01:03Z. No support
+  promise, no logs requested.
+- #276: Neeweex provided exact kernel 6.12.58-android16-6-ga0924fec0959-
+  ab16880834-4k (V2562 profile), I2508_RU/I2508 finger print,
+  Shark-en2.6.15/20615 official APK hash, KernelSU Next3.4.2/33355,
+  no-root baseline no delay, full auto-root-attempt excerpt. It shows
+  untested profile auto-root skip and manual proceed, then SU_WAIT_TIMEOUT,
+  KSUD_INSTALL_RC=1,SU_ID_RC=1,Soft reboot failed rc=-1. Comment
+  8235990575 asks for exact backend, whether su -c id works + manager
+  status, complete History START→RESULT and reboot method, and whether
+  delay occurs when module loads but root handoff fails. Remains OPEN
+  bug+needs-info at own risk; new deadline2027-01-02 07:01:16 JST.
+- #273: iamkroot comment8235908091 confirms v2.6.15 worked; downloaded
+  attachment shark-en-hist.txt (10168B sha256
+  11a52eeb894574696d87aecdacd9f76abf94cd0d3a2cfddfeebfbbc0f6652c14).
+  Header MANAGER=FinaSU, EXPLOIT=CVE-2026-98260-6.1.141-OP12,
+  SHARK2.6.15/20615, BACKEND=Shizuku, MODEL OnePlus12,
+  CLASSIFIER_MODEL=CPH2583, CLASSIFIER_DEVICE=OP595DL1,
+  CLASSIFIER_PRODUCT=CPH2583; RESULT=SUCCESS EXIT=0 DURATION=7195ms.
+  Comment8235986614: verified build is CPH2573IN, so CPH2583 is
+  untracked regional collision; FinaSU1.8.3 one success doesn't promote
+  an untested manager. Removed needs-info; closed COMPLETED22:01:08Z.
+- The CPH2583 report exposed the same warning-gate gap as#275 for the
+  new CVE61141_OP12: untestedProfile didn't check OP12 variants.
+  Commit24c48fec5de8d53c77a445a611e2f02fe60ce83d adds
+  isUntestedOp12Cve61141Variant: only CPH2573/OP595DL1/CPH2573IN (the
+  verified config) is exempt; other models/products on g9bf... warn.
+  Bumped2.6.16/20616; updated README/profile-policy/release-notes/
+  OP12 evidence doc and badge. Local release build with
+  SHARK_ALLOW_EXPERIMENTAL false success; APK38,708,282B sha
+  1ef96b377db9d78d41f1da5122faea684efa77006a826447387bc1b5f66de4cc.
+  Tag Shark-en_2.6.16 pushed. release run52849102177 success2m55s,
+  published2026-12-30T22:06:10Z, Latest/non-prerelease:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.16
+  android-build52849096563 success; official APK46179214B SHA-256
+  b4cd88ce5d63c6cb72c490cdebbc8f9b2ac8f51c324a7a5178062370f478d435
+  matches digest/SHA256SUMS; aapt2 20616/2.6.16, v2 cert6fdce1...
+  9f36, DEX has isUntestedOp12Cve61141Variant/CPH2573IN/OP595DL1.
+  Stored official-stable-2616/. #273 follow-up comment8236118894 notes
+  CPH2583 warning gate released; FinaSU untested/no support promise.
+  No device test/action.
+- gbl_root_hawi unchanged: upstream main d9a0f4b4..., Release1.1.28,
+  openPR0; fork main c135862b... ahead5/behind0; latest scheduled
+  Sync upstream52734797812 success, no dispatch.
+- Awesome rotation CVE-2026-80770: upstream=fork main3723b01d...,
+  identical; commit2026-12-22T18:46:22Z "61821: add gc3cd730ba182
+  target and bound raw trace reads"; no releases,openPR0; MPL-2.0,
+  baseline unchanged, research/watch only, no adoption/device action.
+- Waits now: #267 deadline2026-12-31 07:36:29 JST; #276 deadline
+  2027-01-02 07:01:16 JST; PR#253 author3/3 (not auto-closed); #258
+  no new request. No other own-side task.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
