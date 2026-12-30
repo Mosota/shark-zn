@@ -9830,6 +9830,33 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   (deadline2027-01-01 20:10:19JST); PR#253 author3/3 evidence (not
   subject to48h auto-close); #258 no new request. No device action.
 
+### 03:00 JST Dec31 patrol: no new activity
+
+- Scope 2026-12-31 02:00-03:00 JST. Open issues3 (#258 c2,#267 c6,
+  #273 c2), open-issue comments10 total; open PR#253 c4/rev0/
+  reviewcomments0, needs-info, MERGEABLE/CLEAN. No new comments,
+  reviews, review comments, issue/PR creation, updates, or closes since
+  02:00; fresh bodies+all comments and PR body hash-match the prior
+  snapshot. No correction to own comments needed.
+- Waiting only: #267 reporter3/3 single-attempt evidence (auto-close
+  deadline2026-12-31 07:36:29 JST); #273 OP12 reporter official-build
+  log after2.6.14/15 notice (deadline2027-01-01 20:10:19 JST); PR#253
+  author3/3 evidence (not subject to48h auto-close); #258 no new
+  request. Latest release Shark-en_2.6.15 unchanged. main=origin
+  bd4f7e85e67abaf232cbff831e2d9332a7ba1ad2; android-build
+  52802921488 success. No own-side code/build/doc task.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release/tag1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream run52734797812 success at10:52:36Z,
+  fork SHA unchanged, no dispatch.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073, identical/ahead0/behind0,
+  commit2026-12-22T18:46:13Z "61821: add gc3cd730ba182 profile and
+  drain stale trace before calibration"; no releases (latest404),
+  upstream openPR0; MPL-2.0 file-level obligations remain, baseline
+  unchanged, research/watch only, no code adoption or device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
