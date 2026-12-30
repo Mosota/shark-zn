@@ -9392,6 +9392,32 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   #273 reporter data/logs and test-build decision, PR#2533/3 evidence;
   #258 no newrequest. No own-side Shark-en code task; no device action.
 
+### 18:30 JST Dec30 own-side: new Xiaomi14T #274 closed not planned
+
+- Scope after18:00JST. New issue#274 created2026-12-30T09:26:33Z by
+  kaguya36: "My xiaomi 14T is unsupported Kernel version
+  6.1.162-android14-11-gddab21e1a7ae-ab16416853". Body was a screenshot;
+  downloadable image verified as JPEG despite PNG URL name and moved
+  into ignored evidence folder shark-issue274-20261230. Screenshot shows
+  Shark-en Home, Wireless ADB authorized, root manager KernelSU,
+  Device model Xiaomi14T, exact kernel above, Exploit "Unsupported
+  device". Reporter comment8216427711 "Exploit unsupported device /
+  I need help". No labels before triage.
+- Xiaomi14T is not a supported/original device family (README lists
+  Xiaomi14T Pro but not14T; original five series excludes Xiaomi).
+  Treated as new-device support request. Posted short English policy
+  comment8216497676, addedwontfix, closed NOT_PLANNED at
+  2026-12-30T09:30:33Z. No support promise,no device action.
+- Final open issues3 (#258c2,#267c6,#273c1), open-issue comments9;
+  PR#253c4/rev0/reviewcomments0/needs-info/CLEAN-MERGEABLE unchanged.
+  New external comments1 (#274 reporter) plus own closure comment1;
+  closes1#274. Latest Shark-en_2.6.13; CI docs2c0e07d android-build
+  52716816720 success; Device request dedupe52721022975 skipped;
+  Lock closed issues52721651411 queued at check.
+- Flasher_Builder remains stopped per owner. Only waits:#267 reporter
+  3/3 evidence;#273 reporter data/logs and test-build decision;PR#253
+  3/3 evidence;#258 no newrequest. No own-side Shark-en code task.
+
 ### 00:00 JST Dec30 patrol: no new activity
 
 - Scope23:30-00:00JST. Open issues2 (#258c2,#267c6), issue comments8
