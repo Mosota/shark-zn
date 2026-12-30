@@ -9631,6 +9631,38 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   (deadline2027-01-01 20:10:19JST); PR#253 author3/3 evidence (not
   subject to48h auto-close); #258 no new request. No device action.
 
+### 22:55 JST Dec30 own-side research: owner-forked UNNUM-769c88155844 reviewed
+
+- Owner shared and forked `kpgc10kai/UNNUM-769c88155844`; upstream
+  `AwesomeHyper/UNNUM-769c88155844`, fork/upstream main identical
+  0c5f14b9dbe4b0e04fe8ec9b2d969b8879411b9c (2026-12-30T06:51:46Z).
+  No releases/tags/open PRs/issues; MPL-2.0 with GPL-2.0-only kernel
+  excerpts in docs. External assessment only:
+  awesomehyper-unnum-769c88155844-review/ASSESSMENT.md. Not added to
+  Shark-en profiles, code, watch list, or docs/awesomehyper-cve-review.md.
+- Class: synthetic-event long[] stack-field u32 length-wrap ->
+  deterministic 128B cross-page OOB write -> reclaimed PTE page / LSM
+  static-call keys & selinux_state -> Shell-domain uid0/full caps ->
+  KernelSU load via UMH/ksud late-load. Evidence is on OnePlus16 PYB110
+  g5489049a8442-ab16881216-4k, exactly the kernel Shark-en already maps
+  stable to WACOM61821R (CVE-2026-99491 real_cred) since2.6.1. So this
+  is not new-device work; only an independent future fallback route.
+- Static review: all16 public tools built with NDK r29 (no errors,
+  warnings mostly unused symbols); 95-tracked-file repo,55 evidence logs.
+  README claims several clean-boot full-chain KernelSU loads (latest
+  fast769c+UMH gate with FinaSU2.2.3 kg5 manager33475:456.9ms,
+  fail_count=0) and earlier273ms; but no fixed-artifact3/3 validation,
+  PTE hit is probabilistic/retries are inherent, and incident docs record
+  panic/fixes and failed live-boot slots. Some validation-referenced
+  sources (selfmap769c.c, derive_slide.py, ptwalk) are absent from public
+  tree and GitHub path history: reproducibility gap. Manager/backend is
+  FinaSU-shell evidence, not Shark-en/Shizuku integration.
+- Recommendation: research/watch only as medium/long-term contingency;
+  do not import code, alter mapping, expose in app, or test on device
+  without explicit owner approval. Need missing sources and reproducible
+  fixed-artifact clean-boot evidence before further review. No device
+  action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
