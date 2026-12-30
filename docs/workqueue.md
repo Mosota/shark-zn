@@ -9418,6 +9418,46 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   3/3 evidence;#273 reporter data/logs and test-build decision;PR#253
   3/3 evidence;#258 no newrequest. No own-side Shark-en code task.
 
+### 20:00 JST Dec30 OP12 6.1.141 stable release: Shark-en 2.6.14
+
+- Owner requested promoting OnePlus 12 CPH2573 Android16
+  CPH2573_16.0.10.501(EX01), kernel
+  6.1.141-android14-11-o-g9bf0b7a7c4cb, with both KernelSU and
+  KernelSU Next to Stable and releasing it. Fresh-boot evidence:
+  KernelSU v3.3.1 3/3 (6285/6144/6122ms); KernelSU Next v3.4.2 total
+  8/10 (sequence FSSFSSSSSS; initial3-run series2/3, final six
+  consecutive successes). Successes: uid0, u:r:ksu:s0, Enforcing,
+  kernelsu module Live. Two Next failures: reboot during fake_cred;
+  fake_euid burst miss held zombie then 120.28s FAIL, cleaned by reboot.
+  Owner accepted the aggregate. Other five real managers remain
+  warning-only; SUSFS disabled. Full data:
+  docs/op12-16.0.10.501-6141-stable.md and
+  shark-98260-op12-research/next-10-attempts.tsv. No retry was made
+  in a failed boot; no root attempt was made during the ADB visibility
+  gap after Next attempt6.
+- Main commit 8463d7b added libk61141.so (2456256B SHA-256
+  7fcdc8e18241275f3d413aae407280214b6159c935e5ba278655cd2660ccc427),
+  CVE61141_OP12 mapping/runner/handoff, verified manager list
+  (KERNELSU,NEXT), excluded SUSFS, bumped defaults2.6.14/20614, updated
+  README/policy/release-notes and added badge/evidence. Normal
+  ALLOW_EXPERIMENTAL=false release build passed locally (31s); installed
+  on OP12 over test build and UI showed official label
+  CVE-2026-98260-6.1.141-OP12 with KernelSU Next and no Untested manager
+  warning. No additional root attempt in that check.
+- Pushed main and lightweight tag Shark-en_2.6.14. release workflow
+  run52735417727 success (2m53s), published 2026-12-30T10:59:31Z;
+  android-build run52735403977 success. GitHub release is Latest,
+  isDraft=false,isPrerelease=false:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.14
+  Official Shark-en_2.6.14.apk 46178754B SHA-256
+  cbe7801025ad715082a3110a95f8ec2c3634f22863f6f6b02ebcfd1a99fe7c6a
+  matches GitHub asset digest and SHA256SUMS. aapt2:20614/2.6.14;
+  official v2 cert6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36;
+  embedded libk61141.so hash equals tested binary; release label present,
+  [local test] absent. Official artifacts downloaded to
+  shark-98260-op12-research/official-stable-2614/. OP12 at last check
+  remained on boot77425981... with Next root active; stable APK installed.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
