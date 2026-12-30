@@ -73,7 +73,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.14.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.15.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -120,16 +120,29 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.14)
+## Current stable (2.6.15)
 
-`Shark-en_2.6.14` is the current stable release. Verified devices and exact
+`Shark-en_2.6.15` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-verified are stable. Shark-en 2.6.14 adds the OnePlus 12 CPH2573 Android 16
+verified are stable. Shark-en 2.6.15 fixes the missing Untested device
+profile warning on unverified devices that share the two FLOURITE kernel
+releases, and retains the OnePlus 12 CPH2573 Android 16
 `CPH2573_16.0.10.501(EX01)` profile with both KernelSU and KernelSU Next
-verified, and retains the 2.6.13 trace-buffer cleanup fix, the verified
-SukiSU Nova handoff for OnePlus 12 CPH2573, the verified CPH2581 GLO/EU
-profiles and the 2.6.9 manager-aware fixes.
+verified plus all earlier fixes.
 
+- **Untested-device warning fix — FLOURITE kernel collisions**: for
+  `6.1.157-android14-11-g14047afecd8b-ab16012876`
+  (`CVE61157_FLOURITE`) and
+  `6.1.157-android14-11-g78a0a76cd7b7-ab15497637`
+  (`CVE61157_FLOURITE_308`), the Untested device profile warning and
+  confirmation now appear unless the device is the verified POCO M8 Pro 5G
+  product for that kernel (`flourite_p_eea` for the former,
+  `flourite_p_global` for the latter, brand POCO). This covers untracked
+  collisions including Xiaomi 14 Pro `shennong` ([#275](https://github.com/kpgc10kai/Shark-en/issues/275)),
+  Redmi Turbo 3 `peridot`, POCO F7 Pro `zorn`, Redmi Note 15 Pro+ 5G and
+  other regional products. The successful untracked-device report does
+  not add any of them to the verified table, and no support is promised.
+  Profiles, native runners and verified manager choices are unchanged.
 - **New verified profile — OnePlus 12 CPH2573 on Android 16 /
   `CPH2573_16.0.10.501(EX01)`**, kernel
   `6.1.141-android14-11-o-g9bf0b7a7c4cb`. **KernelSU v3.3.1 (32680-5) +
@@ -201,12 +214,11 @@ profiles and the 2.6.9 manager-aware fixes.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.14>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.15>
 
-Stable 2.6.14 uses versionCode **20614**. If you have a test build with
-versionCode 20614 or higher (including the local OP12 6.1.141 test build),
-uninstall it before installing 2.6.14. Normal stable 2.6.13 installs
-update in place.
+Stable 2.6.15 uses versionCode **20615**. Normal stable 2.6.14 and 2.6.13
+install update in place. If you have a test build with versionCode 20615
+or higher, uninstall it before installing 2.6.15.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another

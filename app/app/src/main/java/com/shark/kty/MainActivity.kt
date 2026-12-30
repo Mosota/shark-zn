@@ -509,6 +509,7 @@ class MainActivity : ComponentActivity() {
         // require confirmation before One-click root.
         untestedProfile = mapped != ExploitKind.UNSUPPORTED &&
             (isUntestedKunziteVariant() ||
+                isUntestedFlouriteVariant(mapped) ||
                 (mapped == ExploitKind.V2562 && !isV2562Device()) ||
                 (mapped == ExploitKind.CVE61157 &&
                     kernelVersion == "6.1.157-android14-11-o-gf068d80bf43b"))
@@ -3257,6 +3258,27 @@ class MainActivity : ComponentActivity() {
             Build.PRODUCT.equals("kunzite_p_global", ignoreCase = true) &&
                 Build.BRAND.equals("POCO", ignoreCase = true)
         return !pocoM8Kunzite
+    }
+
+    /**
+     * Other devices share the two FLOURITE kernel releases, including
+     * Xiaomi 14 Pro (shennong), Redmi Turbo 3 (peridot), POCO F7 Pro (zorn)
+     * and Redmi Note 15 Pro+ 5G. Only the exact POCO M8 Pro 5G product
+     * validated for each kernel is verified. Keep all other collisions
+     * selectable with the Untested device profile warning and confirmation.
+     */
+    private fun isUntestedFlouriteVariant(mapped: ExploitKind): Boolean {
+        val verifiedProduct = when {
+            mapped == ExploitKind.CVE61157_FLOURITE &&
+                kernelVersion == "6.1.157-android14-11-g14047afecd8b-ab16012876" ->
+                "flourite_p_eea"
+            mapped == ExploitKind.CVE61157_FLOURITE_308 &&
+                kernelVersion == "6.1.157-android14-11-g78a0a76cd7b7-ab15497637" ->
+                "flourite_p_global"
+            else -> return false
+        }
+        return !(Build.BRAND.equals("POCO", ignoreCase = true) &&
+            Build.PRODUCT.equals(verifiedProduct, ignoreCase = true))
     }
 
     /** The CVE61157 native runners currently take a fixed "ksu" argument. */

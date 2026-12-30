@@ -8,6 +8,44 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.15
+
+Shark-en 2.6.15 fixes the missing **Untested device profile** warning on
+unverified devices that share the two FLOURITE kernel releases. It retains
+the OnePlus 12 CPH2573 6.1.141 stable profile and all earlier fixes.
+
+### Fixed: untracked FLOURITE-device collisions skipped the warning
+
+- Kernel `6.1.157-android14-11-g14047afecd8b-ab16012876` is verified for
+  3/3 only on POCO M8 Pro 5G (product `flourite_p_eea`, brand POCO).
+  Kernel `6.1.157-android14-11-g78a0a76cd7b7-ab15497637` is verified for
+  3/3 only on POCO M8 Pro 5G (product `flourite_p_global`, brand POCO).
+  Other devices sharing either kernel received no Untested device profile
+  warning because the gate did not check the FLOURITE family.
+- The warning and risk confirmation now apply to every other product on
+  those exact kernels. This includes Xiaomi 14 Pro `shennong` (reported in
+  [#275](https://github.com/kpgc10kai/Shark-en/issues/275)), Redmi Turbo 3
+  `peridot`, POCO F7 Pro `zorn`, Redmi Note 15 Pro+ 5G and other regional
+  products. The verified POCO products keep the existing behavior without
+  a warning.
+- This is a warning-gate fix only. It does not add these devices to the
+  verified table, change profiles/runners, or promise support. A success
+  report from an untracked device is not a validation of that device.
+- One attempt per fresh boot remains required. After a failure, reboot;
+  do not retry in the same boot. The reporter's run-3 init-log warning is
+  a separate transient handoff-log issue; the run still reached
+  `RESULT=SUCCESS` with root and module active.
+
+### Upgrade
+
+- Stable 2.6.15 uses versionCode **20615**. Normal stable 2.6.14 and 2.6.13
+  install update in place. If a test build with versionCode 20615 or higher
+  is installed, uninstall it before installing 2.6.15.
+- All 2.6.14 changes remain: OnePlus 12 CPH2573 Android 16 `.501` (kernel
+  `6.1.141-android14-11-o-g9bf0b7a7c4cb`) with KernelSU v3.3.1 and
+  KernelSU Next v3.4.2 verified; the 2.6.13 K61269 trace-buffer cleanup
+  fix and earlier verified profiles and manager fixers.
+
 ## What's new in 2.6.14
 
 Shark-en 2.6.14 adds a stable profile for OnePlus 12 CPH2573 on Android 16
