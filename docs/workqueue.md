@@ -10116,6 +10116,32 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   stale trace before calibration"; no releases,openPR0; MPL-2.0,
   baseline unchanged; research/watch only, no adoption/device action.
 
+### 08:30 JST Dec31 own-side: #276 reporter supplied complete evidence
+
+- At08:30 JST live: new comment on#276 at23:16:29Z (08:16:29JST);
+  #258 c2 unchanged; open PR#253 c4/rev0/reviewcomments0; initial
+  mergeable UNKNOWN from recalculation, recheck MERGEABLE/CLEAN.
+  Latest release Shark-en_2.6.16; main=origin
+  50c3889149c47f3a1792d5bcc6759499dcac7f93; android-build52858889567
+  success. No new issue comments except#276.
+- #276 Neeweex comment8237726081 supplied full Header-to-RESULT History:
+  BACKEND=Shizuku, manager KernelSU Next3.4.2/33355, BOOT_REASON=
+  reboot,user_choose (power-menu reboot), RESULT=SUCCESS EXIT=0
+  DURATION=36427ms. After one run, manager Working(LKM) and
+  `su -c id` gives uid=0,gid=0,groups=0,context=u:r:ksu:s0. Wake delay
+  still occurs with module loaded; without root no delay. Log still
+  has SU_WAIT_TIMEOUT/manager setup rc1 yet actual su works: do not
+  treat those lines alone as failed root.
+- Removed needs-info (no48h deadline anymore); #276 remains OPEN label
+  bug. Replied comment8238055625: evidence complete, iQOO15R remains
+  untracked V2562 collision/not verified, wake delay recorded for
+  possible investigation, no fix/support/ETA promised. Open issues2
+  (#276 c5,#258 c2), total7 comments. No profile change/code task.
+- Waiting/next: #258 user request; PR#253 author3/3 evidence; #276 is
+  an unresolved untested-device bug with no promised action. If its
+  cause is investigated later, compare same-kernel verified V2562
+  behavior and full wake dmesg. No device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
