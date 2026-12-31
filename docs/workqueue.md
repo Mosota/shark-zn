@@ -10565,6 +10565,50 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 06:00 JST Jan1 2027 patrol + own-side: #276 pstore received, needs-info removed
+
+- Scope since the05:00 live check (05:00:15) through06:00:35 JST.
+  Open Issue2:#276 and #282; openPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN (first list read had transient UNKNOWN;
+  immediate REST was mergeable=true,clean with updated_at unchanged).
+  #282 c1,enhancement unchanged. Period: new Issue0,updated1 (#276),
+  closed0, normal comments4 (reporter2,owner2), review comments0,PR
+  reviews0. Final open-comment totals:#276 c13,#282 c1,PR#253 c4.
+- #276: c10 at05:16:05 showed `/sys/fs/pstore` contains
+  pmsg-ramoops-0 (443 bytes) and `su -c id` gives uid=0(root),gid=0,
+  context u:r:ksu:s0. Owner c11 asked for the contents and whether it
+  followed a forced reboot from a deep-sleep freeze. c12 at05:36:24
+  supplied the attachment:
+  https://github.com/user-attachments/files/37064180/pmsg-ramoops-0.txt
+  Downloaded local copy `shark-98260-op12-research/issue276-pmsg-ramoops-0.txt`
+  is443 bytes,SHA-256 93d3bb60de8d5b636dd3713707ed09ccb91e1b4c75e1190938d1ef5c3dc13b00;
+  binary/mixed pmsg records observed. No diagnosis inferred from it.
+  Owner c13 at21:00:34Z acknowledged receipt; removed `needs-info`.
+  Final labels [bug],state OPEN,c13. No fix/ETA promised. This is still
+  an untested-device bug report, not verified-device support.
+- main=origin97b6bfdbf5157342678ee0f7d2cbd9a828fa821e; android-build
+  53033699797 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No actionable own-side code task; no Shark-en device work.
+- Waits: PR#253 needs author3/3 clean-boot evidence (PR not48h-close);
+  #276 is now evidence-complete and remains open for possible
+  investigation with no promised fix/support/ETA; #282 remains an
+  enhancement for consideration,no implementation/ETA and no input asked.
+  #281/#283 closed.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-90329: upstream=fork main
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6 identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; MPL-2.0. Same SHA as existing
+  review,so no new commit/profile/validation. Assessment unchanged:P2
+  research across multiple HID devices,not integration-ready;
+  probabilistic retries conflict with one-attempt-per-clean-boot and
+  no three-clean-boot record. MPL-2.0 file-level obligations and
+  GPL-2.0-only/Shark-en GPL-3.0 concern remain watch-only; no code
+  imported and no device test.
+
 ### 05:30 JST Jan1 2027 own-side check: #276 su confirmed; pstore contents still needed
 
 - Scope since the05:00 live check (05:00:15) through owner reply05:30:17.
