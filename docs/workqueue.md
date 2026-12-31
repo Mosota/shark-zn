@@ -10565,6 +10565,38 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 01:00 JST Jan1 2027 patrol + own-side: no activity, waits only
+
+- Scope after the previous patrol's completion/closure at00:01:27 JST
+  (#281's final updated_at00:01:38 was already counted) through live
+  check01:00:18. Open Issue1:#276 c5,bug; body/all5 comments equal00:00
+  snapshot. OpenPR1:#253 c4,reviews0,reviewcomments0,MERGEABLE/CLEAN;
+  body/comments/reviews/review comments equal00:00 snapshot. New issues/
+  PRs/comments/reviewcomments/reviews/updated/closed in period:0.
+  No own-comment correction needed; no actionable own-side task.
+- main=origin8cc57076c388a7123ed58abcada8170d123bffc8; android-build
+  52990987536 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No Shark-en device work performed.
+- Waits unchanged: PR#253 awaits the author's3/3 clean-boot evidence
+  (PR not subject to48h close); #276 remains an iQOO15R untested-device
+  wake-delay bug report with evidence already supplied, no promised
+  fix/support/ETA. #281 is closed and needs no further input.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-90329: upstream=fork main
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6 identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; MPL-2.0. Same SHA as the existing
+  review, so no new commit/profile/validation to re-evaluate. Existing
+  assessment unchanged: P2 research across multiple HID devices, not
+  integration-ready; probabilistic race with repeated attempts conflicts
+  with Shark-en's one-attempt-per-clean-boot discipline, and there is no
+  three-clean-boot acceptance record. MPL-2.0 file-level obligations and
+  the GPL-2.0-only/Shark-en GPL-3.0 concern remain watch-only; no code
+  imported and no device test.
+
 ### 00:30 JST Jan1 2027 own-side check: no new activity, no actionable task
 
 - Live check00:30:04; scope since00:01:27. Open Issue#276 c5,bug and
