@@ -10142,6 +10142,31 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   cause is investigated later, compare same-kernel verified V2562
   behavior and full wake dmesg. No device action.
 
+### 09:00 JST Dec31 patrol: no new activity since08:31
+
+- Scope 2026-12-31 08:31-09:00 JST. Open issues2 (#276 c5,#258 c2),
+  total7 open-issue comments; PR#253 c4/rev0/reviewcomments0,
+  MERGEABLE/CLEAN (brief UNKNOWN during GitHub recalculation,
+  recheck clean). No new comments/reviews/reviewcomments/updates since
+  08:31; search updated>=08:31 total0. #276 differs from08:00 snapshot
+  only because owner added the acknowledgment at08:31 and removed
+  needs-info (previous own-side entry); body unchanged.
+- Latest release Shark-en_2.6.16 unchanged; main=origin
+  443e5398178ea349e54099d8aeafaed9f8fe6a16; android-build52862552394
+  success. No own-side code/build task.
+- Waits: #258 user request; PR#253 author3/3 evidence; #276 untested
+  V2562 collision bug with complete evidence, no promised action/ETA.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream52734797812 success, no dispatch.
+- Awesome rotation CVE-2026-80521: upstream=fork main
+  769eb8d16f2ca02220d78a65644235ff46f591ec identical; commit
+  2026-12-16T05:04:46Z "Merge pull request #1 from
+  Aoki-Shinshi/adapt-6.18.21-clean-lkm"; no releases,openPR0;
+  GPL-2.0, baseline unchanged; research/watch only, no adoption/device
+  action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
