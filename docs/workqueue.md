@@ -10565,6 +10565,30 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 22:00 JST Dec31 patrol + own-side: no activity, waits only
+
+- Scope 2026-12-31 21:00-22:00 JST (live check22:00:03). Open Issue1:
+  #276 c5,bug; full body/all5 comments hash-match21:00. OpenPR1:#253
+  c4,reviews0,reviewcomments0,MERGEABLE/CLEAN unchanged. New issues/
+  PRs/comments/reviews/reviewcomments/closed in period:0.
+- main=origin 7d2b56456038062aba7b647d2e8b9d88488e9ba7; android-build
+  52965195248 success. Latest Shark-en_2.6.20 unchanged. No actionable
+  own-side Shark-en task.
+- #276 remains an untested-device wake-delay bug report with evidence
+  already complete,no promised fix/support/ETA/active investigation.
+  PR#253 awaits author3/3 evidence (not subject to48h close).
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff,Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e,ahead5/behind0;
+  latest Sync upstream52953899384 success,no dispatch.
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d identical; no releases,
+  openPR0; GPL-2.0-only baseline unchanged,research/watch only.
+- Separate from Shark-en: after this live patrol, user authorized an
+  OP12/PJD110 IN17 COS Global test flash on phone8d8e12ea (old ABL kept,
+  data wiped). Flash succeeded and Android17 booted; this is not a
+  Shark-en code/device state change and no Shark-en device write.
+
 ### 21:30 JST Dec31 own-side check: no new activity, no actionable task
 
 - Live check21:31:59; scope since21:00. Open Issue#276 c5,bug and
