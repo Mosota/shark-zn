@@ -10467,6 +10467,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   docs format"; no releases,openPR0; MPL-2.0, baseline unchanged;
   research/watch only, no adoption/device action.
 
+### 15:30 JST Dec31 own-side: #95 follow-up on tanzanite + manager gate mismatch found
+
+- #95 (closed/completed Redmi Note14 4G Shark-en support) got new
+  responder em1m comment at06:10:23Z, asking: is KernelSU Next
+  v3.4.2/33355 supported for tanzanite HyperOS4 OS4.0.1.0.XOGMIXM, or
+  still untested? They noted separate loader issues are disabled and
+  Stock KernelSU3.3.2 causes LSPosed Zygisk Next API unavailable.
+- Responded comment8246526947: tanzanite3/3 record is KernelSU v3.3.1
+  +Shizuku on HyperOS3 OS3.0.303.0.WOGMIXM with kernel
+  6.12.30-android16-5-g6e872b4863d6-ab13847919-4k. HyperOS4+Next3.4.2
+  is outside tested combo; no verified procedure, no promise it fixes
+  LSPosed, no support/stability/ETA. General safeguards: clean boot, one
+  attempt per boot, no same-boot retry after failure. Asked for exact
+  full uname-r/fingerprint if they want the OS4 configuration reviewed;
+  no validation/timeline follows. #95 stays CLOSED/COMPLETED c17,
+  updated06:32:59Z.
+- Code audit open issue: CVE61269/tanzanite falls in supportsUniversal().
+  verifiedManagerChoices() currently returns ManagerKind.entries for
+  supportsUniversal profiles (also inherited in managerChoices()), so
+  it appears KernelSU Next is NOT flagged Untested manager in current
+  code, despite README tanzanite record/initial port notes naming
+  KernelSU only. Policy says "Profiles that already expose all managers
+  keep their existing choices"; need decide whether universal profiles
+  intentionally count all manager choices as supported/verified or this
+  is an over-broad verification presentation. Mentioned to reporter as
+  mismatch to review, not validation. No code change yet.
+- Open issues still3 (#279 c2,#276 c5,#258 c3) total10 comments. No new
+  open-issue changes. Latest2.6.17; main before this record
+  04d00c8915a9529459f424d6b7c24afc07f7d058. No device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
