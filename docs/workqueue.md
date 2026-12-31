@@ -10422,6 +10422,20 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   stale trace before calibration"; no releases,openPR0; MPL-2.0,
   baseline unchanged; research/watch only, no adoption/device action.
 
+### 14:30 JST Dec31 own-side check: no new activity, waits only
+
+- Live check at14:30: main=origin
+  8a17ed3672e4ec28a6d4cacbdb478dd49990076b; android-build52905332710
+  success; latest Shark-en_2.6.17 unchanged. No new issue comments or
+  review comments since13:30. Open issues3 (#279 c2,#276 c5,#258 c3),
+  total10 comments; PR#253 c4/rev0/reviewcomments0; initial mergeable
+  UNKNOWN during recalculation (previous checks clean).
+- Waits: #258 user decision on mDNS reconnect-only follow-up after the
+  09:45 effectiveness review (no code change pending that decision);
+  #279 on-device verification of2.6.17; PR#253 author3/3 evidence;
+  #276 complete-evidence untested V2562 collision bug no promised
+  action/ETA. #280 closed NOT_PLANNED. No device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
