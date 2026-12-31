@@ -10565,6 +10565,32 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 05:30 JST Jan1 2027 own-side check: #276 su confirmed; pstore contents still needed
+
+- Scope since the05:00 live check (05:00:15) through owner reply05:30:17.
+  Open Issue2:#276 and #282; openPR1:#253. #282 c1,enhancement and
+  PR#253 c4,needs-info,reviews0 unchanged. First list read returned
+  UNKNOWN for PR merge state; REST confirmed mergeable=true,clean and
+  updated_at unchanged (2026-12-28T23:03:45Z).
+- #276 c10 from Neeweex at20:16:05Z (05:16:05 JST): `ls -la
+  /sys/fs/pstore` shows `pmsg-ramoops-0`443bytes; `su -c id` returns
+  uid=0(root),gid=0(root),groups=0(root),context=u:r:ksu:s0. The pstore
+  file content was not pasted or attached. Owner replied once in English
+  (issuecomment-8264732436 at20:30:17Z) asking for its contents and to
+  confirm it was saved after a forced reboot from a deep-sleep freeze;
+  this is the only remaining requested item. Final #276 c11,labels
+  [bug,needs-info],state OPEN. No diagnosis/fix/ETA promised.
+  Period: new Issue0,updated1 (#276),closed0,normal comments2
+  (reporter1,owner1),review comments0,PR reviews0. Final open-comment
+  totals:#276 c11,#282 c1,PR#253 c4. needs-info clock from owner
+  reply20:30:17Z.
+- main=origin9adeacdd53404785a69f3a1ba2857269fc96fd9e; android-build
+  53029715848 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No actionable own-side code task; no Shark-en device work.
+- Waits unchanged: PR#253 needs author3/3 clean-boot evidence (PR not
+  subject to48h close); #282 remains an enhancement for consideration,
+  no implementation/ETA and no input requested. #281/#283 closed.
+
 ### 05:00 JST Jan1 2027 patrol + own-side: no new activity, waits only
 
 - Scope after the owner reply at04:30:21 through live check05:00:15 JST.
