@@ -10565,6 +10565,52 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 04:00 JST Jan1 2027 patrol + own-side: #276 adds deep-sleep freeze symptom; needs-info
+
+- Scope after the preceding patrol closure03:00:29 through04:00:36 JST
+  (first live read04:00:15). Open Issue2:#276 and #282; openPR1:#253.
+  #282 c1,enhancement and PR#253 c4,needs-info,reviews0,MERGEABLE/CLEAN
+  equal03:00 snapshots. #276 got a new author comment (c6) at18:56:38Z
+  (03:56:38 JST); body unchanged, labels before reply [bug]. All7
+  comments after reply read/checked. Period: new Issue0, updated1 (#276),
+  closed0, normal comments2 (author1, owner1), review comments0, PR
+  reviews0. Final open-comment totals: #276 c7, #282 c1, PR#253 c4.
+- #276 comment6 from Neeweex: "Symptom: If the device is left locked and
+  idle for some time (entering deep sleep), it freezes completely.
+  Behavior: The screen stays black and does not respond to the power
+  button or touch at all." This is distinct from the ~1.6s wake delay
+  and not yet tied to Shark-en. No guess at cause. Replied once in
+  English (`issuecomment-8262932557` at19:00:36Z) requesting: recovery
+  method/forced reboot; idle time before freeze; whether it occurs with
+  root not loaded; confirm same2.6.15/KernelSU Next3.4.2/Shizuku setup;
+  fresh clean-boot complete START-through-RESULT log covering freeze
+  plus pstore/last_kmsg after recovery if available. Advised not to
+  retry repeatedly in same boot; no fix/ETA promised. Added `needs-info`;
+  final labels [bug,needs-info], state OPEN, comments7. Kept as bug,
+  not a new-device request.
+- main=origin05d56cf85bf8c7c6cb855823016bcb825a9ed66a; android-build
+  53017339415 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No actionable own-side code task; no Shark-en device work.
+- Waits: PR#253 author3/3 clean-boot evidence (PR not subject to48h
+  close); #276 now needs the reporter's requested deep-sleep details/
+  logs above (needs-info; 48h clock from owner reply19:00:36Z). #282
+  remains open enhancement for consideration,no implementation/ETA and
+  no input requested. #281/#283 remain closed.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-80770: upstream=fork main
+  3723b01d73310740cb4fc3b071fbeb082f5b72be identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; MPL-2.0. Same SHA as the existing
+  review, so no new commit/profile/validation to re-evaluate. Existing
+  assessment unchanged: research backup for the already-verified
+  PYB110 build (three hits in one boot, not3 clean boots); per-boot LKO
+  is not distributed; MPL-2.0 file-level obligations and the
+  GPL-2.0-only/Shark-en GPL-3.0 concern remain watch-only; no code
+  imported and no device test.
+
 ### 03:30 JST Jan1 2027 own-side check: no new activity, no actionable task
 
 - Live check03:30:03; scope since03:00:29. Open Issue#282 c1,enhancement
