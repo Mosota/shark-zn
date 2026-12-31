@@ -10565,6 +10565,38 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 04:30 JST Jan1 2027 own-side check: #276 reporter answered; two details still needed
+
+- Live check04:30:03; scope since the preceding owner reply at04:00:36
+  through final verification04:30:22 JST. Open Issue2:#276 and #282;
+  openPR1:#253. #282 c1,enhancement and PR#253 c4,reviews0 are unchanged.
+  A first PR read returned UNKNOWN/UNKNOWN; immediate fresh API read
+  returned mergeable=true, mergeable_state=clean, updated_at unchanged
+  (2026-12-28T23:03:45Z), so this was a transient calculation state, not
+  an activity change.
+- #276 c8 from Neeweex at19:07:09Z (04:07:09 JST) answered the prior
+  questions: only forced reboot via Power+VolumeDown recovers;5-10 min
+  idle usually triggers an intermittent freeze; no root means absent.
+  pstore item is still an unfilled template placeholder. Supplied fresh
+ 2.6.20/KernelSU Next/Shizuku log: RESULT=SUCCESS,EXIT=0,DURATION=32274ms,
+  but it ends SU_WAIT_TIMEOUT / KSUD_INSTALL_RC=1 / SU_ID_RC=1 and
+  KSU_STAGES skipped. Owner replied once in English (issuecomment-
+  8263548587 at19:30:21Z) asking to say whether pstore files were
+  attached or /sys/fs/pstore empty, and to confirm `su -c id` returns
+  uid=0 after this run. Final #276 c9, labels [bug,needs-info], OPEN.
+  No fix/ETA promised; no diagnosis guessed. Period: new Issue0,
+  updated1 (#276), closed0, normal comments2 (reporter1, owner1),
+  review comments0, PR reviews0. Final open-comment totals:#276 c9,
+  #282 c1, PR#253 c4. Deliberately not closed; needs-info clock resets
+  from owner reply19:30:21Z.
+- main=origind46b26ba17eb295cd736742437a33fa30601dec0; android-build
+  53021651125 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No actionable own-side code task; no Shark-en device work.
+- Waits: PR#253 needs author3/3 clean-boot evidence (PR not48h-close
+  target); #276 needs the two clarifications above; #282 remains open
+  enhancement for consideration,no implementation/ETA and no input asked.
+  #281/#283 closed.
+
 ### 04:00 JST Jan1 2027 patrol + own-side: #276 adds deep-sleep freeze symptom; needs-info
 
 - Scope after the preceding patrol closure03:00:29 through04:00:36 JST
