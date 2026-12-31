@@ -10565,6 +10565,57 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 18:30-18:50 JST Dec31 own-side: #258 mDNS reconnect implemented/tested/released2.6.20
+
+- With OP12 still connected and user's earlier permission to continue,
+  implemented persistent Wireless ADB reconnect in MainActivity:
+  saved-port retry no longer gated by `!WirelessAdb.connected`; failed
+  saved port -> AdbMdns.TLS_CONNECT discovery (5s timeout) -> stored-key
+  auth on loopback -> save new port, set binder/authorized; none/failure
+  -> existing pairing flow. Added state/imports, lifecycle cleanup on
+  destroy and in-flight guard. No pairing codes stored.
+- Found during live pairing: accessibility helper submitted code before
+  mDNS discovered pairing port, then candidate scan tried unrelated
+  ports. Patched AdbPairingService.onPairCommand to wait up to5s for
+  discoveredPort while pairingActive before local scan. First unaided
+  attempt failed after codes submitted at18:35:33.748 before port
+  discovered18:35:34.591; rebuilt candidate and retried cleanly.
+- Real OP12 (CPH2573IN etc) on signed2.6.20 candidate:
+  18:39:08 code submitted -> mDNS pairing port40345 -> `in-app pair on
+  discovered port40345:true` -> connect service40003 -> WRITE_SECURE
+  SETTINGS granted -> Home Wireless ADB authorized. At18:39:25 tapping
+  Wireless ADB with same process/connected state logged saved port40003
+  connect success. Wireless debugging off/on changed connect service to
+  46105; tap18:39:43 tried saved40003 -> ECONNREFUSED -> mDNS resolve
+  192.168.1.27:46105 -> `Wireless ADB connected via mDNS on port46105`;
+  Home stayed authorized, stored last_wireless_adb_port=46105.
+  With Wireless debugging OFF, tap18:40:05 failed saved46105 -> mDNS;
+  after5s log "No current ... starting pairing" then pairing flow
+  started. Legacy adb_tcpip_port remained40003. Evidence logs:
+  op12test-2619/71...73...,75-mdns-reconnect.logcat/75-after...
+  and 75 screenshot. No full live re-exploit needed for this UI test.
+- Version bumped to20620/2.6.20, README/release-notes/badge updated.
+  Local signed official build SHA256 cd6d4c2b...e0ac0 same as installed
+  tested candidate (built with matching env before repo bump). Release
+  commit/tag2d3ac2569bcb4d4fd136cb1532770af881b87cbe on main; android-
+  build52941534101 success. Release workflow52941831414 success.
+  Official release LIVE non-draft/non-prerelease/Latest published
+  2026-12-31T09:45:43Z: https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.20 .
+  Official APK46181810B SHA256
+  04a339ca05184bbb69a21d7d9b8667aacda4d3e4979f0df20f613e98669c3736,
+  SHA256SUMS matches; aapt2 versionCode20620/versionName2.6.20; signer
+  SHA256 6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36.
+  Stored official-stable-2620/.
+- #258 comment8250488111 contains fix+evidence; closed COMPLETED at
+  2026-12-31T09:46:26Z. Open issues now1: #276 c5. PR#253 open.
+- Test cleanup: force-stopped app; accessibility services back to null/
+  enabled0; POST_NOTIFICATIONS revoked(granted=false); adb_wifi0; auto
+  rotate0/user_rotation0; Auto-root on boot remainedfalse; overlay
+  default. Root from #279 remains active until device reboot.
+  During installer/app-open auto_rotate flipped0→1 again; reset0 before
+  functional tests, remained0 throughout pairing/mDNS flows. No final
+  explanation for OEM flip; user informed earlier.
+
 ### 18:00 JST Dec31 patrol: #279 on-device validated and closed;2 open issues
 
 - Scope 2026-12-31 17:00-18:00 JST. Open issues2 now: #276 c5,#258 c3,
