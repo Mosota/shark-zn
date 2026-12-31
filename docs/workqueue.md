@@ -10310,6 +10310,20 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - Open issues now3: #279 c2, #276 c5, #258 c3 (10 comments total).
   No code/profile change. #279 fix remains2.6.17 awaiting device check.
 
+### 11:30 JST Dec31 own-side check: no new activity, waits only
+
+- Live check: main=origin 75e1dd390e3fb3eeec698e26bdef075c0e79d083;
+  android-build52885813233 success; latest Shark-en_2.6.17 unchanged.
+  No issue/PR comments or review comments since11:00 actions. Open
+  issues3 (#279 c2,#276 c5,#258 c3), total10 comments; openPR#253
+  c4/rev0/reviewcomments0,MERGEABLE/CLEAN. No own-side code/doc/build
+  task actionable.
+- Waits: #279 device verification of2.6.17 auto-root fix (source fix
+  shipped, no on-device test yet); #258 decision on mDNS reconnect-only
+  follow-up; PR#253 author3/3 evidence (not subject to48h auto-close);
+  #276 complete-evidence untested V2562 collision bug, no promised
+  action/ETA. #280 closed NOT_PLANNED11:22. No device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
