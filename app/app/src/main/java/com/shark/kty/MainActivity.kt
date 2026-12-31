@@ -128,6 +128,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.Observer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -142,6 +143,7 @@ import rikka.shizuku.Shizuku
 import roro.stellar.Stellar
 import roro.stellar.manager.StellarSettings
 import roro.stellar.manager.adb.AdbPairingService
+import roro.stellar.manager.adb.AdbMdns
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectable
@@ -310,6 +312,8 @@ class MainActivity : ComponentActivity() {
     private var droidspacesSavedPath by mutableStateOf<String?>(null)
     private var pairingHelperEnabled by mutableStateOf(false)
     private var wirelessAdbReuseInFlight = false
+    private var wirelessAdbMdns: AdbMdns? = null
+    private var wirelessAdbDiscoveryJob: Job? = null
 
     /* UI-only state hoisted for the COUI top bar / dialogs. */
     private var aboutPage by mutableStateOf(AboutPage.HOME)
@@ -2550,7 +2554,7 @@ class MainActivity : ComponentActivity() {
 
     private fun startWirelessAdbPairing(allowSavedPort: Boolean = true) {
         StellarSettings.init(this)
-        if (allowSavedPort && !WirelessAdb.connected) {
+        if (allowSavedPort) {
             if (wirelessAdbReuseInFlight) return
             val preferences = StellarSettings.getPreferences()
             val savedPort = preferences.getInt(LAST_WIRELESS_ADB_PORT_KEY, -1)
@@ -2570,8 +2574,8 @@ class MainActivity : ComponentActivity() {
                             authorized = true
                             AdbPairingService.cancel(this@MainActivity)
                         } else {
-                            addLog("Saved Wireless ADB connection failed; starting pairing")
-                            startWirelessAdbPairing(allowSavedPort = false)
+                            addLog("Saved Wireless ADB port failed; searching for the current port via mDNS")
+                            searchWirelessAdbConnectService()
                         }
                     }
                 }
@@ -2641,6 +2645,58 @@ class MainActivity : ComponentActivity() {
                     putExtra(":settings:fragment_args_key", "toggle_adb_wireless")
                 }
             )
+        }
+    }
+
+    private fun searchWirelessAdbConnectService() {
+        wirelessAdbMdns?.destroy()
+        wirelessAdbMdns = null
+        wirelessAdbDiscoveryJob?.cancel()
+        wirelessAdbDiscoveryJob = null
+        addLog("Searching for the Wireless ADB connect service via mDNS…")
+        var discovery: AdbMdns? = null
+        val observer = Observer<Int> { port ->
+            if (port <= 0 || wirelessAdbMdns !== discovery) return@Observer
+            wirelessAdbMdns = null
+            wirelessAdbDiscoveryJob?.cancel()
+            wirelessAdbDiscoveryJob = null
+            discovery?.destroy()
+            addLog("Found Wireless ADB service on port $port; authenticating with the saved ADB key")
+            lifecycleScope.launch(Dispatchers.IO) {
+                val ok = WirelessAdb.connect(applicationContext, "127.0.0.1", port)
+                withContext(Dispatchers.Main) {
+                    if (ok) {
+                        wirelessAdbReuseInFlight = false
+                        addLog("Wireless ADB connected via mDNS on port $port")
+                        binderReady = true
+                        authorized = true
+                        getSharedPreferences("pyb110", MODE_PRIVATE).edit()
+                            .putInt(LAST_WIRELESS_ADB_PORT_KEY, port).apply()
+                        AdbPairingService.cancel(this@MainActivity)
+                    } else {
+                        addLog("Wireless ADB authentication failed on port $port; starting pairing")
+                        wirelessAdbReuseInFlight = false
+                        startWirelessAdbPairing(allowSavedPort = false)
+                    }
+                }
+            }
+        }
+        discovery = AdbMdns(
+            this,
+            AdbMdns.TLS_CONNECT,
+            observer
+        )
+        wirelessAdbMdns = discovery
+        discovery.start()
+        wirelessAdbDiscoveryJob = lifecycleScope.launch {
+            delay(WIRELESS_ADB_MDNS_TIMEOUT_MS)
+            if (wirelessAdbMdns !== discovery) return@launch
+            wirelessAdbMdns = null
+            wirelessAdbDiscoveryJob = null
+            discovery.destroy()
+            addLog("No current Wireless ADB connect service found via mDNS; starting pairing")
+            wirelessAdbReuseInFlight = false
+            startWirelessAdbPairing(allowSavedPort = false)
         }
     }
 
@@ -3164,6 +3220,11 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        wirelessAdbDiscoveryJob?.cancel()
+        wirelessAdbDiscoveryJob = null
+        wirelessAdbMdns?.destroy()
+        wirelessAdbMdns = null
+        wirelessAdbReuseInFlight = false
         Shizuku.removeRequestPermissionResultListener(permissionListener)
         Shizuku.removeBinderReceivedListener(binderListener)
         Stellar.removeRequestPermissionResultListener(stellarPermissionListener)
@@ -3462,6 +3523,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         private const val REQ_SHIZUKU = 1001
         private const val LAST_WIRELESS_ADB_PORT_KEY = "last_wireless_adb_port"
+        private const val WIRELESS_ADB_MDNS_TIMEOUT_MS = 5_000L
         private const val CVE61157_NOVA_VERIFIED_KERNEL =
             "6.1.157-android14-11-o-g8d67660c4543"
         private val PROFILE_BY_RELEASE: Map<String, ExploitKind> = mapOf(

@@ -8,6 +8,58 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.20
+
+Shark-en 2.6.20 makes the saved Wireless ADB connection usable again within
+the same app process and after Android changes the wireless-debugging port.
+It follows [#258](https://github.com/kpgc10kai/Shark-en/issues/258). All
+2.6.19 changes remain.
+
+### Wireless ADB reconnect without another pairing code
+
+- The app first retries its saved local ADB port. That attempt is no longer
+  skipped just because the previous in-memory `WirelessAdb.connected` flag
+  is still true. The stored ADB key is verified with a real connection, so
+  a live port can be reused and a stale port fails safely.
+- If the saved port is stale, the app discovers the current
+  `_adb-tls-connect._tcp` service via mDNS, authenticates on loopback with
+  the stored ADB key, and replaces the saved port with the working one.
+- If no connect service is found within five seconds, or authentication on
+  the discovered port fails, the existing pairing flow is shown. Pairing
+  codes are never stored. Turning Wireless debugging off or changing the
+  device key can still require pairing.
+- The automatic pairing helper now waits up to five seconds for the
+  pairing service if the accessibility helper submitted the code before
+  mDNS had resolved the new pairing port. It previously could start its
+  local candidate scan before the real port was known.
+
+### On-device validation
+
+Validated on OnePlus 12 CPH2573 / OP595DL1 / CPH2573IN, Android 16
+`CPH2573_16.0.10.501(EX01)`, kernel
+`6.1.141-android14-11-o-g9bf0b7a7c4cb` with the signed 2.6.20 build:
+
+- The first automatic pairing connected the app's own ADB key and opened
+  the Wireless ADB authorized state.
+- Tapping Wireless ADB again in the same process logged
+  `Wireless ADB connected using saved port 40003`.
+- After restarting Wireless debugging, the saved port was refused. The
+  app logged `Saved Wireless ADB port failed`, discovered the current port
+  `46105` via mDNS, and logged `Wireless ADB connected via mDNS on port
+  46105`. The Home screen returned to Wireless ADB authorized.
+- With Wireless debugging off, it waited five seconds, logged
+  `No current Wireless ADB connect service found via mDNS`, and returned
+  to the pairing flow.
+
+This is testing on one verified OnePlus 12 configuration. No guarantee is
+made for other Android versions, Wi-Fi networks, or unexpected port churn.
+
+### Upgrade
+
+- Stable 2.6.20 uses versionCode **20620**. Normal stable 2.6.19 and earlier
+  install update in place. If a test build with versionCode 20620 or higher
+  is installed, uninstall it before installing 2.6.20.
+
 ## What's new in 2.6.19
 
 Shark-en 2.6.19 restores the **Untested manager** warning for non-KernelSU

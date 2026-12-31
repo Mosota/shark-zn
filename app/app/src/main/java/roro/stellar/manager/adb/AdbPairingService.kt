@@ -358,9 +358,19 @@ class AdbPairingService : Service() {
             return searchingNotification
         }
         Log.i(tag, "pairing code submitted in app (${trimmed.length} digits)")
-        val port = discoveredPort
         GlobalScope.launch(Dispatchers.IO) {
             var ok = false
+            var port = discoveredPort
+            // The accessibility helper can read the system dialog's code before
+            // mDNS has resolved the new pairing port. Wait briefly for that
+            // resolution instead of immediately scanning unrelated ports.
+            if (port <= 0) {
+                val deadline = System.currentTimeMillis() + 5_000L
+                while (port <= 0 && pairingActive && System.currentTimeMillis() < deadline) {
+                    Thread.sleep(100)
+                    port = discoveredPort
+                }
+            }
             if (port > 0) {
                 ok = pairOnPort(trimmed, port)
                 Log.i(tag, "in-app pair on discovered port $port: $ok")
@@ -787,4 +797,3 @@ class AdbPairingService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 }
-
