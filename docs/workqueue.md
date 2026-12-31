@@ -10565,6 +10565,41 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 17:30 JST Dec31 own-side: NOTE15 manager warning hotfix, released 2.6.19
+
+- Acted on the remaining manager-verification review item for the #95
+  collision. In `verifiedManagerChoices()`, CVE61269_NOTE15 now explicitly
+  returns only KernelSU. In `managerChoices()`, NOTE15 is explicitly
+  allowed all real managers (not DYNAMIC), so other managers show the
+  existing Untested manager warning/confirmation and auto-root skip.
+  Previously NOTE15 fell into the broad default that treated all real
+  managers as verified. No other profile's manager rules changed.
+- NOTE15 is verified on Redmi Note15 4G; KernelSU is the documented
+  verified manager. This does not validate KernelSU Next, tanzanite, or
+  any other manager; the 2.6.18 device gate remains.
+- Version20619/2.6.19; README/release-notes/profile-policy/Note15 port
+  note/badge updated. Local WSL Gradle :app:assembleRelease succeeded
+  (existing warnings only). Local APK versionCode20619/versionName2.6.19,
+  fork signer match; existing untracked baseline not staged.
+- Code commit a9c998016b83afc0754dfc2b96bc1822af2f6f68 pushed to main;
+  android-build52931938300 success. Annotated tag Shark-en_2.6.19 on that
+  commit pushed; release workflow52932251674 success.
+- Release LIVE non-draft/non-prerelease/Latest,published
+  2026-12-31T08:37:18Z (17:37 JST):
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.19 .
+  Official APK46179550B SHA256
+  90730448125f186bf10d0ad7d8c2b7bbbc5ec5034d13a664737448120ff3f87b;
+  SHA256SUMS matches; aapt2 versionCode20619/versionName2.6.19; signer
+  SHA256 6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36.
+  Stored in shark-98260-op12-research/official-stable-2619/.
+- #95 comment8249031395 notified reporter:2.6.19 marks non-KernelSU
+  managers untested on NOTE15, including Next, even on verified spinel;
+  not validation and device-collision status unchanged. #95 remains
+  CLOSED/COMPLETED c23. No device test/claim.
+- New live check at17:30: no new GitHub comments/reviews, open issues3
+  c10, PR253 c4/rev0/MERGEABLE/CLEAN, release2.6.18 then. Post-record
+  docs commit follows; code/tag alreadya9c9980.
+
 ### 17:00 JST Dec31 patrol: 2.6.18 live; #95 conversation closed politely
 
 - Scope 2026-12-31 16:00-17:00 JST. Open issues3 (#279 c2,#276 c5,
