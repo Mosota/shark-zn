@@ -10436,6 +10436,37 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   #276 complete-evidence untested V2562 collision bug no promised
   action/ETA. #280 closed NOT_PLANNED. No device action.
 
+### 15:00 JST Dec31 patrol: new comment on closed #95 redirected; open threads quiet
+
+- Scope 2026-12-31 14:30-15:00 JST. Open issues3 (#279 c2,#276 c5,
+  #258 c3), total10 comments, no new open-issue comments or open-thread
+  updates. Open PR#253 c4/rev0/reviewcomments0,MERGEABLE/CLEAN.
+- New external comment on CLOSED/COMPLETED old#95 (Redmi Note14 4G
+  tanzanite Shark-en support, completed Dec4): em1m at05:57:21Z asked
+  Fsociety253 to add KernelSU-Next/manager-path support to separate
+  `Fsociety253/tanzanite-tmp-root` loader, with LSPosed/Zygisk Next
+  context and screenshots. This is not a Shark-en code request and not
+  a new-device request. Comment8245890163: Shark-en repo; #95 was
+  completed Shark-en integration; request belongs to the other repo's
+  loader/manager payload; please contact that maintainer, leaving closed
+  issue unchanged. #95 remains CLOSED/COMPLETED c15, labels unchanged.
+- Latest Shark-en_2.6.17 unchanged; main=origin
+  04d00c8915a9529459f424d6b7c24afc07f7d058; android-build52909037508
+  success. No new own-side code/build task.
+- Waits unchanged: #279 on-device verification of2.6.17; #258 decision
+  on mDNS reconnect follow-up; PR#253 author3/3 evidence; #276
+  complete-evidence untested V2562 collision bug, no promised action/
+  ETA. #280 closed NOT_PLANNED. No device action.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream52734797812 success, no dispatch.
+- Awesome rotation CVE-2026-90329: upstream=fork main
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6 identical; commit
+  2026-12-16T08:06:30Z "Merge branch 'adapt': standardize README and
+  docs format"; no releases,openPR0; MPL-2.0, baseline unchanged;
+  research/watch only, no adoption/device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
