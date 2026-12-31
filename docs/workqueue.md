@@ -10398,6 +10398,30 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   evidence; #276 complete-evidence untested V2562 collision bug with no
   promised action/ETA. #280 closed NOT_PLANNED. No device action.
 
+### 14:00 JST Dec31 patrol: no new activity since13:30
+
+- Scope 2026-12-31 13:30-14:00 JST. Open issues3 (#279 c2,#276 c5,
+  #258 c3), total10 comments; open PR#253 c4/rev0/reviewcomments0,
+  MERGEABLE/CLEAN after transient recalculation. No new comments/
+  reviews/reviewcomments/updates; updated_since13:30 total0. Bodies+
+  comments hash-match13:00 snapshots for all3 open issues.
+- Latest Shark-en_2.6.17 unchanged; main=origin
+  7638048c1ca8c1843b4ffadbbb36fc701f974d0b; android-build52901722117
+  success. No own-side code/build task.
+- Waits: #279 on-device verification of2.6.17 auto-root fix; #258
+  decision on mDNS reconnect follow-up; PR#253 author3/3 evidence;
+  #276 complete-evidence untested V2562 collision bug with no promised
+  action/ETA. #280 closed NOT_PLANNED. No device action.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream52734797812 success, no dispatch.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical; commit
+  2026-12-22T18:46:13Z "61821: add gc3cd730ba182 profile and drain
+  stale trace before calibration"; no releases,openPR0; MPL-2.0,
+  baseline unchanged; research/watch only, no adoption/device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
