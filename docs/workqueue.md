@@ -10565,6 +10565,63 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 17:30-18:00 JST Dec31 own-side: OP12 on-device Auto-root validation (#279)
+
+- With explicit user permission, installed official2.6.19 on the OP12
+  (serial8d8e12ea): CPH2573/OP595DL1/CPH2573IN, Android16
+  CPH2573_16.0.10.501(EX01), kernel6.1.141-android14-11-o-g9bf0b7a7c4cb.
+  Root manager KernelSU Next3.4.2 (33355-5), backend Shizuku-Next
+  14.0.47-next. Started Shizuku through its USB-debugging start flow.
+  Enabled Shark-en Auto root on boot and granted its required Display
+  over other apps permission for the test. No flash performed.
+- First injected `am start ... --ez auto_root true` with Shizuku already
+  authorized at17:50:43. Logs reached `Auto root on boot: starting` then
+  `running`. A pending real BOOT_COMPLETED was delivered at the same time
+  (BroadcastQueue enqueued17:50:42.961, to com.shark.kty target package);
+  receiver also launched its own auto_root Activity, causing two
+  concurrent native attempts and History Failed1.8s at17:50:43
+  (`page event discovery unreliable: pairs=0`). This duplicate was a
+  test-injection overlap, not treated as normal behavior or a regression
+  proof. Per runner safety rule no same-boot retry was made; cold-rebooted.
+- Clean reboot: boot_completed at17:52:44; AutoRootBootReceiver actually
+  started Shark-en at17:52:46.943 and its Activity at17:52:47.067.
+  Shark-en Logs screenshot shows `17:52:47 Auto root on boot: starting`
+  and `Requested shell binder`; History pending while Shizuku was not
+  running. Shizuku-Next boot-start did not start the server (wireless
+  debugging was off at boot); no root was attempted while unavailable.
+- After unlock, started Shizuku via USB-debugging flow again (server
+  uid shell, transport adb); without relaunching Shark-en, the pending
+  auto-root fired at17:54:16.542: `Auto root on boot: running`. In-app
+  History NEW SUCCESS: timestamp12-31 17:54:16, OnePlus12, KernelSU Next,
+  CVE-2026-98260-6.1.141-OP12, Success5.9s. Full fields:
+  SHARK_VERSION_NAME=2.6.19/CODE20619, BACKEND=Shizuku,
+  CLASSIFIER_MODEL=CPH2573/DEVICE=OP595DL1/PRODUCT=CPH2573IN,
+  RESULT=SUCCESS, EXIT=0, DURATION=5935ms. Native: late-load rc=0,
+  KSU_LOADED, exploit exit=0; shell `su -c id` gave uid=0(root)/
+  uid=0(root)/gid=0(root) context=u:r:ksu:s0, getenforce Enforcing;
+  KernelSU-Next UI showed Working / LKM(GKI2) / v3.4.2.
+- #279 comment8249401518 posted this on-device validation; issue closed
+  COMPLETED at2026-12-31T08:55:36Z. Open issues now2: #276 c5,#258 c3.
+  This validates the real BOOT_COMPLETED receiver + later authorization
+  retry path; it does not change any profile/manager verification table.
+- Test settings restored: Shark-en Auto root on boot OFF (screenshot47),
+  Overlay appop back to default, Shizuku Stop (server gone), Shizuku
+  Start on boot OFF (screenshot50), adb_wifi_enabled0, auto_rotate0/
+  user_rotation0. Installed2.6.19 remains. Kernel is still temporarily
+  rooted until the next reboot; user informed. No flash performed.
+- Side effect observed on this OP12 while operating Shizuku-Next:
+  repeated instances of accelerometer_rotation flipping0→1; restored0
+  after each. Timing shows it happened on Shizuku-Next foreground/start
+  operations, including simply opening the app. Earlier attribution
+  specifically to Start on boot was too narrow; root cause not proven
+  in app code. User was told and Auto-rotate is left OFF.
+- Evidence folder: shark-98260-op12-research/op12test-2619/ . Key files:
+  44-history-success-full.txt (186 lines,9135 chars,
+  sha2564807bf874fbe9e354c74069249cfa9b72c8439a38a6e7eab577a6807a8b244e0),
+  40-real-boot-autoroot.logcat, 40-kernelsu-working.png,
+  43-history-success.png, 44-history-success-detail.png, 28-full-logcat...
+  user settings not affected by local research files.
+
 ### 17:30 JST Dec31 own-side: NOTE15 manager warning hotfix, released 2.6.19
 
 - Acted on the remaining manager-verification review item for the #95
