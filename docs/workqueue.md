@@ -10565,6 +10565,39 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 07:00 JST Jan1 2027 patrol + own-side: no activity, waits only
+
+- Scope since the preceding patrol receipt at06:00:35 through live check
+  07:00:15 JST. Open Issue2:#276 c13,bug and #282 c1,enhancement;
+  openPR1:#253 c4,needs-info,reviews0,reviewcomments0,MERGEABLE/CLEAN.
+  #276/#282 snapshots equal06:00. No new issues/PRs/comments/review
+  comments/reviews/updated/closed in period. A first PR list read had
+  transient UNKNOWN; REST read returned mergeable=true,clean with
+  updated_at unchanged. No actionable own-side Shark-en task.
+- main=origin509f46e75a41ebfadc2ec2ecaea57894f3f91bd0; android-build
+  53041419842 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No Shark-en device work.
+- Waits: PR#253 needs the author3/3 clean-boot evidence (PR not
+  subject to48h close); #276 is evidence-complete with needs-info
+  removed and remains an untested-device iQOO15R bug report, no
+  promised fix/support/ETA or active investigation; #282 remains an
+  enhancement for consideration,no implementation/ETA and no input
+  requested. #281/#283 closed.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-80521: upstream=fork main
+  769eb8d16f2ca02220d78a65644235ff46f591ec identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; GPL-2.0-only with MIT component.
+  Same SHA as existing review,so no new commit/profile/validation to
+  re-evaluate. Assessment unchanged: lowest priority / high-risk
+  research reference;~2-3% reach partial and~0.5% per-attempt crash
+  risk per README; no3/3 clean-boot validation; OP16 profile is static
+  adaptation only. Licensing concern (GPL-2.0-only plus MIT component
+  into GPL-3.0 Shark-en) remains; no code imported and no device test.
+
 ### 06:30 JST Jan1 2027 own-side check: no new activity, no actionable task
 
 - Live check06:30:05; scope since06:00:35. Open Issue#276 c13,bug and
