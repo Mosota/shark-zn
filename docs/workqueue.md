@@ -10565,6 +10565,26 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 20:00 JST Dec31 patrol: no activity; #276 remains the only open issue
+
+- Scope 2026-12-31 19:00-20:00 JST (live check started20:02 due turn
+  timing). Open issues1: #276 c5,bug; body+comments hash-match19:00.
+  New issues/PRs0; new comments/reviews0; reviewcomments0; closed0.
+  OpenPR#253 c4,reviews0,reviewcomments0,MERGEABLE/CLEAN, unchanged.
+- Latest Shark-en_2.6.20 latest=True unchanged. main=origin
+  f44673a38cb7ba151d3c20229cb189f8eca53f46; android-build52948380482
+  success. No new own-side task. Waits: PR#253 author3/3 evidence;
+  #276 complete-evidence untested V2562 collision bug, no promised
+  action/ETA. Separate Flasher_Builder OP12 Linux-script work not part
+  of this Shark-en patrol.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream52734797812 success,no dispatch.
+- Awesome rotation CVE-2026-90329: upstream=fork main
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6 identical; no releases,
+  openPR0; MPL-2.0 baseline unchanged; research/watch only.
+
 ### 19:30 JST Dec31 own-side check: no new activity, waits only
 
 - Live check: main=origin 3a7a8f7ef58f94cba811d0a8398f038baa734566;
