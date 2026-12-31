@@ -10565,6 +10565,29 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 08:14 JST Jan1 2027 owner asked about#276: closed as unsupported iQOO15R collision
+
+- Owner asked what to do about#276. Re-read the full issue/comments,
+  README policy and the#257 precedent for iQOO15 sharing the verified
+  V2562 kernel. iQOO15R (I2508) is outside the original five families;
+  sharing the exact V2562 kernel with the verified vivo X300 Ultra only
+  makes it an untested collision that may be tried at own risk. It does
+  not establish a supported/verified profile. The earlier decision to
+  keep it open as an untested-device bug report was inconsistent with
+  #257 and README's profile-based support policy.
+- Evidence supplied: wake-delay/deep-sleep-freeze reports, one
+  clean-boot2.6.20 history, recovery method, no-root observation and
+  pstore attachment. This is not a3/3 validation and does not verify
+  iQOO15R. No fix/validation/support/ETA offered.
+- Corrected own comment8265321327 via PATCH at23:13:50Z (removed the
+  statement that the issue should stay open as a bug). Posted concise
+  correction closure comment8267759022 at23:13:51Z explaining the
+  untested collision/out-of-scope status. Added `wontfix`, removed
+  `bug`, closed#276 as NOT_PLANNED at23:13:53Z. Final state CLOSED,
+  labels [wontfix], comments14. No device test or code change. Open
+  issues after closure:1 (#282,enhancement); openPR1:#253 c4,
+  needs-info,reviews0.
+
 ### 08:00 JST Jan1 2027 patrol + own-side: #284 handled at07:30, otherwise no activity
 
 - Scope the whole hour07:00:15-08:00:15 JST (first live read08:00:15).
