@@ -10565,18 +10565,22 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
-### 01:30 JST Jan1 2027 own-side check: no new activity, no actionable task
+### 02:30 JST Jan1 2027 own-side check: no new activity; #282 awaits consideration
 
-- Live check01:30:03; scope since01:00:18. Open Issue#276 c5,bug and
-  openPR#253 c4,reviews0,MERGEABLE/CLEAN unchanged. Issue comments0,
-  PR review comments0, issue/PR updated items0. No actionable own-side
-  Shark-en task.
-- main=origin293e5dc2e1806c8f2994aa7bf79db1cbff289bbb; android-build
-  52995501058 completed/success. Latest Shark-en_2.6.20 unchanged.
-- Waits unchanged: PR#253 awaits author3/3 clean-boot evidence (PR not
-  subject to48h close); #276 remains an untested-device iQOO15R
-  wake-delay bug report with evidence already supplied,no promised
-  fix/support/ETA. #281 closed,no further input. No Shark-en device work.
+- Live check02:30:03; scope since the preceding patrol triage at02:00:48.
+  Open Issue2:#282 c1,enhancement (owner triage comment from the preceding
+  patrol) and #276 c5,bug; openPR1:#253 c4,reviews0,MERGEABLE/CLEAN.
+  #282 updated_at is exactly the prior owner comment time; no new issue
+  comments or PR review comments in period. No other updated/new/closed
+  items. #276 and PR#253 unchanged. No actionable own-side Shark-en task.
+- main=origin4e7ee750b7113e10115cbb57197c45ebd3c9b5b9; android-build
+  53004550664 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No Shark-en device work.
+- Waits: PR#253 needs the author3/3 clean-boot evidence (PR not subject
+  to48h close); #276 is an untested-device iQOO15R wake-delay bug report
+  with evidence supplied and no promised fix/support/ETA. #282 stays open
+  as an enhancement for consideration; no implementation or ETA promised
+  and no input currently requested. #281 remains closed.
 
 ### 02:00 JST Jan1 2027 patrol + own-side: #282 update-prompt enhancement triaged
 
@@ -10619,6 +10623,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   License is GPL-2.0-only with an MIT component; generic GPL-2.0-only
   into Shark-en GPL-3.0 combination concern remains. No code imported
   and no device test.
+
+### 01:30 JST Jan1 2027 own-side check: no new activity, no actionable task
+
+- Live check01:30:03; scope since01:00:18. Open Issue#276 c5,bug and
+  openPR#253 c4,reviews0,MERGEABLE/CLEAN unchanged. Issue comments0,
+  PR review comments0, issue/PR updated items0. No actionable own-side
+  Shark-en task.
+- main=origin293e5dc2e1806c8f2994aa7bf79db1cbff289bbb; android-build
+  52995501058 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waits unchanged: PR#253 awaits author3/3 clean-boot evidence (PR not
+  subject to48h close); #276 remains an untested-device iQOO15R
+  wake-delay bug report with evidence already supplied,no promised
+  fix/support/ETA. #281 closed,no further input. No Shark-en device work.
 
 ### 01:00 JST Jan1 2027 patrol + own-side: no activity, waits only
 
