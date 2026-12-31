@@ -10565,6 +10565,37 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 07:30 JST Jan1 2027 own-side check: new #284 Samsung request closed
+
+- Scope since the07:00 live check (07:00:15) through final state07:30:26
+  JST. Live list at07:30:03 found new Issue#284 "Request for Temporary
+  Root Support - Samsung Galaxy S23+ (SM-S916B)" created22:26:48Z
+  (07:26:48 JST), c0/unlabeled. Final open Issue2:#276 c13,bug and #282
+  c1,enhancement; openPR1:#253 c4,needs-info,reviews0,reviewcomments0,
+  mergeable=true,clean (first list read had transient UNKNOWN; REST
+  reverified). Period: new Issue1,updated1 (#284),closed1 (#284),
+  normal comments1 (owner policy comment),review comments0,reviews0.
+  #276/#282/#253 unchanged.
+- #284 is a new-device support request for Samsung Galaxy S23+
+  SM-S916B,S916BXXSAGZL3, kernel5.15.197-...-abS916BXXSAGZL3, same
+  model/firmware/kernel as already-closed #278. Applied README policy:
+  one concise English comment (`issuecomment-8267000292` at22:30:17Z),
+  label`wontfix`, CLOSED/NOT_PLANNED at22:30:19Z. Comment: "New device
+  support requests are closed (see README). Samsung Galaxy S23+
+  (SM-S916B) is outside the five families eligible for further
+  verification; this is the same unsupported firmware/kernel request
+  as closed #278. Closing as not planned; no support is promised."
+  No repro request,extra label,support promise,or device test. Device
+  request dedupe run53048356578 completed/skipped; manual patrol handled.
+- main=origin62f2664c0eb910429aa9819feeaf98731d9b7ba7; android-build
+  53045137348 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No actionable own-side code task; no Shark-en device work.
+- Waits unchanged: PR#253 author3/3 clean-boot evidence (PR not48h-close
+  target); #276 evidence-complete iQOO15R untested-device bug report,
+  no promised fix/support/ETA or active investigation; #282 open
+  enhancement for consideration,no implementation/ETA and no input
+  requested. #281/#283/#284 closed.
+
 ### 07:00 JST Jan1 2027 patrol + own-side: no activity, waits only
 
 - Scope since the preceding patrol receipt at06:00:35 through live check
