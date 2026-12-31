@@ -10565,6 +10565,49 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 03:00 JST Jan1 2027 patrol + own-side: #283 new-device request closed; otherwise waits
+
+- Scope after the preceding patrol action at02:00:48 through03:00:16
+  JST (first live read03:00:16, after12s settle). The refresh found new
+  Issue#283 "Device request sharp aqua's r6 model SH-51B" created
+  17:37:26Z (02:37:26 JST), c0, unlabeled. Final open Issue2:#276 c5,bug
+  and #282 c1,enhancement; openPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN. #276,#282 and PR#253 snapshots equal
+  02:00. Period: new Issue1, updated1, closed1, normal issue comments1
+  (owner policy comment), PR review comments0, PR reviews0.
+- #283 is Sharp AQUOS R6 (SH-51B),5.4.233-qgki: a new-device support
+  request, not the prior new-device #281. No prior SH-51B/AQUOS R6 issue
+  found. Applied README policy: one short English comment
+  (`issuecomment-8261647719` at18:00:27Z), label `wontfix`, state
+  CLOSED / NOT_PLANNED at18:00:29Z. Comment: "New device support requests
+  are closed (see README). Sharp AQUOS R6 (SH-51B) is outside the five
+  families eligible for further verification, and this kernel is not
+  supported. Closing as not planned; no support is promised."
+  No repro request, support promise, or device test. Device request
+  dedupe run53009817415 completed/skipped; manual patrol handled it.
+- main=origin9abc0785e610b02ff941a6ec39b337efff19c479; android-build
+  53008787576 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No actionable own-side task; no Shark-en device work.
+- Waits unchanged: PR#253 awaits author3/3 clean-boot evidence (PR not
+  subject to48h close); #276 is an untested-device iQOO15R wake-delay
+  bug report with evidence supplied,no promised fix/support/ETA. #282
+  remains an enhancement for consideration,no implementation/ETA and
+  no input currently requested. #281/#283 remain closed.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; GPL-2.0-only. Same SHA as the
+  existing review, so no new commit/profile/validation to re-evaluate.
+  Existing assessment unchanged: P2 research / possible independent
+  OP16 fallback for the already-verified PYB110 g5489049 build, but
+  only one clean-boot validation and no3/3. GPL-2.0-only versus
+  GPL-3.0 Shark-en licensing concern remains; no code imported and no
+  device test.
+
 ### 02:30 JST Jan1 2027 own-side check: no new activity; #282 awaits consideration
 
 - Live check02:30:03; scope since the preceding patrol triage at02:00:48.
