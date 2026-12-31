@@ -10565,6 +10565,43 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 08:00 JST Jan1 2027 patrol + own-side: #284 handled at07:30, otherwise no activity
+
+- Scope the whole hour07:00:15-08:00:15 JST (first live read08:00:15).
+  The only activity was new #284 at07:26:48 JST, handled in the07:30
+  own-side check and already recorded; after its closure update
+  (07:30:26) through08:00:15, comments0, review comments0, updated/new/
+  closed items0. Final open Issue2:#276 c13,bug and #282 c1,enhancement;
+  openPR1:#253 c4,needs-info,reviews0,reviewcomments0,mergeable=true,
+  clean (first list read had transient UNKNOWN; REST reverified).
+  #276/#282 snapshots equal07:00.
+- Period totals for the patrol: new Issue1 (#284 new-device request,
+  closed not planned at07:30, `wontfix`, one owner policy comment
+  issuecomment-8267000292), updated1 (#284), closed1 (#284), normal
+  comments1 (owner), review comments0,reviews0. Details in the07:30
+  entry below; no new action taken this hour beyond recording.
+- main=origin1c449f5845141efc0ce4f3453f4ba39ecd106e33; android-build
+  53048804498 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No actionable own-side code task; no Shark-en device work.
+- Waits unchanged: PR#253 author3/3 clean-boot evidence (PR not
+  subject to48h close); #276 evidence-complete untested-device
+  iQOO15R bug report,no promised fix/support/ETA or active
+  investigation; #282 enhancement for consideration,no implementation/
+  ETA and no input requested. #281/#283/#284 closed.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; GPL-2.0-only. Same SHA as
+  existing review,no new commit/profile/validation. Assessment
+  unchanged:P2 research / possible independent OP16 fallback for the
+  already-verified PYB110 g5489049 build, but only one clean-boot
+  validation and no3/3. GPL-2.0-only vs GPL-3.0 Shark-en license
+  concern remains watch-only; no code imported and no device test.
+
 ### 07:30 JST Jan1 2027 own-side check: new #284 Samsung request closed
 
 - Scope since the07:00 live check (07:00:15) through final state07:30:26
