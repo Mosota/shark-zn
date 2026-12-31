@@ -10565,6 +10565,35 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 18:00 JST Dec31 patrol: #279 on-device validated and closed;2 open issues
+
+- Scope 2026-12-31 17:00-18:00 JST. Open issues2 now: #276 c5,#258 c3,
+  total8 comments; bodies+comments hash-match14:00 snapshots (no new
+  activity). No new issues/PRs. OpenPR#253 c4/rev0/reviewcomments0,
+  MERGEABLE/CLEAN. New normal comments this period3, all on closed
+  threads: owner announcements on #95/#279 and em1m acknowledgment.
+  Closed this period1: #279.
+- #95 owner comment8249031395 at08:37:40Z announced2.6.19 manager gate.
+  em1m at08:46:17Z comment8249208893 thanked for2.6.18/19 device+gates,
+  explicitly understood tanzanite/HyperOS4+Next remains unverified,
+  unsupported,noETA; won't attempt it and considers discussion closed.
+  #95 remains CLOSED/COMPLETED c24. No reply needed and no validation
+  promised.
+- #279 on-device success: owner comment8249401518 at08:55:35Z recorded
+  official2.6.19 OP12 CPH2573IN clean-boot validation; closed COMPLETED
+  at08:55:36Z. c3. Full timeline/settings/evidence in17:30-18:00 own-side
+  entry above. Only #276,#258 remain open.
+- Latest Shark-en_2.6.19 latest=True,2.6.18 older. main=origin
+  336bf31ea50b4c826912af9710c88b6d1e485353; android-build52935337439
+  success. Code/tag a9c9980. No new own-side code task from this patrol.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream52734797812 success, no dispatch.
+- Awesome rotation CVE-2026-80770: upstream=fork main
+  3723b01d73310740cb4fc3b071fbeb082f5b72be identical; no releases,
+  openPR0; MPL-2.0 baseline unchanged; research/watch only.
+
 ### 17:30-18:00 JST Dec31 own-side: OP12 on-device Auto-root validation (#279)
 
 - With explicit user permission, installed official2.6.19 on the OP12
