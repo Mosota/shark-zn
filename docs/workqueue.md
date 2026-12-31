@@ -10565,6 +10565,25 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 08:30 JST Jan1 2027 own-side check: #282 fix green, pending release decision
+
+- Live check08:30:05; after the fix report comment at08:23:50 no new
+  comments,review comments or updated/new/closed items. Open Issue1:
+  #282 c2,enhancement; PR#253 c4,needs-info,reviews0,reviewcomments0,
+  mergeable=true,clean (list read had transient UNKNOWN; REST read
+  clean,updated_at unchanged). #276 is closed. #282's two comments are
+  both owner triage/fix reports; no reporter reply after the fix.
+- main=origindd6d654272860c6bb9751a8199d0c3c5be3e78df: fix02f702e
+  followed by docsdd6d654. android-build53054746175 (fix) and
+  53055018510 (docs) both completed/success. Latest release remains
+  Shark-en_2.6.20,so the fix is not in a published release yet.
+- Own-side status: the minimal fix is implemented/compiled/green on
+  main; #282 remains open by design until a published release includes
+  it. No release/version bump was authorized or created. Release timing
+  is the pending owner decision; no immediate ownside code task.
+  PR#253 still waits for author3/3 clean-boot evidence (PR exempt from
+  48h close). No Shark-en device work.
+
 ### 08:20-08:23 JST Jan1 2027 own-side: #282 update reminder minimal fix
 
 - Owner asked about#282, then authorized the minimal fix. Diagnosis:
