@@ -10565,6 +10565,51 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 00:00 JST Jan1 2027 patrol + own-side: #281 new-device request closed; waits otherwise
+
+- Scope 2026-12-31 23:00:09-2027-01-01 00:01:27 JST. First live read
+  at00:00:09 saw open Issue#276 c5,bug, then #281 was created at
+  15:00:09Z (00:00:09 JST) and became visible on refresh after the
+  scheduled Device request dedupe run52986445593 was skipped (event
+  `issues`, no device-request label). After policy action open is only
+  #276; openPR1:#253 c4,reviews0,reviewcomments0,MERGEABLE/CLEAN.
+  #276's body/all5 comments equal the23:00 snapshot. Other new/updated/
+  closed items:0. Period totals: new Issue1, updated1, closed1,
+  normal issue comment1 (owner policy comment), PR review comments0,
+  PR reviews0. New/closed item both #281.
+- #281 "Xiaomi 14t globe hyperos 4" was a new-device support request
+  for unsupported 6.1.162-android14-11-gddab21e1a7 (same kernel as
+  closed#274). Applied README policy: one short English comment
+  (`issuecomment-8257480548` at15:01:22Z), label `wontfix`, state
+  CLOSED / NOT_PLANNED at15:01:27Z. Comment: "New device support
+  requests are closed (see README). Xiaomi 14T is outside the five
+  families eligible for further verification, and this 6.1.162 kernel
+  is not supported. Closing as not planned; no support is promised."
+  No repro request, added support promise or device test. Earlier failed
+  CLI attempt made no change; REST action verified exactly1 comment.
+- main=origin7023a409721551b36e643695232f7ee2f72f7d44; android-build
+  52982085195 completed/success. Device request dedupe52986445593
+  completed/skipped. Latest Shark-en_2.6.20 unchanged. No actionable
+  own-side Shark-en task; no Shark-en device work.
+- Waits unchanged: PR#253 needs author3/3 clean-boot evidence (PR not
+  subject to48h close); #276 is an iQOO15R untested-device wake-delay
+  bug report with evidence already supplied,no promised fix/support/ETA.
+  #281 is closed and needs no further input.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; MPL-2.0. Same SHA as the existing
+  review,so no new commit/profile/validation to re-evaluate. Existing
+  assessment unchanged: strongest OP16 fallback candidate for future
+  R&D, but only3 successes in one boot plus a first-load proof; still
+  needs3 consecutive clean-boot successes and a proper profile plan.
+  MPL-2.0 file-level obligations and the GPL-2.0-only/Shark-en GPL-3.0
+  concern remain watch-only; no code imported and no device test.
+
 ### 23:30 JST Dec31 own-side check: no new activity, no actionable task
 
 - Live check23:30:05; scope since23:00:09. Open Issue#276 c5,bug and
