@@ -10248,6 +10248,55 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   #276 complete-evidence untested V2562 collision bug, no promised
   action/ETA. No device action.
 
+### 11:00 JST Dec31 patrol + hotfix: #279 auto-root ordering fixed in2.6.17
+
+- Scope 2026-12-31 10:00-11:00 JST, response into11:08. New issues2:
+  #279 (iamkroot,01:45:20Z) and#280 (iamkroot,01:51:38Z); no new
+  external comments. Final open issues4 (#280 c1,#279 c2,#276 c5,
+  #258 c3), total11 open comments; PR#253 c4/rev0/reviewcomments0,
+  MERGEABLE/CLEAN after transient UNKNOWN post-push recalculation.
+  Period new comments3 (all owner) for279/280, closed0, reviews0.
+- #279 bug report: "Auto-root on boot does not run when Shizuku is
+  already available at launch". Full report lacked machine-identifying
+  fields; added bug+needs-info, asked exact uname/model/device/
+  fingerprint, Shark-en version, Shizuku version/full log (comment
+  8241289715). Source inspection confirmed report: onCreate registered
+  sticky Shizuku/Stellar listeners and called refreshAuth() ->
+  maybeStartAutoRoot() before autoRootRequested was assigned; only
+  other maybeStart callers were inside refreshAuth, so already-ready
+  backend never retried after init. No device test available.
+- Fixed MainActivity: hold boot intent in local autoRootLaunchRequested
+  and publish to autoRootRequested only after kernel/profile, exploit,
+  manager, untested state initialized; call maybeStartAutoRoot once
+  after setContent; onPermissionResult(ok) also calls maybeStartAutoRoot.
+  Safety skip for untested profile/manager unchanged. Local WSL JDK21
+  clean compileDebugKotlin success; assembleRelease success with
+  ALLOW_EXPERIMENTAL false, local APK46179618B sha
+  422d1b0ab1cfff959366b72f18b32ca166ce5745826cd814e690edc7963d89d4.
+  Bumped2.6.17/20617, README/release-notes/badge updated.
+  Commit c08483415469e7f2c25beccfd49ed9683362f1d6, tag
+  Shark-en_2.6.17. release52883496679 success, published
+  2026-12-31T02:07:21Z Latest/non-prerelease; android-build52883492578
+  success. Official APK46179222B SHA-256
+  f40178572745ce68e3429ecf210c62349a3e6f0bbb2037d5ce7277e155c8917a
+  matches SHA256SUMS; aapt2 20617/2.6.17, fork v2 cert6fdce1...9f36.
+  Local debug Kotlin compile succeeded after clean (initial incremental
+  resource-packaging NPE was stale cache). No on-device boot test.
+  Stored official-stable-2617/. Removed needs-info because root cause
+  was code-confirmed; #279 remains OPEN label bug, comment8241428866
+  states fix/release, compile/CI only and asks reporter to test2.6.17.
+- #280 "Let user force-autoroot on boot, even for untested kernels/
+  managers": enhancement, not new-device request, not closed. Comment
+  8241290517: current auto-root intentionally skips untested
+  profile/manager without interactive confirmation; force opt-in
+  needs design/validation, no support/implementation/ETA promised.
+- gbl_root_hawi unchanged: upstream main d9a0f4b4..., Release1.1.28,
+  openPR0; fork c135862b... ahead5/behind0; latest scheduled Sync
+  upstream52734797812 success, no dispatch.
+- Awesome rotation CVE-2026-80521: upstream=fork769eb8d1... identical;
+  commit2026-12-16T05:04:46Z merge adapt-6.18.21-clean-lkm; no
+  releases,openPR0; GPL-2.0, baseline unchanged, research only.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
