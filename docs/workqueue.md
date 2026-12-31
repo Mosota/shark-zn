@@ -10565,6 +10565,39 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 08:20-08:23 JST Jan1 2027 own-side: #282 update reminder minimal fix
+
+- Owner asked about#282, then authorized the minimal fix. Diagnosis:
+  `MainActivity.onStart()` auto-checks updates whenever the foreground
+  guard is false; `onStop()` resets `updateCheckedThisForeground` and
+  choosing Later/outside dismiss only set `updateDialogVisible=false`.
+  Therefore every return to the app re-showed the same full-screen
+  update dialog. This is a valid UX enhancement on the supported app,
+  not an unsupported-device matter; keep open as `enhancement`.
+- Implemented in main commit02f702eb42658d9508a165e8e890931bede233b0
+  (`fix: remember deferred update version (#282)`,1 file +17/-3,
+  `app/app/src/main/java/com/shark/kty/MainActivity.kt`):
+  save the dismissed `UpdateInfo.version` under SharedPreferences
+  `pyb110` key `deferred_update_version`; the automatic onStart prompt
+  is skipped only when that stored version equals the available version.
+  Later, Back and outside-dismiss route through `deferUpdate(info)`
+  (no-op while downloading). Manual Check-for-updates remains unchanged
+  and always opens the available version; a newer version differs and
+  prompts again. No UI size change, no release/version bump.
+- Validation: local `:app:assembleDebug` with Windows JDK21 via Gradle
+  wrapper succeeded in37s; debug APK103949574 bytes,SHA-256
+  612ce7274ed7d16959eae099014a0fae64d42a3a038e93aca6aaccd5743bdffd.
+  GitHub android-build53054746175 completed/success at02f702e.
+  No Android runtime/device test and no release created. No app-module
+  unit-test source exists; compile/build verification only.
+  Issue#282 comment8267929461 reports the fix and explicitly says not
+  yet in a published release, remains open,no ETA promised. #282 c2,
+  labels[enhancement],state OPEN. No other open issues after #276 close;
+  openPR#253 c4,needs-info,reviews0 remains.
+- #276 owner decision/build also completed earlier: #276 CLOSED /
+  NOT_PLANNED labels[wontfix],docs commit4a3a420 android-build
+  53053880870 success. No device work.
+
 ### 08:14 JST Jan1 2027 owner asked about#276: closed as unsupported iQOO15R collision
 
 - Owner asked what to do about#276. Re-read the full issue/comments,
