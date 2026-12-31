@@ -10565,6 +10565,49 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 08:55-08:57 JST Jan1 2027 own-side: #282 real-device verification passed
+
+- Owner connected the OP12 and authorized testing. Device8d8e12ea:
+  PJD110,PJD110_17.0.0.100(CN01),Android17,slot A,orange,battery100,
+  Wi-Fi validated. Pre-test `com.shark.kty` was not installed. Screen
+  was locked; after swipe unlock the OPlus USB dialog was Back-dismissed.
+  First adb install was cancelled by OPlus
+  `OplusPackageInstallInterceptManager` with OPLUS_ADB_INSTALL_CANCEL
+  (status-99) while locked. After unlock, OPlus install guide showed
+  Shark-en2.6.19 and tapping its Install button produced Success.
+- Test APK was built from main02f702e with env versionName2.6.19,
+  versionCode20619 (so published2.6.20 is offered), debug-signed:
+  `shark-98260-op12-research/shark-en-2.6.19-issue282-test.apk`,
+  103949574 bytes,SHA-256
+  451267fbd1ecf267eecb8b64da43e29dfa330a1a70f701977eaa48307b0241ae.
+  Certificate SHA-256 28ce06792ea4da131beea7f10ee0cbdb7a80c716b0fcb3cd58c6d1b3047719c5.
+- 08:54:58 cold launch: UI showed `New version 2.6.20 available` /
+  `Current 2.6.19 · source GitHub` / Later / Update now. 08:55 tap
+  Later at(312,2082): dialog gone, main Home shown, SharedPreferences
+  pyb110 contained deferred_update_version=2.6.20.
+- 08:55:39 HOME then `am start -W` HOT resume of existing activity
+  (TotalTime43ms), waited10s: no dialog; pref still2.6.20.
+  08:56 About -> Check for updates at(540,1650), waited6s: manual
+  dialog shown while pref remained2.6.20.
+- 08:56 Back: dialog gone; pref became/stayed2.6.20; HOME then HOT
+  resume,10s: no dialog. 08:57 force-stop, saved pref file then changed
+  ONLY the test preference value from2.6.20 to2.6.19 via run-as/sed;
+  cold launch showed automatic2.6.20 dialog again, confirming the
+  suppression depends on same-version equality (simulated changed
+  available version; no server tampering).
+- No `Update now` tap; no APK download or app update. Evidence in
+  `shark-98260-op12-research/issue282-device-tests/`: RESULTS.md,
+  01-initial-launch.*, 02-after-later.* +02-after-later-fresh.xml,
+  03-after-resume.*, 04-about.*,05-after-manual-check.*,06-after-back.*,
+  07-after-back-resume.*,08-different-deferred-version.*,
+  prefs-before-mismatch.xml. A stale02-after-later.xml from an earlier
+  failed dump was deleted. Issue comment8268488548 reported the results;
+  #282 c3,open,enhancement.
+- Cleanup: adb uninstall com.shark.kty Success (package absent),device
+  /sdcard/issue282* removed, Launcher foreground, build/slot/boot/battery
+  unchanged. Test-only; no release/version bump; #282 remains open until
+  a published release includes02f702e. main=65a8ebf at this check.
+
 ### 08:30 JST Jan1 2027 own-side check: #282 fix green, pending release decision
 
 - Live check08:30:05; after the fix report comment at08:23:50 no new
