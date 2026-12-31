@@ -10297,6 +10297,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   commit2026-12-16T05:04:46Z merge adapt-6.18.21-clean-lkm; no
   releases,openPR0; GPL-2.0, baseline unchanged, research only.
 
+### 11:20 JST Dec31 own-side: #280 closed not planned (policy unchanged)
+
+- User confirmed the untested-device/manager policy stays unchanged and
+  asked to close#280 if it conflicts. #280 requested a setting to force
+  auto-root on boot for untested device/manager combinations, which
+  bypasses the documented safety skip and interactive risk confirmation.
+- Comment8241724359: closing as not planned; request would let auto-root
+  on boot bypass the untested safety skip, policy not changing. Added
+  wontfix (retains enhancement label); closed NOT_PLANNED at
+  2026-12-31T02:22:37Z. Not classified as a new-device request.
+- Open issues now3: #279 c2, #276 c5, #258 c3 (10 comments total).
+  No code/profile change. #279 fix remains2.6.17 awaiting device check.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
