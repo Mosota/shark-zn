@@ -10565,6 +10565,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 20:30 JST Dec31 own-side check: waits only, no actionable task
+
+- Live check20:30: open issue#276 c5 unchanged; PR#253 c4,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN. No issue comments or PR review
+  comments since20:00; no new own-side code/profile/test task.
+- main=origin f1cf679ffe2de807f2961fafb2543f9745a9e456; android-build
+  52952806965 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waits remain external: PR#253 needs author3/3 evidence (not a48h
+  needs-info close target); #276 is an untested V2562 collision bug
+  awaiting complete evidence, with no promised fix or ETA. No device
+  action. Flasher_Builder OP12 COS work in progress is a separate
+  project and not a Shark-en task.
+
 ### 20:00 JST Dec31 patrol: no activity; #276 remains the only open issue
 
 - Scope 2026-12-31 19:00-20:00 JST (live check started20:02 due turn
