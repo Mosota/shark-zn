@@ -10565,6 +10565,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 17:00 JST Dec31 patrol: 2.6.18 live; #95 conversation closed politely
+
+- Scope 2026-12-31 16:00-17:00 JST. Open issues3 (#279 c2,#276 c5,
+  #258 c3), total10 comments, no new open-thread activity. Open PR#253
+  c4/reviews0/reviewcomments0,MERGEABLE/CLEAN.
+- Closed #95 got two external comments and owner release notice. At
+  07:11:23Z em1m (comment8247282226) said they decided not to attempt the
+  untested tanzanite/HyperOS4+Next combination for now, appreciated the
+  clarification, and hoped it could be considered for verification in
+  future once a gate/verification exists; explicitly acknowledged no
+  support/validation/ETA. Owner comment8247827865 (07:39:02Z) announced
+  2.6.18 device warning gate, not validation. em1m at07:43:08Z
+  (8247909086) thanked owner and acknowledged tanzanite/HyperOS4 and
+  KernelSU Next remain unverified/no support. #95 CLOSED/COMPLETED c22.
+  No further owner reply needed; no future verification or new-device
+  promise was made.
+- Latest Shark-en_2.6.18 live, non-prerelease/Latest,published
+  07:38:40Z;2.6.17/16 older. main=origin
+  eed7349857a2dd39fe84cfd90248dd4067b0c481; android-build52925040280
+  success; release52924639005 success. Code/tag155797c.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream52734797812 success, no dispatch.
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d identical; no releases,
+  openPR0; GPL-2.0 baseline unchanged; research/watch only.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
