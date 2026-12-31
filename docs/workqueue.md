@@ -10565,6 +10565,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 19:00 JST Dec31 patrol: #258 closed; only #276 remains open
+
+- Scope 2026-12-31 18:00-19:00 JST. New issues/PRs0; comments in period1:
+  owner #258 comment8250488111 at09:46:25Z (implementation/device
+  validation/release2.6.20). Reviews0, reviewcomments0. Closed1: #258
+  COMPLETED at09:46:26Z. #279 closure was17:55, already in prior report.
+- Open issues now1: #276 c5,bug; body+all5 comments hash-match18:00.
+  Remains open: complete-evidence untested V2562 collision bug, no
+  promised action/ETA; needs-info not set. OpenPR#253 c4,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN, unchanged.
+- Latest Shark-en_2.6.20 latest=True,published09:45:43Z;2.6.19 older.
+  main=origin aa18fe5046ec0a716feef581bcec681a68b29adc;
+  android-build52942304533 success; release52941831414 success;
+  code/tag2d3ac25. No new own-side task from this patrol.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream52734797812 success,no dispatch.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical; no releases,
+  openPR0; MPL-2.0 baseline unchanged; research/watch only.
+
 ### 18:30-18:50 JST Dec31 own-side: #258 mDNS reconnect implemented/tested/released2.6.20
 
 - With OP12 still connected and user's earlier permission to continue,
