@@ -10578,6 +10578,48 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   wake-delay bug report with evidence already supplied,no promised
   fix/support/ETA. #281 closed,no further input. No Shark-en device work.
 
+### 02:00 JST Jan1 2027 patrol + own-side: #282 update-prompt enhancement triaged
+
+- Scope 2027-01-01 01:00:18-02:01:27 JST (first live read02:00:16).
+  At first open Issue#276 c5,bug; new #282 "Update available reminder"
+  was created01:54:53 JST (16:54:53Z) and appeared on the refresh.
+  Final open Issue2:#276 c5,bug and #282 c1,enhancement; openPR1:#253
+  c4,reviews0,reviewcomments0,MERGEABLE/CLEAN. #276 body/all5 comments
+  and PR#253 snapshot fields equal01:00. Period: new Issue1, updated1,
+  closed0, normal issue comments1 (owner), review comments0, PR
+  reviews0. First live read before the new issue was otherwise quiet.
+- #282 is a UX feature request about the update-available prompt being
+  full-screen and repeated on returning to the app; it is not a
+  new-device request or a crash report. No similar prior issue found.
+  Applied #280 precedent: one concise English acknowledgement comment
+  (issuecomment-8260323365 at17:00:47Z), label `enhancement`, left open
+  for consideration. No implementation, support or ETA promised; no
+  device details requested because it was triaged as an enhancement.
+  It is not an accepted own-side work item yet; no immediate actionable
+  Shark-en task.
+- main=origin14cf9490a4bee39a220b3982b71078e41b4f631a; android-build
+  52999918122 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No Shark-en device work performed.
+- Waits unchanged for PR#253 (author3/3 clean-boot evidence; PR not
+  subject to48h close) and #276 (iQOO15R untested-device wake-delay bug
+  report with evidence already supplied, no promised fix/support/ETA).
+  #281 remains closed.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-80521: upstream=fork main
+  769eb8d16f2ca02220d78a65644235ff46f591ec identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0. Same SHA as the existing review,
+  so no new commit/profile/validation to re-evaluate. Existing
+  assessment unchanged: lowest priority / high-risk research only;
+  ~2-3% reach partial and ~0.5% per-attempt crash risk per README; no
+  3/3 clean-boot validation; OP16 profile is static adaptation only.
+  License is GPL-2.0-only with an MIT component; generic GPL-2.0-only
+  into Shark-en GPL-3.0 combination concern remains. No code imported
+  and no device test.
+
 ### 01:00 JST Jan1 2027 patrol + own-side: no activity, waits only
 
 - Scope after the previous patrol's completion/closure at00:01:27 JST
