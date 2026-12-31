@@ -10179,6 +10179,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   48h auto-close); #276 complete-evidence untested V2562 collision bug,
   no promised action/ETA. No device action.
 
+### 09:45 JST Dec31 own-side: #258 effectiveness review finds limits of first pass
+
+- User asked to check whether#258's first-pass remembered Wireless ADB
+  port actually works. Source review only; no code change/device test.
+  Both Shark-en2.6.15 and2.6.16 contain commit758f30d.
+- Finding1: saved-port branch at MainActivity.startWirelessAdbPairing
+  is gated by `!WirelessAdb.connected`. WirelessAdb.connect sets
+  connected=true on success; WirelessAdb.close() has no callers, and
+  no other reset exists. Thus a retry in the same app process skips
+  the saved-port branch and enters pairing again. The previous claim
+  "next Wireless ADB action tries saved port" was too broad.
+- Finding2: Android ADB WiFi docs state adbd's TLS listener uses a
+  randomly picked port and toggling Wireless debugging starts/stops
+  TLSServer (https://android.googlesource.com/platform/packages/modules/adb/+/11279d119e0a3bcf99ba9ebccd27f4b11da219bc/docs/dev/adb_wifi.md).
+  The stored ADB key persists, but saved connection port can be stale
+  after reboot/toggle. Stale path falls back to pairing correctly, yet
+  the prompt is then not avoided. First pass helps only when app
+  process restarts while same wireless-debugging listener stays active.
+- Finding3: AdbPairingService already uses AdbMdns.TLS_CONNECT and the
+  current connection port. More durable approach: mDNS discovery of
+  _adb-tls-connect then authenticate with stored ADB key; prompt only
+  if no authorized connection is found. Candidate, not implemented.
+- Device check: only adb device a584de57 OnePlus7T/HD1900 Android17,
+  Shark-en not installed, adb_wifi_enabled0; no wireless-path device
+  test possible without preparing a suitable device. Read-only only.
+- Publication: edited prior comment8113954285 to add correction;
+  new review comment8239708327. #258 remains OPEN/enhancement, c3,
+  updated2026-12-31T00:46:17Z. No fix/ETA promised. Next action if
+  pursued: design and implement mDNS reconnect-only path plus tests.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
