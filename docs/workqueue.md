@@ -10235,6 +10235,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   "Merge branch 'adapt': standardize README and docs format"; no
   releases,openPR0; MPL-2.0, baseline unchanged, research only.
 
+### 10:30 JST Dec31 own-side check: no new activity, waits only
+
+- Live check: main=origin f07e675b1a55abd9b84f2c33194fde5c11b009e8;
+  android-build52875152368 success; latest Shark-en_2.6.16 unchanged.
+  No issue/PR comments or review comments since10:00. Open issues2
+  (#276 c5,#258 c3), total8 comments; openPR#253 c4/rev0/
+  reviewcomments0,MERGEABLE/CLEAN. No own-side code/doc/build task.
+- Waits: #258 decision on mDNS reconnect-only follow-up after09:45
+  effectiveness review (current first pass limited; no code change
+  made); PR#253 author3/3 evidence (not subject to48h auto-close);
+  #276 complete-evidence untested V2562 collision bug, no promised
+  action/ETA. No device action.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
