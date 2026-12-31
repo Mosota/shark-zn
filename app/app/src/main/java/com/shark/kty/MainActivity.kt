@@ -518,6 +518,7 @@ class MainActivity : ComponentActivity() {
             (isUntestedKunziteVariant() ||
                 isUntestedFlouriteVariant(mapped) ||
                 isUntestedOp12Cve61141Variant(mapped) ||
+                isUntestedNote15Variant(mapped) ||
                 (mapped == ExploitKind.V2562 && !isV2562Device()) ||
                 (mapped == ExploitKind.CVE61157 &&
                     kernelVersion == "6.1.157-android14-11-o-gf068d80bf43b"))
@@ -3307,6 +3308,22 @@ class MainActivity : ComponentActivity() {
             Build.MODEL.equals("CPH2573", ignoreCase = true) &&
                 Build.DEVICE.equals("OP595DL1", ignoreCase = true) &&
                 Build.PRODUCT.equals("CPH2573IN", ignoreCase = true)
+        return !verifiedDevice
+    }
+
+    /**
+     * The CVE61269_NOTE15 kernel profile was verified only on Redmi Note 15 4G
+     * (spinel). Other devices sharing the exact kernel (for example tanzanite
+     * on HyperOS 4 in #95) stay selectable under the profile-based self-risk
+     * policy but require an Untested device profile warning and confirmation.
+     */
+    private fun isUntestedNote15Variant(mapped: ExploitKind): Boolean {
+        if (mapped != ExploitKind.CVE61269_NOTE15)
+            return false
+        val verifiedDevice =
+            Build.DEVICE.equals("spinel", ignoreCase = true) &&
+                (Build.PRODUCT.equals("spinel_global", ignoreCase = true) ||
+                    Build.PRODUCT.equals("spinel_id", ignoreCase = true))
         return !verifiedDevice
     }
 

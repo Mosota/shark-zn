@@ -73,7 +73,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.17.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.18.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -120,16 +120,23 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.17)
+## Current stable (2.6.18)
 
-`Shark-en_2.6.17` is the current stable release. Verified devices and exact
+`Shark-en_2.6.18` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-verified are stable. Shark-en 2.6.17 fixes Auto root on boot when a
-privileged backend is already available and authorized at launch, and
-retains the 2.6.16 Untested-device warning gate for other OnePlus 12
-variants sharing the new 6.1.141 kernel, the 2.6.15 FLOURITE warning fix,
-the verified OnePlus 12 CPH2573 Android 16 profile, and all earlier fixes.
+verified are stable. Shark-en 2.6.18 adds the Untested device profile
+warning gate for non-spinel devices that share the Note15 4G 6.12.69
+kernel, and retains the 2.6.17 Auto-root on boot fix, the 2.6.16 OnePlus
+12 warning fix, the 2.6.15 FLOURITE warning fix, and all earlier fixes.
 
+- **Untested-device warning fix — devices sharing the Note15 4G 6.12.69
+  kernel**: verification applies only to Redmi Note 15 4G (`spinel`) on
+  `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k`. Since 2.6.18 other
+  devices sharing that kernel (for example Redmi Note 14 4G `tanzanite`
+  on HyperOS 4 in [#95](https://github.com/kpgc10kai/Shark-en/issues/95))
+  receive the Untested device profile warning and confirmation. That
+  report does not add tanzanite to the verified table or validate any
+  manager for it; no support is promised.
 - **Auto root on boot fix when a backend is already ready**: if Shizuku
   or Stellar was already available and authorized when the activity was
   created from the boot broadcast, its sticky binder callback could run
@@ -232,11 +239,11 @@ the verified OnePlus 12 CPH2573 Android 16 profile, and all earlier fixes.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.17>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.18>
 
-Stable 2.6.17 uses versionCode **20617**. Normal stable 2.6.16 and earlier
-install update in place. If you have a test build with versionCode 20617
-or higher, uninstall it before installing 2.6.17.
+Stable 2.6.18 uses versionCode **20618**. Normal stable 2.6.17 and earlier
+install update in place. If you have a test build with versionCode 20618
+or higher, uninstall it before installing 2.6.18.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another

@@ -8,6 +8,36 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.18
+
+Shark-en 2.6.18 fixes the missing **Untested device profile** warning for
+non-spinel devices that resolve to the Note15 4G 6.12.69 profile. The
+issue was reported as a tanzanite/HyperOS 4 question in
+[#95](https://github.com/kpgc10kai/Shark-en/issues/95). All 2.6.17 changes
+remain.
+
+### Fixed: untracked devices on the Note15 4G 6.12.69 kernel skipped the warning
+
+- `CVE61269_NOTE15` on `6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k`
+  was verified on Redmi Note 15 4G (`spinel`, products `spinel_global`
+  and `spinel_id`). Other models and products on that exact kernel now
+  receive the Untested device profile warning and confirmation before
+  One-click root, and Auto root on boot keeps skipping them.
+- The reported Redmi Note 14 4G `tanzanite` on HyperOS 4
+  `OS4.0.1.0.XOGMIXM` (fingerprint product `tanzanite_global`, kernel
+  above) is not added to the verified table. KernelSU Next on that
+  configuration is not validated by this change, and no support is
+  promised.
+- This changes the device-warning gate only. Profiles, native runners,
+  manager choices, and the verification list used for Untested manager
+  warnings are unchanged.
+
+### Upgrade
+
+- Stable 2.6.18 uses versionCode **20618**. Normal stable 2.6.17 and earlier
+  install update in place. If a test build with versionCode 20618 or higher
+  is installed, uninstall it before installing 2.6.18.
+
 ## What's new in 2.6.17
 
 Shark-en 2.6.17 fixes the Auto root on boot startup-ordering bug reported

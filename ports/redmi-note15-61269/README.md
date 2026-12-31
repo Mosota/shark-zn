@@ -80,3 +80,13 @@ copy_process    0xffffffc0800f42d8
 ```
 
 Verified on hardware with 3/3 clean boots; included in `Shark-en_2.5.8` stable.
+
+## Untracked collisions since 2.6.18
+
+Verification applies only to Redmi Note 15 4G (`spinel`, products
+`spinel_global` / `spinel_id`). Other devices that resolve to
+`CVE61269_NOTE15` on this kernel receive the Untested device profile
+warning and confirmation. The confirmed example is Redmi Note 14 4G
+`tanzanite` (`tanzanite_global`) on HyperOS 4 `OS4.0.1.0.XOGMIXM`, whose
+exact kernel and fingerprint were reported in #95. It is not added to the
+verified table and no manager is validated for it by this gate.

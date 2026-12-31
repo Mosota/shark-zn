@@ -65,6 +65,15 @@ includes Xiaomi 14 Pro `shennong` (#275), Redmi Turbo 3 `peridot`,
 POCO F7 Pro `zorn`, Redmi Note 15 Pro+ 5G and other regional products.
 User success reports do not promote these untracked devices.
 
+Since Shark-en 2.6.18, non-spinel devices that share the Redmi Note 15 4G
+`6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k` kernel receive the same
+Untested device profile warning and confirmation. The confirmed example is
+Redmi Note 14 4G `tanzanite` (product `tanzanite_global`) on HyperOS 4
+`OS4.0.1.0.XOGMIXM`, reported in #95. Only `spinel` with product
+`spinel_global` or `spinel_id` is exempt. The reporter supplied the exact
+kernel and fingerprint; this is a device-collision warning fix, not
+validation of tanzanite or of any manager on it.
+
 When a single kernel release has several device-dependent engines, the app
 still uses device identifiers to choose among them. That heuristic is not a
 validation of the device-profile pair. Profiles marked experimental in the
