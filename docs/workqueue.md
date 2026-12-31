@@ -10565,6 +10565,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 23:00 JST Dec31 patrol + own-side: no activity, waits only
+
+- Scope 2026-12-31 22:00:03-23:00:09 JST. Open Issue1:#276 c5,bug;
+  body/all5 comments identical to22:00 snapshot. OpenPR1:#253 c4,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN; body/comments/reviews unchanged.
+  Common snapshot fields equal to22:00 (new head fields were only added
+  to the collector schema, not a remote change; timeline since22:00 empty).
+  New issues/PRs/comments/review comments/reviews/closed in period:0.
+- main=origin fe563af1578622cfe7997667fa82a9d6bc69697d; android-build
+  52975041414 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No actionable own-side Shark-en task; no on-device write/test.
+- Waits unchanged: PR#253 needs the author's3/3 clean-boot evidence
+  (not48h-close target). #276 is an iQOO15R untested-device wake-delay
+  bug report with evidence already supplied; no fix/support/ETA or
+  active investigation is promised. Kept open as a bug report.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-80770: upstream=fork main
+  3723b01d73310740cb4fc3b071fbeb082f5b72be identical,ahead0/behind0;
+  no releases,tags,openPRs or open issues;MPL-2.0. Same SHA as the
+  existing review,so no new commit/profile/validation to re-evaluate.
+  Existing assessment unchanged: research backup for the already
+  verified PYB110 build,3 hits in one boot not3 clean boots;no code
+  imported and no device test. License/risk watch only.
+
 ### 22:30 JST Dec31 own-side check: no new activity, no actionable task
 
 - Live check22:40 (scheduled turn started late); scope since22:00.
