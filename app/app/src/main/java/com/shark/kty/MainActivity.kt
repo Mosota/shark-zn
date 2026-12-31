@@ -189,6 +189,7 @@ import com.itos.coui.topappbar.TopAppBarButton
 import android.content.Context
 
 private const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
+private const val UPDATE_DEFERRED_VERSION_PREF = "deferred_update_version"
 
 private data class LicenseText(
     val name: String,
@@ -348,6 +349,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun isUpdateDeferred(version: String): Boolean =
+        getSharedPreferences("pyb110", MODE_PRIVATE)
+            .getString(UPDATE_DEFERRED_VERSION_PREF, null) == version
+
+    private fun deferUpdate(info: UpdateInfo) {
+        if (updateDownloading) return
+        getSharedPreferences("pyb110", MODE_PRIVATE)
+            .edit()
+            .putString(UPDATE_DEFERRED_VERSION_PREF, info.version)
+            .apply()
+        updateDialogVisible = false
+    }
+
     override fun onResume() {
         super.onResume()
         pairingHelperEnabled = isPairingAccessibilityEnabled()
@@ -365,7 +379,7 @@ class MainActivity : ComponentActivity() {
                 UpdateChecker.check(applicationContext)
             }.getOrNull()) {
                 is UpdateCheckResult.Available -> {
-                    if (!updateDialogVisible) {
+                    if (!updateDialogVisible && !isUpdateDeferred(result.info.version)) {
                         pendingUpdate = result.info
                         pendingApk = null
                         updateError = null
@@ -1120,7 +1134,7 @@ class MainActivity : ComponentActivity() {
         val scheme = CouiTheme.colorScheme
         val accent = scheme.accent
         Dialog(
-            onDismissRequest = { if (!updateDownloading) updateDialogVisible = false },
+            onDismissRequest = { deferUpdate(info) },
             title = stringResource(R.string.update_found, info.version),
             confirmAction = CouiDialogAction(
                 text = when {
@@ -1161,7 +1175,7 @@ class MainActivity : ComponentActivity() {
             ),
             dismissAction = CouiDialogAction(
                 text = stringResource(R.string.later),
-                onClick = { updateDialogVisible = false },
+                onClick = { deferUpdate(info) },
                 enabled = !updateDownloading
             ),
             visible = updateDialogVisible
