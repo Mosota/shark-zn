@@ -8,6 +8,31 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.19
+
+Shark-en 2.6.19 restores the **Untested manager** warning for non-KernelSU
+managers on the Note15 4G 6.12.69 profile. It follows the 2.6.18
+device-collision warning fix for #95. All 2.6.18 changes remain.
+
+### Fixed: non-KernelSU managers on CVE61269_NOTE15 were treated as verified
+
+- The documented verification for `CVE61269_NOTE15` (Redmi Note 15 4G,
+  6.12.69 g0a1) used KernelSU. KernelSU is now the explicit verified
+  manager for this profile.
+- Other real managers, including KernelSU Next, remain selectable through
+  the manager-aware legacy K61269 runner, but now receive the existing
+  **Untested manager** warning, explicit confirmation before One-click
+  root, and Auto-root on boot skip.
+- The 2.6.18 Untested device profile gate for non-spinel devices on the
+  same kernel is unchanged. This does not validate KernelSU Next or
+  tanzanite, and other profile manager rules are unchanged.
+
+### Upgrade
+
+- Stable 2.6.19 uses versionCode **20619**. Normal stable 2.6.18 and earlier
+  install update in place. If a test build with versionCode 20619 or higher
+  is installed, uninstall it before installing 2.6.19.
+
 ## What's new in 2.6.18
 
 Shark-en 2.6.18 fixes the missing **Untested device profile** warning for

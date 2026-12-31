@@ -3394,6 +3394,10 @@ class MainActivity : ComponentActivity() {
                 ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
             // The X300 Pro chain still pairs its bundled Next image only.
             exploit == ExploitKind.CVE61258_X300PRO -> listOf(ManagerKind.NEXT)
+            // Redmi Note 15 4G was verified with KernelSU only. The legacy
+            // K61269 runner consumes the selected package, so the other real
+            // managers remain selectable as untested choices with a warning.
+            exploit == ExploitKind.CVE61269_NOTE15 -> listOf(ManagerKind.KERNELSU)
             // Base OP12 was validated with KernelSU, FinaSU and BakaSU.
             // FinaSU was also validated for FLOURITE through its separate
             // manager-aware runner in 20616: three consecutive clean-boot
@@ -3436,6 +3440,8 @@ class MainActivity : ComponentActivity() {
      */
     private fun managerChoices(): List<ManagerKind> = when {
         isCve61157Family() || exploit == ExploitKind.CVE61118_OP12 || exploit == ExploitKind.CVE61118_OP12_EU || exploit == ExploitKind.CVE61141_OP12 ->
+            ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+        exploit == ExploitKind.CVE61269_NOTE15 ->
             ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
         else -> verifiedManagerChoices()
     }

@@ -90,3 +90,10 @@ warning and confirmation. The confirmed example is Redmi Note 14 4G
 `tanzanite` (`tanzanite_global`) on HyperOS 4 `OS4.0.1.0.XOGMIXM`, whose
 exact kernel and fingerprint were reported in #95. It is not added to the
 verified table and no manager is validated for it by this gate.
+
+## Manager verification since 2.6.19
+
+The verified manager for `CVE61269_NOTE15` is KernelSU. Other real managers
+remain selectable through the manager-aware legacy runner, but show the
+Untested manager warning and confirmation and skip auto-root-on-boot.
+KernelSU Next is not verified on this profile.

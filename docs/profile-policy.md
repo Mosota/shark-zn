@@ -74,6 +74,13 @@ Redmi Note 14 4G `tanzanite` (product `tanzanite_global`) on HyperOS 4
 kernel and fingerprint; this is a device-collision warning fix, not
 validation of tanzanite or of any manager on it.
 
+For the Note15 4G `CVE61269_NOTE15` profile, KernelSU is the documented
+verified manager. Since Shark-en 2.6.19 the other real managers remain
+selectable but are untested: they show **Untested manager**, require
+explicit confirmation, and skip auto-root-on-boot. KernelSU Next has not
+been validated on this profile. Other profiles' manager lists are
+unchanged.
+
 When a single kernel release has several device-dependent engines, the app
 still uses device identifiers to choose among them. That heuristic is not a
 validation of the device-profile pair. Profiles marked experimental in the
