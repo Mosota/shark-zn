@@ -10209,6 +10209,32 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   updated2026-12-31T00:46:17Z. No fix/ETA promised. Next action if
   pursued: design and implement mDNS reconnect-only path plus tests.
 
+### 10:00 JST Dec31 patrol: new #278 closed, #258 review update, no external activity
+
+- Scope 2026-12-31 09:00-10:00 JST. Open issues now2 (#276 c5,#258 c3),
+  total8 comments; open PR#253 c4/rev0/reviewcomments0,MERGEABLE/CLEAN
+  after recalculation. Period updates2 (#278,#258), new Issue1 (#278),
+  new comments2 (both owner: #258 review, #278 closing notice).
+- #278 created00:39:57Z by MyDNSVPN: Samsung Galaxy S23+ SM-S916B,
+  Android17/OneUI9, firmware S916BXXSAGZL3, kernel
+  5.15.197-android13-8-34343818-abS916BXXSAGZL3, EUX, asks to add exact
+  device/kernel/firmware support after Unsupported. This is a new-device
+  support request. Added wontfix; short English comment8239998001;
+  closed NOT_PLANNED at01:00:23Z. No logs requested/promise.
+- #258 c3 updated00:46:17Z by owner's effectiveness-review comment
+  (edit prior8113954285 + new8239708327, recorded in09:45 own-side
+  entry); no external comment. #276 c5 unchanged. PR#253 unchanged.
+- Latest Shark-en_2.6.16 unchanged; main=origin
+  74f7cba0291bf9adcd99c9e316872e23f08b2f82; android-build52873211916
+  success. No own-side code/build task.
+- gbl_root_hawi unchanged: upstream main d9a0f4b4..., Release1.1.28,
+  openPR0; fork c135862b... ahead5/behind0; latest scheduled Sync
+  upstream52734797812 success, no dispatch.
+- Awesome rotation resumed on CVE-2026-90329 (09:00 had repeated80521):
+  upstream=fork main2df5cd3d..., identical; commit2026-12-16T08:06:30Z
+  "Merge branch 'adapt': standardize README and docs format"; no
+  releases,openPR0; MPL-2.0, baseline unchanged, research only.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
