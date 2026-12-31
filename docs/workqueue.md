@@ -10534,6 +10534,37 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   2026-12-16T05:04:46Z adapt-6.18.21-clean-lkm merge; no releases,
   openPR0; GPL-2.0, baseline unchanged; research/watch only.
 
+### 16:30 JST Dec31 own-side: Note15 collision warning hotfix, released 2.6.18
+
+- Acted on the16:00 review item. Added `isUntestedNote15Variant(mapped)`
+  to MainActivity's untestedProfile conditions: `CVE61269_NOTE15` is
+  exempt only for Redmi Note15 4G `spinel` with product `spinel_global`
+  or `spinel_id`; other devices on the exact Note15 g0a1 6.12.69 kernel
+  now get Untested device profile warning/confirmation, and auto-root
+  keeps skipping them. This includes tanzanite_global on HyperOS4
+  reported in #95. No verified profile/runner/manager list changed;
+  the broad Untested manager fallback remains a separate review item.
+- Version20618/2.6.18; README/release-notes/profile-policy/Note15 port
+  note/badge updated. Local WSL Gradle :app:compileDebugKotlin and
+  :app:assembleRelease succeeded (existing deprecation warnings only).
+- Code commit155797c42ae5c92cbcf11b37fe4b255ff3f0c7cf pushed to main;
+  android-build52924359178 success. Annotated tag Shark-en_2.6.18 on
+  that commit pushed; release run52924639005 success.
+- Release LIVE non-draft/non-prerelease/Latest, published
+  2026-12-31T07:38:40Z (16:38 JST):
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.18 .
+  Official APK46179430B SHA256
+  01728d4dffd5ef6b8f9729aba2b844c7fb81724bb6b004979a94a77ad51d1d67;
+  aapt2 versionCode20618/versionName2.6.18; signer SHA256
+  6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36.
+  Downloaded assets and SHA256SUMS match; stored in
+  shark-98260-op12-research/official-stable-2618/.
+- Notified #95 comment8247827865:2.6.18 adds the device warning for
+  non-spinel NOTE15 collisions including the reporter's tanzanite
+  HyperOS4 setup; not verified table entry, no manager validation or
+  support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
+- Post-record docs commit follows; main code/tag already155797c.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
