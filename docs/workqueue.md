@@ -10497,6 +10497,43 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   open-issue changes. Latest2.6.17; main before this record
   04d00c8915a9529459f424d6b7c24afc07f7d058. No device action.
 
+### 16:00 JST Dec31 patrol: #95 supplied HyperOS4 tanzanite kernel; untracked collision found
+
+- Scope 2026-12-31 15:30-16:00 JST. Open issues3 (#279 c2,#276 c5,
+  #258 c3), total10 comments, unchanged. One new external comment on
+  closed#95 (em1m,06:40:53Z) plus owner reply. Open PR#253 c4/rev0/
+  reviewcomments0,MERGEABLE/CLEAN after transient UNKNOWN.
+- #95 comment8246682396 provided exact HyperOS4 tanzanite data:
+  model24117RN76G/tanzanite_global, fingerprint
+  Redmi/tanzanite_global/tanzanite:17/CP2A.260605.016/OS4.0.1.0.XOGMIXM:user/release-keys,
+  kernel6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k.
+  Source maps it to CVE61269_NOTE15 (not CVE61269); README's verified
+  record for that kernel is Redmi Note15 4G spinel on OS4.0.8.0.XPGMIXM.
+  Tanzanite HyperOS4 is therefore an untracked device collision.
+- Correction/reply comment8247069265: previous "universal path" note
+  doesn't apply to this exact kernel (CVE61269_NOTE15 outside
+  supportsUniversal). However untestedProfile has no gate for this
+  tanzanite/NOTE15 collision, and verifiedManagerChoices fallback still
+  returns all real managers, so no Untested manager label appears in
+  current code. Told reporter this is policy/UI inconsistency, not
+  validation; HyperOS4 tanzanite and Next3.4.2 remain unverified, no
+  support/validation/ETA. #95 CLOSED/COMPLETED c19 unchanged.
+- Code review follow-up needed: add an explicit untested-device gate for
+  non-spinel devices that resolve to CVE61269_NOTE15, and review the
+  default manager verification set for profiles without an explicit
+  branch. Not implemented in this patrol. No device action.
+- Latest Shark-en_2.6.17 unchanged; main=origin
+  e3b1f101514dd7c394b58c1142ea5c14369eb674; android-build52916671568
+  success.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff, Release1.1.28,openPR0;
+  fork main c135862b95d887492ba6b6fcb81ca51ea418195e, ahead5/behind0;
+  latest scheduled Sync upstream52734797812 success, no dispatch.
+- Awesome rotation CVE-2026-80521: upstream=fork main
+  769eb8d16f2ca02220d78a65644235ff46f591ec identical; commit
+  2026-12-16T05:04:46Z adapt-6.18.21-clean-lkm merge; no releases,
+  openPR0; GPL-2.0, baseline unchanged; research/watch only.
+
 ### 19:00 JST Dec30 patrol: no new activity
 
 - Scope18:30-19:00JST. Open issues3 (#258c2,#267c6,#273c1), issue
