@@ -73,7 +73,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.16.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.17.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -120,16 +120,24 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.16)
+## Current stable (2.6.17)
 
-`Shark-en_2.6.16` is the current stable release. Verified devices and exact
+`Shark-en_2.6.17` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-verified are stable. Shark-en 2.6.16 adds the Untested device profile
-warning gate for other OnePlus 12 variants sharing the new 6.1.141 kernel,
-and retains the 2.6.15 FLOURITE warning fix, the OnePlus 12 CPH2573 Android
-16 `CPH2573_16.0.10.501(EX01)` profile with both KernelSU and KernelSU Next
-verified, and all earlier fixes.
+verified are stable. Shark-en 2.6.17 fixes Auto root on boot when a
+privileged backend is already available and authorized at launch, and
+retains the 2.6.16 Untested-device warning gate for other OnePlus 12
+variants sharing the new 6.1.141 kernel, the 2.6.15 FLOURITE warning fix,
+the verified OnePlus 12 CPH2573 Android 16 profile, and all earlier fixes.
 
+- **Auto root on boot fix when a backend is already ready**: if Shizuku
+  or Stellar was already available and authorized when the activity was
+  created from the boot broadcast, its sticky binder callback could run
+  `refreshAuth()` / `maybeStartAutoRoot()` before `autoRootRequested` was
+  set. The request is now evaluated once after profile, manager, and
+  exploit state are initialized, and is retried when the permission
+  result becomes granted. Profiles, native runners, manager choices, and
+  the untested-selection safety gate are unchanged.
 - **Untested-device warning fix — OnePlus 12 variants on the 6.1.141
   kernel**: verification applies only to the exact CPH2573 / OP595DL1 /
   CPH2573IN configuration. Since 2.6.16 other models or products sharing
@@ -224,11 +232,11 @@ verified, and all earlier fixes.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.16>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.17>
 
-Stable 2.6.16 uses versionCode **20616**. Normal stable 2.6.15 and earlier
-install update in place. If you have a test build with versionCode 20616
-or higher, uninstall it before installing 2.6.16.
+Stable 2.6.17 uses versionCode **20617**. Normal stable 2.6.16 and earlier
+install update in place. If you have a test build with versionCode 20617
+or higher, uninstall it before installing 2.6.17.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another

@@ -8,6 +8,37 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## What's new in 2.6.17
+
+Shark-en 2.6.17 fixes the Auto root on boot startup-ordering bug reported
+in [#279](https://github.com/kpgc10kai/Shark-en/issues/279). It retains all
+2.6.16 changes, including the Untested device warning gate for untracked
+OnePlus 12 variants.
+
+### Fixed: Auto root on boot could miss an already-ready backend
+
+- If Shizuku or Stellar was already available and authorized when
+  `MainActivity` was created from the boot broadcast, the sticky binder
+  callback ran `refreshAuth()` -> `maybeStartAutoRoot()` before
+  `autoRootRequested` was assigned. The automatic attempt therefore
+  returned early and no later callback retried it.
+- The boot request is now held locally while listeners are registered, then
+  published to `autoRootRequested` only after kernel/profile, exploit,
+  manager, and untested-selection state are initialized. One explicit
+  `maybeStartAutoRoot()` evaluation follows. A later successful permission
+  result also calls the same evaluation.
+- This is a source fix validated by local Kotlin compilation; no on-device
+  boot test has been performed yet. It does not add a force option for
+  untested devices or managers; the existing safety skip remains.
+- Profiles, native runners, manager choices, and the package signing key
+  are unchanged.
+
+### Upgrade
+
+- Stable 2.6.17 uses versionCode **20617**. Normal stable 2.6.16 and earlier
+  install update in place. If a test build with versionCode 20617 or higher
+  is installed, uninstall it before installing 2.6.17.
+
 ## What's new in 2.6.16
 
 Shark-en 2.6.16 fixes the missing **Untested device profile** warning on

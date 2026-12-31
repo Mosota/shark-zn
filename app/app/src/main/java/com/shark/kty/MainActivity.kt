@@ -338,7 +338,10 @@ class MainActivity : ComponentActivity() {
     private fun onPermissionResult(ok: Boolean) {
         authorized = ok
         addLog(if (ok) "${PrivService.pick()?.label ?: "Backend"} authorized" else "permission denied")
-        if (ok) refreshKsuAsync()
+        if (ok) {
+            refreshKsuAsync()
+            maybeStartAutoRoot()
+        }
     }
 
     override fun onResume() {
@@ -469,8 +472,12 @@ class MainActivity : ComponentActivity() {
         softRebootAfter = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean("soft_reboot_after", false)
         softRebootDelayMin = getSharedPreferences("pyb110", MODE_PRIVATE).getInt("soft_reboot_delay_min", 0)
         autoRootOnBoot = getSharedPreferences("pyb110", MODE_PRIVATE).getBoolean(AutoRootBootReceiver.KEY_ENABLED, false)
-        autoRootRequested = intent?.getBooleanExtra(AutoRootBootReceiver.EXTRA_AUTO_ROOT, false) == true
-        if (autoRootRequested) {
+        // Do not publish this before the privileged-backend callbacks above:
+        // a sticky Shizuku/Stellar binder can call refreshAuth() during
+        // registration, while exploit/manager/untestedProfile are still unset.
+        val autoRootLaunchRequested =
+            intent?.getBooleanExtra(AutoRootBootReceiver.EXTRA_AUTO_ROOT, false) == true
+        if (autoRootLaunchRequested) {
             addLog("Auto root on boot: starting")
         }
         StellarSettings.init(this)
@@ -569,6 +576,11 @@ class MainActivity : ComponentActivity() {
                 AppRoot()
             }
         }
+        // A binder that was already available at launch has already fired the
+        // sticky listener above (when autoRootRequested was still false).
+        // Evaluate once more only after all profile/manager state is ready.
+        autoRootRequested = autoRootLaunchRequested
+        maybeStartAutoRoot()
     }
 
     /* ===== Root chrome ===== */
