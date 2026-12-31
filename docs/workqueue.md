@@ -10565,6 +10565,41 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 05:00 JST Jan1 2027 patrol + own-side: no new activity, waits only
+
+- Scope after the owner reply at04:30:21 through live check05:00:15 JST.
+  Open Issue2:#276 c9,bug+needs-info and #282 c1,enhancement; openPR1:
+  #253 c4,needs-info,reviews0,reviewcomments0. #276/#282/#253 snapshots
+  equal04:30. No new issue/PR/comments/reviews/reviewcomments/updated/
+  closed after the cutoff. A first PR read returned UNKNOWN/UNKNOWN;
+  immediate REST re-read returned mergeable=true,mergeable_state=clean,
+  updated_at unchanged (2026-12-28T23:03:45Z), so not an activity change.
+  No actionable own-side Shark-en task.
+- main=origin0b5d79edbe3782befbdfa10765a12a84a414dd14; android-build
+  53025733916 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No Shark-en device work.
+- Waits unchanged: PR#253 needs author3/3 clean-boot evidence (PR not
+  subject to48h close); #276 needs the reporter's pstore clarification
+  and confirmation of `su -c id` after the2.6.20 run (needs-info clock
+  from owner reply04:30:21 JST); #282 remains an enhancement for
+  consideration,no implementation/ETA and no input requested. #281/#283
+  closed.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; MPL-2.0. Same SHA as the existing
+  review, so no new commit/profile/validation to re-evaluate. Existing
+  assessment unchanged: strongest OP16 future-fallback candidate for
+  R&D, but only three live successes in one boot plus a first-load
+  proof; still lacks3 consecutive clean-boot successes and a proper
+  profile plan, and the per-boot LKO is not distributed. MPL-2.0
+  file-level obligations and GPL-2.0-only/Shark-en GPL-3.0 concern
+  remain watch-only; no code imported and no device test.
+
 ### 04:30 JST Jan1 2027 own-side check: #276 reporter answered; two details still needed
 
 - Live check04:30:03; scope since the preceding owner reply at04:00:36
