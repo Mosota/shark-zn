@@ -10565,6 +10565,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 18:30 JST Jan1 2027 own-side check + new-device triage: #285 closed
+
+- At the18:30 scheduled own-side live check (18:30:06 JST), a new Issue
+  #285 `Requesting support for iQOO 15 CN` appeared (created09:26:24Z by
+  naibesalatanat-svg, c0, no labels). Body was only a kernel version
+  `6.12.81-android16-6-g84df9a467c3b-abogki592481371-4k` and an external
+  offsets-profile link; it is a new-device support request, not a bug
+  report. No duplicates found in title search. Device request dedupe
+  workflow53119165896 was skipped.
+- Triage per README: posted one short English comment at09:30:26Z,
+  issuecomment8277990617: `New device support requests are closed (see
+  README). Closing as not planned; no support is promised.` Added
+  `wontfix`, closed as NOT_PLANNED at09:30:29Z. Lock closed issues run
+  53119592391 success; API shows closed,locked=true,c1,updated09:30:36Z.
+  No support promised, no reproduction request, no external linked data
+  adopted, no device test.
+- Scope18:00:15-18:30:44 JST: new Issue1 (#285), new normal comment1
+  (our closure notice), closed1 (#285), updated#285; #276 closed earlier.
+  At end open Issue1:#282 c3,enhancement unchanged; openPR1:#253 c4,
+  needs-info,reviews0,reviewcomments0,MERGEABLE/CLEAN,updated_at
+  unchanged. No review/review comments. No other new activity.
+- main=origin915007dfd603426679eaaa39fc42cc6e60f34721; android-build
+  53116448802 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waiting:#282 fix02f702e is on main+device-verified; open until owner
+  release decision / next published release (no ETA). PR#253 awaits
+  author3/3 clean-boot evidence (not subject to48h close). The16:30
+  record retains the firsthand OP16 .302 boot-failure caveat.
+
 ### 18:00 JST Jan1 2027 patrol: no activity, waits only
 
 - Scope 17:00:16-18:00:15 JST. Open Issue1:#282 c3,enhancement unchanged
