@@ -10565,6 +10565,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 18:00 JST Jan1 2027 patrol: no activity, waits only
+
+- Scope 17:00:16-18:00:15 JST. Open Issue1:#282 c3,enhancement unchanged
+  (snapshot equal17:00). OpenPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0; REST MERGEABLE/CLEAN,updated_at unchanged. Period:
+  no new issues/PRs/comments/reviewcomments/reviews/updates/closed.
+  Current open comments7 (3 issue+4 PR). No actionable own-side task.
+- main=origin6165fc687deadb57d7cee1766622d2c8e1c3d107; android-build
+  53113357412 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waiting:#282 fix02f702e is on main+device-verified; open until owner
+  release decision / next published release (no ETA). PR#253 awaits
+  author3/3 clean-boot evidence (not subject to48h close). #276 closed.
+  The16:30 record retains the firsthand OP16 .302 boot-failure caveat.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d identical,upstream dated
+  2026-12-24T22:01:16Z; release0,tag0,openPR0,open issues0; GPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: tracing histogram trigger UAF; only shipped
+  target vivo PD2618/V2618A outside five families, not a drop-in for
+  supported profiles. Immediate priority low, research value if original
+  families expose same bug. One attempt per boot/needs readtracefs+UHID/
+  writable trigger; GPL-2.0-only copying into Shark-en GPL-3.0 needs
+  permission or clean-room approach. Watch-only,no code imported/no
+  device test.
+
 ### 17:30 JST Jan1 2027 own-side check: no new activity
 
 - Live17:30:04 JST; scope since17:00:16. Open Issue#282 c3,
