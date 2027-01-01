@@ -10565,6 +10565,55 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 09:00 JST Jan1 2027 patrol + own-side: #276 closed, #282 fixed and device-verified
+
+- Scope 08:00:15-09:00:27 JST. Open Issue1 at end:#282 c3,
+  enhancement; openPR1:#253 c4,needs-info,reviews0,reviewcomments0,
+  mergeable=true,clean (list read transient UNKNOWN; REST rechecked).
+  Period: new Issue0, updated2 (#276,#282), closed1 (#276), new normal
+  comments3 (all owner) plus1 edited owner comment (API returns4 comment
+  objects including the edit), review comments0,reviews0. Current open
+  comments total:#282 c3 +PR#253 c4=7. All activity is owner-led in
+  response to the direct owner requests; no external comments arrived.
+- #276: owner asked what to do; corrected prior own comment8265321327
+  at23:13:50Z and posted closure comment8267759022 at23:13:51Z.
+  Removed bug,added wontfix,closed NOT_PLANNED at23:13:53Z (c14).
+  Reason: iQOO15R I2508 is outside the five verification families and
+  only shares the V2562 kernel release; untested collision,not a
+  supported device. Evidence recorded previously;no fix/testing/support/
+  ETA offered. Docs commit4a3a420; android-build53053880870 success.
+- #282: owner authorized minimal fix. Implemented in02f702e (1file
+  +17/-3): persist dismissed UpdateInfo.version in SharedPreferences
+  pyb110 key deferred_update_version; auto onStart prompt skipped only
+  for same version; Later/Back/outside dismiss call deferUpdate; manual
+  Check-for-updates unaffected; newer version prompts again. Local
+  Windows-JDK21 :app:assembleDebug37s; CI android-build53054746175
+  success. Owner report comments8267929461 and8268488548; c3 includes
+  real-device test on OP12 PJD110 CN17 with debug2.6.19 build of same
+  fix: initial prompt shown; Later saved2.6.20; Home→HOT resume10s no
+  prompt; manual check showed prompt; Back saved2.6.20 and resume no
+  prompt; test-only stored value changed to2.6.19 re-prompted on cold
+  start. Test APK uninstalled, temp device files removed; no update
+  downloaded. #282 remains open enhancement until a published release
+  includes02f702e; no release created (owner release decision pending).
+- main=originc2e21e9e32572b25abc5a99c9a60eab5386b0198; android-build
+  53058728407 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No immediate ownside code task pending release decision; no new device
+  test without authorization (device test above was explicitly allowed).
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-80770: upstream=fork main
+  3723b01d73310740cb4fc3b071fbeb082f5b72be identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0;MPL-2.0. Same SHA as existing
+  review,no new commit/profile/validation. Assessment unchanged:
+  research backup for verified PYB110,3 hits in one boot not3 clean
+  boots;per-boot LKO not distributed. MPL-2.0 file-level obligations
+  and GPL-2.0-only/Shark-en GPL-3.0 concern remain watch-only;no code
+  imported,no device test.
+
 ### 08:55-08:57 JST Jan1 2027 own-side: #282 real-device verification passed
 
 - Owner connected the OP12 and authorized testing. Device8d8e12ea:
