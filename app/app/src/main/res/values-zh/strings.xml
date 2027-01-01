@@ -1,5 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Wireless ADB pairing（自 values/strings.xml 补齐的缺失键） -->
+    <string name="vivo_chain_warning_title">已在 X300 Ultra 上验证</string>
+    <string name="vivo_chain_warning">已在 OriginOS 17.1.6.41 和 17.1.7.6 上通过 Shark 真机验证。每次开机仅可运行一次；攻击后请重启。仅限自己拥有且可承受丢失的设备使用。</string>
+    <string name="v2502_chain_warning_title">已在 X300 Pro 上验证</string>
+    <string name="v2502_chain_warning">已通过 Shark 真机验证，3/3 次冷启动成功。加载内置的 KernelSU-Next 镜像。每次开机仅可运行一次；攻击后请重启。</string>
+    <string name="v2502w_chain_warning_title">已在 X300 Pro 上验证</string>
+    <string name="v2502w_chain_warning">已在 OriginOS 17.1.13.12 上配合所有受支持的管理器真机验证。每次开机仅可运行一次；攻击后请重启。请先冷启动重启。</string>
+    <string name="wireless_adb_pairing">无线 ADB 配对</string>
+    <string name="wireless_adb_button">无线 ADB</string>
+    <string name="wireless_adb_connected_button">无线 ADB</string>
+    <string name="wireless_adb_pairing_summary">通过无线调试配对；助手可自动输入配对码</string>
+    <string name="pairing_helper_title">配对助手</string>
+    <string name="pairing_helper_enabled">已启用 - 将自动读取配对码</string>
+    <string name="pairing_helper_disabled">已停用 - 点按以启用自动配对</string>
+    <string name="wireless_debugging_pairing_channel">无线调试配对</string>
+    <string name="pairing_alert_channel">配对码</string>
+    <string name="pairing_service_found">已找到配对服务</string>
+    <string name="enter_pairing_code">输入 Android 显示的配对码</string>
+    <string name="pairing_success">配对成功</string>
+    <string name="searching_connect_service">正在搜索 ADB 连接服务…</string>
+    <string name="pairing_failed_retrying">配对失败，正在重试</string>
+    <string name="please_wait_auto_return">请稍候，即将自动返回…</string>
+    <string name="connect_service_not_found">未找到 ADB 连接服务</string>
+    <string name="please_open_app_manually">请手动打开 Shark-en 后重试</string>
+    <string name="stop_search">停止</string>
+    <string name="adb_retry">重试</string>
+    <string name="cannot_find_pairing">无法找到配对服务</string>
+    <string name="pairing_code">配对码</string>
+    <string name="enter_pairing_code_action">输入配对码</string>
+    <string name="searching_pairing_service">正在搜索配对服务…</string>
+    <string name="pairing_service_not_found">未找到配对服务</string>
+    <string name="ensure_wireless_debugging_open">请先在开发者选项中开启无线调试</string>
+    <string name="pairing_in_progress">正在配对…</string>
+    <string name="search_stopped">搜索已停止</string>
+    <string name="pairing_service_not_found_retry">未找到配对服务。是否重试？</string>
+    <string name="pairing_notification_required_title">通知已关闭</string>
+    <string name="pairing_notification_required_message">Shark-en 在通知中显示配对码输入框。请为应用开启通知后重试。</string>
+    <string name="pairing_notification_settings">打开通知设置</string>
     <!-- About / credits -->
     <string name="about_credit_self">Shark-en（本项目）</string>
     <string name="about_code_self">项目自研代码</string>
