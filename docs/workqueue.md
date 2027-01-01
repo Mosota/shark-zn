@@ -10565,6 +10565,35 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 10:00 JST Jan1 2027 patrol + own-side: no activity, waits only
+
+- Scope 09:00:27-10:00:15 JST (first live read10:00:15). Open Issue1:
+  #282 c3,enhancement; openPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN. #282 snapshot equal09:00. No new
+  issues/PRs/comments/reviewcomments/reviews/updated/closed in period.
+  Current open normal comments7; no actionable own-side task.
+- main=originbb97f2893ea3baa0afc98f1a1696dd6b35049229; android-build
+  53062507947 completed/success. Latest Shark-en_2.6.20 unchanged.
+  No Shark-en device work.
+- #282 fix02f702e is on main and device-verified; remains open until a
+  published release includes it (owner release decision pending,no ETA
+  promised). PR#253 still awaits author3/3 clean-boot evidence (PR not
+  subject to48h close). #276 closed;no other open issue.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical,ahead0/behind0;
+  release0,tag0,openPR0,open issues0; MPL-2.0. Same SHA as existing
+  review,no new commit/profile/validation. Assessment unchanged:
+  strongest future OP16 fallback candidate for R&D, but still lacks3
+  consecutive clean-boot successes and a proper profile plan; per-boot
+  LKO not distributed. MPL-2.0 file-level obligations and GPL-2.0-only/
+  Shark-en GPL-3.0 concern remain watch-only;no code imported/no device
+  test.
+
 ### 09:30 JST Jan1 2027 own-side check: no new activity; #282 awaiting release
 
 - Live check09:30:03; scope since09:00:27. Open Issue#282 c3,
