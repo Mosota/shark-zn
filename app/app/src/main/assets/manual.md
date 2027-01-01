@@ -1,29 +1,29 @@
-# Shark-en User Manual
+# Shark-zn User Manual
 
-Shark-en drives the on-device 98260 exploit as shell through Stellar or Shizuku to load the manager LKM. On first use, complete authorization first, then jailbreak with one tap.
+Shark-zn drives the on-device 98260 exploit as shell through Stellar or Shizuku to load the manager LKM. On first use, complete authorization first, then jailbreak with one tap.
 
-> Shark-en matches the exact full `uname -r` to a known exploit profile. Device names are not an allowlist. The README's verified-device table records tested configurations; other devices or regional variants sharing a mapped kernel may try that profile **at their own risk**. Known untested collisions show an **Untested device profile** warning and require confirmation before One-click root. Unknown kernel releases remain unsupported. New device-specific validation is not offered.
+> Shark-zn matches the exact full `uname -r` to a known exploit profile. Device names are not an allowlist. The README's verified-device table records tested configurations; other devices or regional variants sharing a mapped kernel may try that profile **at their own risk**. Known untested collisions show an **Untested device profile** warning and require confirmation before One-click root. Unknown kernel releases remain unsupported. New device-specific validation is not offered.
 
-> The seven manager options are app-wide; availability is profile-specific. All CVE61157-family profiles can attempt untested managers with warning: the generic OnePlus 12 helper consumes its package argument, and the nine device-specific variants use separate manager-aware runners for non-KernelSU choices. KernelSU keeps the original verified runner on those nine variants. The generic profile's verified set is KernelSU/FinaSU/BakaSU; other CVE61157 variants are verified with KernelSU only. An untested choice shows **Untested manager**, requires confirmation before One-click root, and skips auto-root-on-boot. A combination is promoted to verified only after three consecutive clean-boot successes are reported with per-boot logs, manager version/backend, and Shark-en version. Shark-en 2.6.8 had a defect where these variant choices still ran KernelSU; use KernelSU on those profiles with 2.6.8. CPH2841 remains KernelSU/KernelSU Next only; the older X300 Pro `CVE61258_X300PRO` chain remains bundled KernelSU-Next only; Dynamic Switching remains limited to supported kernels.
+> The seven manager options are app-wide; availability is profile-specific. All CVE61157-family profiles can attempt untested managers with warning: the generic OnePlus 12 helper consumes its package argument, and the nine device-specific variants use separate manager-aware runners for non-KernelSU choices. KernelSU keeps the original verified runner on those nine variants. The generic profile's verified set is KernelSU/FinaSU/BakaSU; other CVE61157 variants are verified with KernelSU only. An untested choice shows **Untested manager**, requires confirmation before One-click root, and skips auto-root-on-boot. A combination is promoted to verified only after three consecutive clean-boot successes are reported with per-boot logs, manager version/backend, and Shark-zn version. Shark-zn 2.6.8 had a defect where these variant choices still ran KernelSU; use KernelSU on those profiles with 2.6.8. CPH2841 remains KernelSU/KernelSU Next only; the older X300 Pro `CVE61258_X300PRO` chain remains bundled KernelSU-Next only; Dynamic Switching remains limited to supported kernels.
 
 ## Quick Start
 
 1. Install the ROOT manager of your choice first (KernelSU / FinaSU / KernelSU Next / BakaSU / SukiSU Ultra / SukiSU Nova / YukiSU); **KernelSU Next CI builds are not supported yet**.
-2. Start and activate the **Stellar (recommended)** or **Shizuku** service through **wireless debugging or adb**, and grant Shark-en the permission.
-3. Return to the Shark-en home page and tap "One-Tap Jailbreak", then wait for the success log; consider it successful when you see `DONE`, `SU_ID_RC=0` and `uid=0(root)`.
+2. Start and activate the **Stellar (recommended)** or **Shizuku** service through **wireless debugging or adb**, and grant Shark-zn the permission.
+3. Return to the Shark-zn home page and tap "One-Tap Jailbreak", then wait for the success log; consider it successful when you see `DONE`, `SU_ID_RC=0` and `uid=0(root)`.
 4. On success the manager is launched automatically; when the corresponding switches are enabled it also disables security pop-ups and loads **SUSFS** (6.18/6.12 branches; 6.12 uses `libsusfs_guard_lkm_612.so`) or **VFS** (6.18.21 only).
 5. If the log shows **MODULE NOT LOADED**, there is no need to reboot the device — just try the jailbreak again.
 6. Every time you enter the app it checks for updates automatically: Gitee Releases first, GitHub as fallback; when a new version is found a dialog appears, and you can download it directly and hand it to the system installer. You can also tap "Check for updates" manually on the "About" page.
 
 ## Wireless ADB Pairing (no PC)
 
-Shark-en can use Android's Wireless debugging as the privileged backend, so no PC, Stellar, or Shizuku is required after pairing.
+Shark-zn can use Android's Wireless debugging as the privileged backend, so no PC, Stellar, or Shizuku is required after pairing.
 
 1. Make sure **Wireless debugging** is enabled in Developer options.
-2. In Shark-en, tap **Wireless ADB**. If prompted, enable the **Shark-en pairing helper** under Accessibility.
+2. In Shark-zn, tap **Wireless ADB**. If prompted, enable the **Shark-zn pairing helper** under Accessibility.
 3. In Settings, tap **Pair device with pairing code** and leave the pairing dialog visible.
-4. With the pairing helper enabled, Shark-en reads the six-digit code from the Settings dialog and submits it automatically. If the helper is disabled, expand the **Pairing service found** notification and enter the code there instead.
-5. Keep the pairing dialog in the foreground until Shark-en returns to the app. The pairing notifications disappear after success.
+4. With the pairing helper enabled, Shark-zn reads the six-digit code from the Settings dialog and submits it automatically. If the helper is disabled, expand the **Pairing service found** notification and enter the code there instead.
+5. Keep the pairing dialog in the foreground until Shark-zn returns to the app. The pairing notifications disappear after success.
 
 The pairing helper only observes `com.android.settings`. It does not read other apps or open a network port.
 
@@ -32,9 +32,9 @@ The pairing helper only observes `com.android.settings`. It does not read other 
 If USB debugging is available, a PC can start the privileged shell without Wireless debugging pairing.
 
 1. Connect USB, enable **USB debugging**, and authorize the PC.
-2. Keep Shark-en installed; the app may stay in the background.
-3. From the Shark-en repository, run `tools/wired-adb.sh`.
-4. Open Shark-en. The status card changes to **Shizuku authorized**, and One-click root works over the wired connection.
+2. Keep Shark-zn installed; the app may stay in the background.
+3. From the Shark-zn repository, run `tools/wired-adb.sh`.
+4. Open Shark-zn. The status card changes to **Shizuku authorized**, and One-click root works over the wired connection.
 
 The script runs `ShellServer` as the shell user through `app_process`. It is a normal shell process and does not write partitions.
 
@@ -59,7 +59,7 @@ Each kernel version has its own K source file and `libk<version>.so`; there is n
 - **Log**: live streaming log of the current run. Use the top-right **Share / Export log** action to send the complete live log as a text file.
 - **History**: one `.log` is saved per run; tap an entry to see the full text, swipe left on an entry to reveal the "Export" button and share it with other apps.
 - **About**: version number, check for updates, source code / join the community / report an issue entries, as well as the dependency list generated by AboutLibraries (shows the version and license per library, tap to see details) and the full text of the open-source licenses bundled offline in the APK (GPL-3.0, NOTICE, Apache-2.0, MIT, GPL-2.0, MPL-2.0).
-- **Extended features -> Droidspaces support** (6.18.21 only): tapping "Download module" fetches the latest release of `Droidspaces-LKM` on GitHub, and after confirmation downloads the module zip; the file is saved to `Download/Shark-en/`, after which you go to the KernelSU manager under "Modules -> Install" and select that file to flash. The module is not bundled in the APK.
+- **Extended features -> Droidspaces support** (6.18.21 only): tapping "Download module" fetches the latest release of `Droidspaces-LKM` on GitHub, and after confirmation downloads the module zip; the file is saved to `Download/Shark-zn/`, after which you go to the KernelSU manager under "Modules -> Install" and select that file to flash. The module is not bundled in the APK.
 - **ROOT manager -> Dynamic Switching** (6.18.21 / 6.12.69 / 6.12.38 / 6.12.58 / 6.12.23; not supported on 6.6.118, 6.6.127 or the vivo X300 Pro / X300 Ultra chains): once selected, run once on a clean boot and `libksud_universal.so` loads the universal KSU LKM (initially KernelSU, embedding both the 6.18/6.12 KMI KOs). After loading, the "Manager hot switching" item appears in extended features, where you can switch among KernelSU / KernelSU-Next / BakaSU / SukiSU / SukiSU Nova / YukiSU / FinaSU without rebooting or re-jailbreaking; reopen the target manager app after switching.
 
 ## Troubleshooting
@@ -77,7 +77,7 @@ Each kernel version has its own K source file and `libk<version>.so`; there is n
 | `LATE_LOAD_FAIL` | The module did not appear within the time limit; check the ksud output in the log, confirm the manager version matches, then retry directly. |
 | `EXIT=13` (`page event ids not found` / `votes=0`) | Turn off every toggle under Developer options -> **System trace**, reboot, then run again. The ftrace ring buffer was too busy to find the page-event pairs. |
 | `[calib] timers=0` / `PROBE_SLIDE ... aligned=0` | The build predates the KASLR-alignment fix for Issue #6. Update to 2.5.1-en.3 or newer; it is not an unsupported-device error. |
-| Wireless ADB pairing shows no code field | Enable notifications for Shark-en. The code input is a notification; if notifications or the `Pairing code` channel are disabled, Shark-en shows a settings prompt instead. |
+| Wireless ADB pairing shows no code field | Enable notifications for Shark-zn. The code input is a notification; if notifications or the `Pairing code` channel are disabled, Shark-zn shows a settings prompt instead. |
 | High memory use after a run | The probe trace can leave ftrace enlarged. The app restores `tracing_on=0` / `buffer_size_kb=1` after a successful run; if it was skipped, do it manually with root. |
 | Kernel panic/reboot | An inherent risk of the 98260 race; reboot and run again. |
 | Manager does not see root after a successful run, or a Zygisk/mount module is not active | Enable **Soft reboot after rooting** once. This restarts Android's zygote/userspace while keeping the kernel module loaded, so temporary root survives. Leave it off otherwise. |
@@ -86,7 +86,7 @@ Each kernel version has its own K source file and `libk<version>.so`; there is n
 
 **Soft reboot** runs `setprop ctl.restart zygote`. It restarts Android's
 userspace, not the kernel, so KernelSU and the temporary root stay loaded.
-There is no separate button: enable the switch, then run One-click root; Shark-en
+There is no separate button: enable the switch, then run One-click root; Shark-zn
 restarts zygote automatically after a successful run (or after the configured
 delay).
 
@@ -109,7 +109,7 @@ without running the root chain. It is useful when reporting a device that is
 rejected during calibration:
 
 ```bash
-adb shell "cd /data/app/*/com.shark.kty-*/lib/arm64 && ./libk66118.so probe"
+adb shell "cd /data/app/*/com.shark.zn-*/lib/arm64 && ./libk66118.so probe"
 ```
 
 Use the library that matches the kernel (`libk61269.so`, `libk61258.so`,

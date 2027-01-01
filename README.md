@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/images/app-icon.png" width="56" height="56" align="absmiddle" alt="Shark-en"> Shark-en</h1>
+<h1 align="center"><img src="docs/images/app-icon.png" width="56" height="56" align="absmiddle" alt="Shark-zn"> Shark-zn</h1>
 
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
@@ -21,7 +21,7 @@
 > [!WARNING]
 > **Known instability — Find X9 Ultra 17.0.2.300 / CPH2841 (and kernel-matched PMA110 / PMA120)**
 >
-> Shark-en 2.6.8 includes the CPH2841 profile for kernel
+> Shark-zn 2.6.8 includes the CPH2841 profile for kernel
 > `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` and is released as Stable,
 > but the CVE-2026-99491 path still has an intermittent, unexplained
 > full-device reboot. It reproduced with KernelSU Next, with a later 7-retry
@@ -41,7 +41,7 @@
 > [!WARNING]
 > **Known instability — vivo X300 Pro OriginOS 17.1.13.12 / V2502W**
 >
-> Shark-en 2.6.8 includes the V2502W chain for the vivo X300 Pro on kernel
+> Shark-zn 2.6.8 includes the V2502W chain for the vivo X300 Pro on kernel
 > `6.12.81-android16-6-g653286294e02-abogki584972954-4k` (OriginOS
 > 17.1.13.12.W10). Validation completed 25/28 cold-boot runs overall, not
 > 3/3-clean; one SukiSU Ultra attempt panicked in the wacom write race. Any
@@ -52,7 +52,7 @@
 > **Known instability — OnePlus 13 (PJZ110) 17.0.2.300**
 >
 > The `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` profile
-> is included in Shark-en 2.6.8. It was tested with the 20606 build:
+> is included in Shark-zn 2.6.8. It was tested with the 20606 build:
 > 5 of 6 clean-boot attempts succeeded; run3 auto-rebooted during the
 > `fake_uid` stage and runs4–6 succeeded. The owner accepted this
 > aggregate result on 2026-12-21. This is not a clean 3/3 validation
@@ -64,7 +64,7 @@
 > **Known instability — OnePlus 13 (CPH2649) 17.0.2.300**
 >
 > The `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` profile
-> is included in Shark-en 2.6.8. It was tested on a converted
+> is included in Shark-zn 2.6.8. It was tested on a converted
 > CPH2649 with the 20608 build: 5 of 6 clean-boot attempts succeeded;
 > run1 auto-rebooted during the `fake_uid` stage and runs2–6 succeeded.
 > The owner accepted this aggregate result on 2026-12-21. This is not a
@@ -73,7 +73,7 @@
 > hardware you own and can lose.
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.20.svg" alt="Release"></a>
+  <a href="https://github.com/Mosota/shark-zn/releases"><img src="docs/badges/release-2.6.20.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -81,7 +81,7 @@
   <img src="docs/badges/kernel-2.6.0.svg" alt="Kernel">
 </p>
 
-> **Unofficial English fork of [Yunnijian/Shark](https://github.com/Yunnijian/Shark).**
+> **Chinese-branch fork of [kpgc10kai/Shark-en](https://github.com/kpgc10kai/Shark-en), published as Shark-zn.**
 > Upstream removed its source repository in November 2026 and now publishes
 > binaries and update notes in
 > [Yunnijian/Shark-Releases](https://github.com/Yunnijian/Shark-Releases)
@@ -95,11 +95,12 @@
 > [Switching between the upstream and this fork](#switching-between-the-upstream-and-this-fork)
 > before installing.
 >
-> **This English fork is distributed as `Shark-en` from release 2.5.2 onward.
-> The upstream project remains [Yunnijian/Shark](https://github.com/Yunnijian/Shark);
-> Shark-en is an independent derivative, not an official upstream build.**
+> **This fork is distributed as `Shark-zn` under package `com.shark.zn`
+> (installs alongside upstream Shark-en). The upstream project remains
+> [Yunnijian/Shark](https://github.com/Yunnijian/Shark); Shark-zn is an
+> independent derivative, not an official upstream build.**
 
-Shark-en supports OnePlus, OPPO, Realme, and other devices, with no BL unlock
+Shark-zn supports OnePlus, OPPO, Realme, and other devices, with no BL unlock
 required; all you need to begin is adb shell. Through Stellar or Shizuku, the app
 drives the on-device exploit, gains temporary kernel privileges, then loads the LKM
 for the selected manager, ultimately providing a KernelSU, KernelSU Next, BakaSU,
@@ -120,12 +121,15 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.20)
+## Current stable (2.6.21)
 
-`Shark-en_2.6.20` is the current stable release. Verified devices and exact
+`Shark-zn_2.6.21` is the current stable release. Verified devices and exact
 kernel strings are in [Verified devices](#verified-devices); profiles marked
-verified are stable. Shark-en 2.6.20 improves Wireless ADB reconnection and
-automatic pairing, and retains the 2.6.19 manager warning fix, the 2.6.18
+verified are stable. Shark-zn 2.6.21 builds on 2.6.20 with the new
+app name Shark-zn, package `com.shark.zn`, and the 2.6.21 update-reminder
+fix (dismissing the update dialog for a version no longer repeats the
+full-screen prompt). 2.6.20 improved Wireless ADB reconnection and
+automatic pairing, and retained the 2.6.19 manager warning fix, the 2.6.18
 Untested device warning gate, the 2.6.17 Auto-root on boot fix, and all
 earlier fixes.
 
@@ -256,11 +260,11 @@ earlier fixes.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.20>
+<https://github.com/Mosota/shark-zn/releases/tag/Shark-zn_2.6.21>
 
-Stable 2.6.20 uses versionCode **20620**. Normal stable 2.6.19 and earlier
-install update in place. If you have a test build with versionCode 20620
-or higher, uninstall it before installing 2.6.20.
+Stable 2.6.21 uses versionCode **20621**. This is the first build with the new
+package `com.shark.zn`; it installs alongside upstream Shark-en
+(`com.shark.kty`) and does not share its data.
 
 Do not treat the following as stable: Xiaomi Pad 8, POCO X8 Pro Max, and
 OnePlus Pad Go 2. Do not reuse one device's runner or offsets for another
@@ -446,16 +450,16 @@ auto-root-on-boot. It is at your own risk and no support is promised. A
 combination is officially promoted to verified (and its warning removed)
 only after **three consecutive clean-boot successes** for that
 profile/manager are reported with logs, manager version/backend and
-Shark-en version/versionCode. Until then the warning remains. This applies
+Shark-zn version/versionCode. Until then the warning remains. This applies
 to manager verification, not to the separate device-profile policy above.
 
 Community manager report: SukiSU Nova completed one successful root on the
-Find X9 Ultra (CPH2841) `gb1d12d482d76` build with Shark-en 2.6.2
+Find X9 Ultra (CPH2841) `gb1d12d482d76` build with Shark-zn 2.6.2
 (uid0, Enforcing, Manager started; [#184](https://github.com/kpgc10kai/Shark-en/issues/184)).
 This is a single user report, not a 3/3 validation, and does not change
 the tested manager set for that profile.
 
-User-reported BakaSU timing series on OnePlus 12 `.300` with Shark-en
+User-reported BakaSU timing series on OnePlus 12 `.300` with Shark-zn
 2.6.7: four successes and two failures in six attempts
 ([#228](https://github.com/kpgc10kai/Shark-en/issues/228)). Both failures
 were SELinux-stage `burst hit=0` timeouts (120216ms and 120746ms); one
@@ -464,7 +468,7 @@ time after boot helps, but the wait times were not measured or controlled,
 so this is an unconfirmed observation, not a validation. **KernelSU
 remains recommended; BakaSU remains not recommended for this kernel.**
 
-Manager APKs are not distributed with Shark-en. Normal mode uses the `ksud` inside the
+Manager APKs are not distributed with Shark-zn. Normal mode uses the `ksud` inside the
 installed manager APK, so **install the manager you intend to use first**.
 
 Custom manager additions require verifiable provenance: an official repository or
@@ -492,15 +496,15 @@ uploads and re-uploaded APKs are not accepted. See
   on the next boot.
 - **Wireless ADB pairing, no PC**: Pair over Android's Wireless debugging and run
   the root flow on the loopback ADB connection. With the optional accessibility
-  helper enabled, Shark-en reads the six-digit pairing code from Settings and
+  helper enabled, Shark-zn reads the six-digit pairing code from Settings and
   submits it automatically; otherwise the code can be entered from the pairing
   notification.
 - **Wired ADB activation**: Connect USB and run `tools/wired-adb.sh` to start
-  the privileged shell through ADB. Shark-en detects it as the Shizuku backend, so
+  the privileged shell through ADB. Shark-zn detects it as the Shizuku backend, so
   no Wireless debugging pairing is required.
 - **Auto root on boot**: When enabled, the one-click flow runs after boot and the
   result is shown in the log. The app asks for the "Display over other apps"
-  permission so it can start from the background; allow Shark-en to auto-start in
+  permission so it can start from the background; allow Shark-zn to auto-start in
   your device's battery/settings screen, or it cannot run after a reboot. If the
   previous automatic attempt never finished (a reboot during the flow), the
   option disables itself to avoid a loop.
@@ -532,7 +536,7 @@ uploads and re-uploaded APKs are not accepted. See
   is found, it is downloaded in-app, its SHA-256 and APK signature are verified,
   and it is then handed to the system installer.
 - **Droidspaces support**: On 6.18, the latest `droidspaces_lkm` module can be
-  fetched with one tap and saved to `Download/Shark-en/`, after which it can be flashed
+  fetched with one tap and saved to `Download/Shark-zn/`, after which it can be flashed
   in the KernelSU manager; the app does not bundle this module.
 
 ## Two root methods
@@ -572,13 +576,13 @@ happen on a clean boot with no KSU loaded; hot replacement is not possible once
 ### Wireless ADB pairing
 
 1. Enable **Wireless debugging** in Developer options.
-2. Tap **Wireless ADB** in Shark-en. If the accessibility prompt appears, open
-   Settings and enable **Shark-en pairing helper**.
+2. Tap **Wireless ADB** in Shark-zn. If the accessibility prompt appears, open
+   Settings and enable **Shark-zn pairing helper**.
 3. In Settings, tap **Pair device with pairing code** and keep the dialog open.
 4. The helper reads the six-digit code and submits it automatically. If the helper
    is off or the code cannot be read, expand the **Pairing service found**
    notification and enter the code there.
-5. Wait for Shark-en to return and show **Wireless ADB authorized**. Pairing
+5. Wait for Shark-zn to return and show **Wireless ADB authorized**. Pairing
    notifications are cleared on success.
 
 The helper only observes `com.android.settings`; it does not read other apps or
@@ -590,23 +594,23 @@ When USB debugging is available, a PC can start the privileged shell directly;
 no Wireless debugging pairing is needed.
 
 1. Enable USB debugging and authorize the PC.
-2. Keep Shark-en installed (the app can be in the background).
+2. Keep Shark-zn installed (the app can be in the background).
 3. From this repository, run:
 
 ```bash
 tools/wired-adb.sh
 ```
 
-The script starts `ShellServer` as the shell user through `app_process`. Shark-en
+The script starts `ShellServer` as the shell user through `app_process`. Shark-zn
 detects the Shizuku-compatible binder and shows **Shizuku authorized**; the
 normal root flow then works over the wired connection.
 
 To run it manually:
 
 ```bash
-APK=$(adb shell pm path com.shark.kty | sed -n 's/^package://p' | tr -d '\r')
+APK=$(adb shell pm path com.shark.zn | sed -n 's/^package://p' | tr -d '\r')
 adb shell "CLASSPATH='$APK' setsid app_process /system/bin \
-  --nice-name=shark_shell com.shark.kty.shell.ShellServer \
+  --nice-name=shark_shell com.shark.zn.shell.ShellServer \
   </dev/null >/dev/null 2>&1 &"
 ```
 
@@ -622,12 +626,12 @@ Uninstall the experimental APK before switching to a public release.
 
 ## Project structure
 
-Shark-en consists of the Android app, the on-device exploit runner, and optional kernel modules.
+Shark-zn consists of the Android app, the on-device exploit runner, and optional kernel modules.
 
 ```text
-Shark-en/
+Shark-zn/
 ├── app/                         Android app (Gradle project)
-│   ├── app/src/main/java/com/shark/kty/
+│   ├── app/src/main/java/com/shark/zn/
 │   │   ├── MainActivity.kt      Four tabs, flow control, manager and Extras state
 │   │   ├── UpdateChecker.kt     GitHub update checks
 │   │   ├── HistoryStore.kt      Log persistence, history records
@@ -715,24 +719,23 @@ is built from the frozen v2.6.1 wrapper in `exploit/rust-kplant-legacy`.
 6.18.21 is built separately by `rust-k61821`.
 
 The universal KO and dual-KMI loader are built in
-[KSU-Universal](https://github.com/Yunnijian/KSU-Universal); Shark-en only bundles the
+[KSU-Universal](https://github.com/Yunnijian/KSU-Universal); Shark-zn only bundles the
 compiled `libksud_universal.so`.
 
 ## Switching between the upstream and this fork
 
-This fork and the upstream build share the package name (`com.shark.kty`) but use
-**different signing keys**, so Android refuses to update one over the other:
+This fork uses package `com.shark.zn` while upstream Shark-en uses `com.shark.kty`, so both can be installed side by side. A build with the same package but a different signing key cannot update the other:
 
 ```
 INSTALL_FAILED_UPDATE_INCOMPATIBLE
 ```
 
-To switch in either direction:
+To migrate to the other branch:
 
 1. Back up anything you care about.
 2. Uninstall the current build.
 3. Install the build you want from the matching releases page
-   ([this fork](https://github.com/kpgc10kai/Shark-en/releases) or
+   ([this fork](https://github.com/Mosota/shark-zn/releases) or
    [upstream releases](https://github.com/Yunnijian/Shark-Releases)).
 
 Uninstalling clears the app's settings, the selected manager and extras, and the
@@ -746,7 +749,7 @@ installed alongside this one, but settings and history are not migrated.
 - The first Dynamic Switching load requires a clean boot; afterward, switching
   managers does not require a reboot.
 - Normal mode requires the corresponding manager APK to be installed first; ksud is
-  not bundled with Shark-en.
+  not bundled with Shark-zn.
 - KPM is not enabled yet.
 - CVE-2026-98260 is a race-condition UAF; any run can cause a kernel panic or reboot.
 - The X300 Ultra chain uses CVE-2026-99491, a wacom HID use-after-free; it can
@@ -755,7 +758,7 @@ installed alongside this one, but settings and history are not migrated.
 
 ## Sources and license
 
-- Shark-en's own code is GPL-3.0; see `LICENSE`. Third-party components are listed in `NOTICE`.
+- Shark-zn's own code is GPL-3.0; see `LICENSE`. Third-party components are listed in `NOTICE`.
 - The universal KSU LKM is based on SukiSU Ultra, GPL-3.0.
 - SUSFS guard and Hybrid Mount are GPL-2.0.
 - The CVE-2026-98260 design references the public port by AzirX1337 (MIT).
@@ -766,11 +769,11 @@ installed alongside this one, but settings and history are not migrated.
 ## Community and feedback
 
 - Telegram: <https://t.me/kpgc10kai>
-- GitHub / feedback: <https://github.com/kpgc10kai/Shark-en>
+- GitHub / feedback: <https://github.com/Mosota/shark-zn>
 
 ## Release
 
-- This fork: https://github.com/kpgc10kai/Shark-en/releases
+- This fork: https://github.com/Mosota/shark-zn/releases
 - Upstream releases (binaries only, no source):
   https://github.com/Yunnijian/Shark-Releases
 - Upstream source repository was removed in November 2026. This fork continues
@@ -783,7 +786,7 @@ installed alongside this one, but settings and history are not migrated.
   Older superseded or intermediate builds may still be archived.
 - Superseded, broken or intermediate builds keep a notice page as a
   **pre-release** with the APK removed, so their old links still lead to
-  https://github.com/kpgc10kai/Shark-en/releases/latest
+  https://github.com/Mosota/shark-zn/releases/latest
 - `tools/archive-release.sh` refuses to archive retained tags from `2.5.1-en.6` onward.
 - Archiving is scripted: `tools/archive-release.sh v2.5.1-en.2` removes the
   assets, marks the release as a pre-release, and leaves the latest-download
@@ -818,7 +821,7 @@ installed alongside this one, but settings and history are not migrated.
 | `2.5.1-en.6` | 2.5.1 | YukiSU manager support (`org.rouyashiki.yukisu`); seven manager choices; YukiSU late-load and universal-switch integration |
 | `2.5.1-en.7` | 2.5.1 | HONOR 600 (VKJ-NX9) 6.6.118 profile, verified on-device; `experimental/shellserver` features promoted (YukiSU, SukiSU Nova, wireless ADB); README cleanup and line-ending normalization |
 | `2.5.1-en.8` | 2.5.1 | Xiaomi 18 Pro Max (`madrid`) `6.18.21-g73d8f0bd19e0` profile, verified end to end on-device; `sizeof(task_struct)` is now a per-profile `task_bytes` (5760 here, 5248 on the OnePlus builds) |
-| `2.5.2` | 2.5.2 | Renamed the fork to **Shark-en**; OnePlus 12 (CPH2573) `6.1.157` chain added; Telegram community link; GitHub feedback page; donation links removed |
+| `2.5.2` | 2.5.2 | Renamed the fork to **Shark-zn**; OnePlus 12 (CPH2573) `6.1.157` chain added; Telegram community link; GitHub feedback page; donation links removed |
 
 Each release stamps its own `2.5-en.N` version and is signed with the fork's
 release key. Every release ships the signed APK together with its SHA-256 file.

@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/images/app-icon.png" width="56" height="56" align="absmiddle" alt="Shark-en"> Shark-en</h1>
+<h1 align="center"><img src="docs/images/app-icon.png" width="56" height="56" align="absmiddle" alt="Shark-zn"> Shark-zn</h1>
 
 <p align="center"><b>面向多款 Android 设备的一键临时 root 与管理器切换工具</b></p>
 
@@ -21,7 +21,7 @@
 > [!WARNING]
 > **已知不稳定 —— Find X9 Ultra 17.0.2.300 / CPH2841（以及内核匹配的 PMA110 / PMA120）**
 >
-> Shark-en 2.6.8 包含针对内核
+> Shark-zn 2.6.8 包含针对内核
 > `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` 的 CPH2841 配置（profile），并作为
 > Stable 发布，但 CVE-2026-99491 路径仍然存在间歇性、原因不明的
 > 整机重启。该问题在 KernelSU Next、后续的 7 次重试
@@ -41,7 +41,7 @@
 > [!WARNING]
 > **已知不稳定 —— vivo X300 Pro OriginOS 17.1.13.12 / V2502W**
 >
-> Shark-en 2.6.8 包含 vivo X300 Pro 在内核
+> Shark-zn 2.6.8 包含 vivo X300 Pro 在内核
 > `6.12.81-android16-6-g653286294e02-abogki584972954-4k`（OriginOS
 > 17.1.13.12.W10）上的 V2502W 链。验证总计完成 25/28 次冷启动，并非
 > 3/3 全净；一次 SukiSU Ultra 尝试在 wacom 写入竞争中 panic。任何
@@ -52,7 +52,7 @@
 > **已知不稳定 —— OnePlus 13（PJZ110）17.0.2.300**
 >
 > `6.6.118-android15-8-ge10635625ae9-abogki577807702-4k` 配置（profile）
-> 已包含在 Shark-en 2.6.8 中。它使用 20606 构建测试：
+> 已包含在 Shark-zn 2.6.8 中。它使用 20606 构建测试：
 > 6 次干净启动尝试中 5 次成功；run3 在
 > `fake_uid` 阶段自动重启，runs4–6 成功。机主于
 > 2026-12-21 接受了这一汇总结果。这不是干净的
@@ -64,7 +64,7 @@
 > **已知不稳定 —— OnePlus 13（CPH2649）17.0.2.300**
 >
 > `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k` 配置（profile）
-> 已包含在 Shark-en 2.6.8 中。它在转换的
+> 已包含在 Shark-zn 2.6.8 中。它在转换的
 > CPH2649 上使用 20608 构建测试：6 次干净启动尝试中 5 次成功；
 > run1 在 `fake_uid` 阶段自动重启，runs2–6 成功。
 > 机主于 2026-12-21 接受了这一汇总结果。这不是
@@ -73,7 +73,7 @@
 > 只在你拥有且可以承受损失的硬件上使用。
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.20.svg" alt="Release"></a>
+  <a href="https://github.com/Mosota/shark-zn/releases"><img src="docs/badges/release-2.6.20.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -81,7 +81,7 @@
   <img src="docs/badges/kernel-2.6.0.svg" alt="Kernel">
 </p>
 
-> **[Yunnijian/Shark](https://github.com/Yunnijian/Shark) 的非官方英文分支。**
+> **基于 [kpgc10kai/Shark-en](https://github.com/kpgc10kai/Shark-en) 的中文分支 Shark-zn。**
 > 上游于 2026 年 11 月删除了其源码仓库，目前只在
 > [Yunnijian/Shark-Releases](https://github.com/Yunnijian/Shark-Releases)
 > 发布二进制和更新说明（仅发布，无源码）。
@@ -95,11 +95,11 @@
 > 不提供任何保证。只在你拥有的设备上使用，安装前请阅读
 > [在上游与本分支之间切换](#在上游与本分支之间切换)。
 >
-> **自 2.5.2 版起，本英文分支以 `Shark-en` 名义发布。
+> **本分支以 `Shark-zn` 名义发布，包名 `com.shark.zn`（可与上游 Shark-en 并存）。
 > 上游项目仍是 [Yunnijian/Shark](https://github.com/Yunnijian/Shark)；
-> Shark-en 是独立的衍生项目，不是官方上游构建。**
+> Shark-zn 是独立的衍生项目，不是官方上游构建。**
 
-Shark-en 支持 OnePlus、OPPO、Realme 等设备，无需解锁 BL；
+Shark-zn 支持 OnePlus、OPPO、Realme 等设备，无需解锁 BL；
 开始只需要 adb shell。通过 Stellar 或 Shizuku，应用驱动设备上的漏洞利用，
 获得临时内核权限，然后为所选管理器加载 LKM，
 最终提供 KernelSU、KernelSU Next、BakaSU、
@@ -120,14 +120,11 @@ SukiSU Ultra、SukiSU Nova、YukiSU 或 FinaSU 的 root 环境。
   </tr>
 </table>
 
-## 当前稳定版（2.6.20）
+## 当前稳定版（2.6.21）
 
-`Shark-en_2.6.20` 是当前稳定版。已验证设备与确切的
+`Shark-zn_2.6.21` 是当前稳定版。已验证设备与确切的
 内核字符串见[已验证设备](#已验证设备)；标记为已验证的配置（profile）
-是稳定的。Shark-en 2.6.20 改进了无线 ADB 重连与自动配对，
-并保留了 2.6.19 的管理器警告修复、2.6.18 的
-Untested device 警告门控、2.6.17 的开机自动 root 修复，
-以及所有更早的修复。
+是稳定的。Shark-zn 2.6.21 在 2.6.20 基础上把应用名改为 Shark-zn、包名改为 `com.shark.zn`，并包含 2.6.21 的更新提醒修复（关闭更新弹窗后同一版本不再反复全屏提示）。2.6.20 改进了无线 ADB 重连与自动配对，并保留了 2.6.19 的管理器警告修复、2.6.18 的 Untested device 警告门控、2.6.17 的开机自动 root 修复，以及所有更早的修复。
 
 - **无线 ADB 无需新配对码即可重连**：配对成功后，应用会先重试已保存的
   本地 ADB 端口，包括旧的内存连接看起来仍然连接的情况。如果该端口
@@ -256,11 +253,10 @@ Untested device 警告门控、2.6.17 的开机自动 root 修复，
 
 稳定版下载：
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.20>
+<https://github.com/Mosota/shark-zn/releases/tag/Shark-zn_2.6.21>
 
-稳定版 2.6.20 使用 versionCode **20620**。正常的稳定版 2.6.19 及更早
-版本可原地升级安装。如果你的测试构建 versionCode 为 20620
-或更高，请在安装 2.6.20 之前卸载它。
+稳定版 2.6.21 使用 versionCode **20621**。这是新包名 `com.shark.zn`
+的首个版本，与上游 Shark-en（`com.shark.kty`）可同时安装，不共享数据。
 
 不要把以下设备当作稳定版：Xiaomi Pad 8、POCO X8 Pro Max 与
 OnePlus Pad Go 2。不要把一个设备的 runner 或偏移复用到
@@ -444,18 +440,18 @@ SukiSU Nova、YukiSU 与 FinaSU。**只有当该确切配置（profile）的
 在一键 root 前要求显式确认，并跳过开机自动 root。这是自担风险，
 不承诺支持。一种组合只有在针对该配置/管理器报告了
 **三次连续干净启动成功**（带日志、管理器版本/后端与
-Shark-en 版本/versionCode）之后，
+Shark-zn 版本/versionCode）之后，
 才会正式提升为已验证（并移除警告）。在此之前警告保留。
 这适用于管理器验证，
 不适用于上面单独的设备配置政策。
 
 社区管理器报告：SukiSU Nova 在 Find X9 Ultra（CPH2841）`gb1d12d482d76`
-构建上用 Shark-en 2.6.2 完成了一次成功 root
+构建上用 Shark-zn 2.6.2 完成了一次成功 root
 （uid0、Enforcing、管理器启动；
 [#184](https://github.com/kpgc10kai/Shark-en/issues/184)）。
 这是单一用户报告，不是 3/3 验证，也不改变该配置的已测试管理器集合。
 
-用户报告的 BakaSU 时长序列：OnePlus 12 `.300` 用 Shark-en
+用户报告的 BakaSU 时长序列：OnePlus 12 `.300` 用 Shark-zn
 2.6.7，六次尝试中四次成功、两次失败
 （[#228](https://github.com/kpgc10kai/Shark-en/issues/228)）。两次失败
 都是 SELinux 阶段的 `burst hit=0` 超时（120216ms 与 120746ms）；
@@ -464,7 +460,7 @@ Shark-en 版本/versionCode）之后，
 但等待时间未经测量或控制，因此这是未经证实的观察，不是验证。
 **仍推荐 KernelSU；BakaSU 对该内核仍不推荐。**
 
-管理器 APK 不随 Shark-en 分发。普通模式使用已安装管理器 APK 内的 `ksud`，
+管理器 APK 不随 Shark-zn 分发。普通模式使用已安装管理器 APK 内的 `ksud`，
 因此**请先安装你打算使用的管理器**。
 
 自定义管理器的添加需要可验证的来源：官方仓库或
@@ -493,15 +489,15 @@ Shark-en 版本/versionCode）之后，
   临时 root 在重启后消失；下次开机再运行一次即可。
 - **无线 ADB 配对，无需电脑**：通过 Android 的无线调试配对，并在回环
   ADB 连接上运行 root 流程。启用可选的无障碍辅助程序后，
-  Shark-en 从设置中读取六位配对码并自动提交；
+  Shark-zn 从设置中读取六位配对码并自动提交；
   否则可以从配对通知中输入配对码。
 - **有线 ADB 激活**：连接 USB 并运行 `tools/wired-adb.sh`，通过 ADB 启动
-  特权 shell。Shark-en 会把它识别为 Shizuku 后端，因此无需
+  特权 shell。Shark-zn 会把它识别为 Shizuku 后端，因此无需
   无线调试配对。
 - **开机自动 root**：启用后，开机后自动运行一键流程，结果
   显示在日志中。应用会请求“显示在其他应用上层”权限，
   以便从后台启动；请在设备的电池/设置界面允许
-  Shark-en 自启动，否则重启后它无法运行。
+  Shark-zn 自启动，否则重启后它无法运行。
   如果上一次自动尝试从未完成（流程中重启），
   该选项会自行禁用以避免循环。
 - **七种管理器选择**：直接从 Root 管理器下拉菜单选择 KernelSU、
@@ -531,7 +527,7 @@ Shark-en 版本/versionCode）之后，
   在应用内下载，校验其 SHA-256 与 APK 签名，
   然后交给系统安装器。
 - **Droidspaces 支持**：在 6.18 上，可以一键获取最新的
-  `droidspaces_lkm` 模块并保存到 `Download/Shark-en/`，
+  `droidspaces_lkm` 模块并保存到 `Download/Shark-zn/`，
   随后可在 KernelSU 管理器中刷入；
   应用不捆绑该模块。
 
@@ -572,13 +568,13 @@ Shark-en 版本/versionCode）之后，
 ### 无线 ADB 配对
 
 1. 在开发者选项中启用**无线调试**。
-2. 在 Shark-en 中点按**无线 ADB**。如果出现无障碍提示，请打开
-   设置并启用 **Shark-en pairing helper**。
+2. 在 Shark-zn 中点按**无线 ADB**。如果出现无障碍提示，请打开
+   设置并启用 **Shark-zn pairing helper**。
 3. 在设置中点按**使用配对码配对设备**并保持对话框打开。
 4. 辅助程序读取六位配对码并自动提交。如果辅助程序
    关闭或无法读取配对码，请展开**发现配对服务**通知，
    在其中输入配对码。
-5. 等待 Shark-en 返回并显示**无线 ADB 已授权**。配对
+5. 等待 Shark-zn 返回并显示**无线 ADB 已授权**。配对
    通知在成功后会被清除。
 
 辅助程序只观察 `com.android.settings`；它不读取其他应用，
@@ -590,23 +586,23 @@ Shark-en 版本/versionCode）之后，
 无需无线调试配对。
 
 1. 启用 USB 调试并授权电脑。
-2. 保持 Shark-en 已安装（应用可以在后台）。
+2. 保持 Shark-zn 已安装（应用可以在后台）。
 3. 在本仓库目录下运行：
 
 ```bash
 tools/wired-adb.sh
 ```
 
-该脚本通过 `app_process` 以 shell 用户启动 `ShellServer`。Shark-en
+该脚本通过 `app_process` 以 shell 用户启动 `ShellServer`。Shark-zn
 检测到 Shizuku 兼容的 binder 并显示**Shizuku 已授权**；
 普通 root 流程随后即可通过有线连接工作。
 
 手动运行：
 
 ```bash
-APK=$(adb shell pm path com.shark.kty | sed -n 's/^package://p' | tr -d '\r')
+APK=$(adb shell pm path com.shark.zn | sed -n 's/^package://p' | tr -d '\r')
 adb shell "CLASSPATH='$APK' setsid app_process /system/bin \
-  --nice-name=shark_shell com.shark.kty.shell.ShellServer \
+  --nice-name=shark_shell com.shark.zn.shell.ShellServer \
   </dev/null >/dev/null 2>&1 &"
 ```
 
@@ -622,12 +618,12 @@ versionCode，无法覆盖安装在实验性构建之上。
 
 ## 项目结构
 
-Shark-en 由 Android 应用、设备上的漏洞利用 runner，以及可选的内核模块组成。
+Shark-zn 由 Android 应用、设备上的漏洞利用 runner，以及可选的内核模块组成。
 
 ```text
-Shark-en/
+Shark-zn/
 ├── app/                         Android 应用（Gradle 项目）
-│   ├── app/src/main/java/com/shark/kty/
+│   ├── app/src/main/java/com/shark/zn/
 │   │   ├── MainActivity.kt      四个标签页、流程控制、管理器与附加选项状态
 │   │   ├── UpdateChecker.kt     GitHub 更新检查
 │   │   ├── HistoryStore.kt      日志持久化、历史记录
@@ -715,24 +711,24 @@ cargo build --release --target aarch64-linux-android \
 6.18.21 由 `rust-k61821` 单独构建。
 
 通用 KO 与双 KMI 加载器在
-[KSU-Universal](https://github.com/Yunnijian/KSU-Universal) 中构建；Shark-en 只捆绑编译好的
+[KSU-Universal](https://github.com/Yunnijian/KSU-Universal) 中构建；Shark-zn 只捆绑编译好的
 `libksud_universal.so`。
 
 ## 在上游与本分支之间切换
 
-本分支与上游构建共享包名（`com.shark.kty`），但使用
-**不同的签名密钥**，因此 Android 拒绝用一个覆盖更新另一个：
+本分支包名为 `com.shark.zn`，上游 Shark-en 为 `com.shark.kty`，两者包名不同，可同时安装、互不影响。
+同一个包名用不同签名密钥构建时不能相互覆盖更新：
 
 ```
 INSTALL_FAILED_UPDATE_INCOMPATIBLE
 ```
 
-向任一方向切换时：
+迁移到另一条分支时：
 
 1. 备份你在意的任何内容。
 2. 卸载当前构建。
 3. 从对应的发布页安装你想要的构建
-   （[本分支](https://github.com/kpgc10kai/Shark-en/releases)或
+   （[本分支](https://github.com/Mosota/shark-zn/releases)或
    [上游发布](https://github.com/Yunnijian/Shark-Releases)）。
 
 卸载会清除应用的设置、所选管理器与附加选项，以及
@@ -746,7 +742,7 @@ INSTALL_FAILED_UPDATE_INCOMPATIBLE
 - Dynamic Switching 的首次加载需要干净启动；之后切换
   管理器无需重启。
 - 普通模式需要先安装对应的管理器 APK；ksud 不
-  随 Shark-en 捆绑。
+  随 Shark-zn 捆绑。
 - KPM 尚未启用。
 - CVE-2026-98260 是竞态条件 UAF；任何一次运行都可能引发内核 panic 或重启。
 - X300 Ultra 链使用 CVE-2026-99491，一个 wacom HID use-after-free；它也可能
@@ -755,7 +751,7 @@ INSTALL_FAILED_UPDATE_INCOMPATIBLE
 
 ## 来源与许可
 
-- Shark-en 自身代码为 GPL-3.0；见 `LICENSE`。第三方组件列于 `NOTICE`。
+- Shark-zn 自身代码为 GPL-3.0；见 `LICENSE`。第三方组件列于 `NOTICE`。
 - 通用 KSU LKM 基于 SukiSU Ultra，GPL-3.0。
 - SUSFS 守护与 Hybrid Mount 为 GPL-2.0。
 - CVE-2026-98260 的设计参考了 AzirX1337 的公开移植（MIT）。
@@ -766,11 +762,11 @@ INSTALL_FAILED_UPDATE_INCOMPATIBLE
 ## 社区与反馈
 
 - Telegram：<https://t.me/kpgc10kai>
-- GitHub / 反馈：<https://github.com/kpgc10kai/Shark-en>
+- GitHub / 反馈：<https://github.com/Mosota/shark-zn>
 
 ## 发布
 
-- 本分支：https://github.com/kpgc10kai/Shark-en/releases
+- 本分支：https://github.com/Mosota/shark-zn/releases
 - 上游发布（仅二进制，无源码）：
   https://github.com/Yunnijian/Shark-Releases
 - 上游源码仓库已于 2026 年 11 月删除。本分支从最后一次同步的
@@ -783,7 +779,7 @@ INSTALL_FAILED_UPDATE_INCOMPATIBLE
   更早的被取代或中间构建可能仍被归档。
 - 被取代、损坏或中间的构建保留一个 **pre-release** 通知页并移除 APK，
   这样其旧链接仍然指向
-  https://github.com/kpgc10kai/Shark-en/releases/latest
+  https://github.com/Mosota/shark-zn/releases/latest
 - `tools/archive-release.sh` 拒绝归档 `2.5.1-en.6` 起保留的 tag。
 - 归档是脚本化的：`tools/archive-release.sh v2.5.1-en.2` 会移除
   资产、把 release 标记为 pre-release，
@@ -818,7 +814,7 @@ INSTALL_FAILED_UPDATE_INCOMPATIBLE
 | `2.5.1-en.6` | 2.5.1 | YukiSU 管理器支持（`org.rouyashiki.yukisu`）；七种管理器选择；YukiSU 延迟加载与通用切换集成 |
 | `2.5.1-en.7` | 2.5.1 | HONOR 600（VKJ-NX9）6.6.118 配置（profile），设备上已验证；`experimental/shellserver` 特性转正（YukiSU、SukiSU Nova、无线 ADB）；README 清理与行尾规范化 |
 | `2.5.1-en.8` | 2.5.1 | Xiaomi 18 Pro Max（`madrid`）`6.18.21-g73d8f0bd19e0` 配置（profile），设备上端到端验证；`sizeof(task_struct)` 现在是每配置（profile）的 `task_bytes`（此处 5760，OnePlus 构建 5248） |
-| `2.5.2` | 2.5.2 | 分支更名为 **Shark-en**；新增 OnePlus 12（CPH2573）`6.1.157` 链；Telegram 社区链接；GitHub 反馈页；移除捐赠链接 |
+| `2.5.2` | 2.5.2 | 分支更名为 **Shark-zn**；新增 OnePlus 12（CPH2573）`6.1.157` 链；Telegram 社区链接；GitHub 反馈页；移除捐赠链接 |
 
 每个发布都打上自己的 `2.5-en.N` 版本号，并用分支的发布密钥签名。
 每个发布都附带签名 APK 及其 SHA-256 文件。

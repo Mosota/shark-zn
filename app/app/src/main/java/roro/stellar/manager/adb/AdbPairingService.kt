@@ -23,7 +23,7 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import com.shark.kty.R
+import com.shark.zn.R
 import roro.stellar.manager.StellarSettings
 import kotlin.getValue
 import androidx.core.content.edit
@@ -613,7 +613,7 @@ class AdbPairingService : Service() {
     }
 
     private fun navigateToStarter(port: Int) {
-        val intent = Intent(this, com.shark.kty.MainActivity::class.java).apply {
+        val intent = Intent(this, com.shark.zn.MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra("adb_pairing_port", port)
         }
@@ -741,7 +741,7 @@ class AdbPairingService : Service() {
         PendingIntent.getActivity(
             this,
             0,
-            Intent(this, com.shark.kty.MainActivity::class.java).apply {
+            Intent(this, com.shark.zn.MainActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             },
             if (atLeast31)

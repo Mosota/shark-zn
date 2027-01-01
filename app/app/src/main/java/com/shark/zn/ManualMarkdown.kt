@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.shark.zn
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll

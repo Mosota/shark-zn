@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.shark.zn
 
 import android.content.Context
 import android.content.pm.PackageManager

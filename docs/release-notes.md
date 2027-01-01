@@ -1,12 +1,25 @@
-Shark-en is the English derivative of [Yunnijian/Shark](https://github.com/Yunnijian/Shark).
-It is an independent fork, not an official upstream build.
+Shark-zn is a Chinese-branch derivative of [Yunnijian/Shark](https://github.com/Yunnijian/Shark).
+It follows kpgc10kai/Shark-en and is an independent fork, not an official upstream build.
 
 - English documentation and English UI strings (Chinese kept in `values-zh`)
 - Signed with the fork's own release key, so future releases update in place
-- Package `com.shark.kty` (installs alongside the old `com.pyb110.onekey` build)
+- Package `com.shark.zn` (installs alongside upstream Shark-en `com.shark.kty`)
 
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
+
+## What's new in 2.6.21
+
+Shark-zn 2.6.21 is the renamed Chinese fork. It carries the 2.6.20 code base
+and renames the app and package:
+
+- App name: **Shark-zn**
+- Package: `com.shark.zn` (was `com.shark.kty`); `libstarter.so` and the
+  ShellServer entry point follow the new package.
+- In-app update checks and project links point at `Mosota/shark-zn`.
+- Includes the 2.6.21 update-reminder fix from Shark-en: dismissing the
+  update dialog for a version no longer repeats the full-screen prompt on
+  every start/resume.
 
 ## What's new in 2.6.20
 

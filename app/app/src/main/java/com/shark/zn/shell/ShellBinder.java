@@ -1,4 +1,4 @@
-package com.shark.kty.shell;
+package com.shark.zn.shell;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;

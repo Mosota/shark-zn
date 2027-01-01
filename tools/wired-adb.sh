@@ -3,7 +3,7 @@
 #
 # Requirements:
 #   - USB debugging enabled and the PC authorized
-#   - Shark installed (package com.shark.kty)
+#   - Shark installed (package com.shark.zn)
 #   - the Shark app running in the foreground or background
 #
 # This starts the Shizuku-compatible ShellServer as the shell user. Shark
@@ -18,12 +18,12 @@ if [ -n "$serial" ]; then
 fi
 
 adb "${adb_args[@]}" wait-for-device
-if ! adb "${adb_args[@]}" shell pm path com.shark.kty >/dev/null 2>&1; then
-    echo "com.shark.kty is not installed" >&2
+if ! adb "${adb_args[@]}" shell pm path com.shark.zn >/dev/null 2>&1; then
+    echo "com.shark.zn is not installed" >&2
     exit 1
 fi
 
-apk=$(adb "${adb_args[@]}" shell pm path com.shark.kty | sed -n 's/^package://p' | tr -d '\r' | head -n 1)
+apk=$(adb "${adb_args[@]}" shell pm path com.shark.zn | sed -n 's/^package://p' | tr -d '\r' | head -n 1)
 if [ -z "$apk" ]; then
     echo "could not resolve the Shark APK path" >&2
     exit 1
@@ -31,7 +31,7 @@ fi
 
 echo "starting ShellServer from $apk"
 adb "${adb_args[@]}" shell \
-    "CLASSPATH='$apk' setsid app_process /system/bin --nice-name=shark_shell com.shark.kty.shell.ShellServer </dev/null >/dev/null 2>&1 &"
+    "CLASSPATH='$apk' setsid app_process /system/bin --nice-name=shark_shell com.shark.zn.shell.ShellServer </dev/null >/dev/null 2>&1 &"
 
 sleep 1
 if adb "${adb_args[@]}" shell pidof shark_shell >/dev/null 2>&1; then

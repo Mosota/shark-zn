@@ -1,4 +1,4 @@
-package com.shark.kty
+package com.shark.zn
 
 import android.Manifest
 import android.content.Intent
@@ -188,7 +188,7 @@ import com.itos.coui.topappbar.TopAppBar
 import com.itos.coui.topappbar.TopAppBarButton
 import android.content.Context
 
-private const val PROJECT_URL = "https://github.com/kpgc10kai/Shark-en"
+private const val PROJECT_URL = "https://github.com/Mosota/shark-zn"
 private const val UPDATE_DEFERRED_VERSION_PREF = "deferred_update_version"
 
 private data class LicenseText(
@@ -216,7 +216,7 @@ private data class LocalLicense(
 
 private val localLicenses = listOf(
     LocalLicense(
-        "Shark-en (this project)",
+        "Shark-zn (this project)",
         "Project's own code",
         "GPL-3.0",
         "licenses/GPL-3.0.txt",
@@ -628,7 +628,7 @@ class MainActivity : ComponentActivity() {
                     tab == AppTab.ABOUT && aboutPage == AboutPage.LICENSES ->
                         AppTopBar(stringResource(R.string.licenses), onBack = { aboutPage = AboutPage.HOME })
                     else -> AppTopBar(
-                        title = if (tab == AppTab.HOME) "Shark-en" else stringResource(tab.labelRes),
+                        title = if (tab == AppTab.HOME) "Shark-zn" else stringResource(tab.labelRes),
                         large = tab == AppTab.HOME,
                         actions = if (tab == AppTab.LOGS) {
                             {
@@ -2147,7 +2147,7 @@ class MainActivity : ComponentActivity() {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Shark-en log ${entry.startTime}")
+                    putExtra(Intent.EXTRA_SUBJECT, "Shark-zn log ${entry.startTime}")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 runCatching {
@@ -2166,7 +2166,7 @@ class MainActivity : ComponentActivity() {
         }
         lifecycleScope.launch(Dispatchers.IO) {
             val dir = File(cacheDir, "export").apply { mkdirs() }
-            val out = File(dir, "shark-en-live-log-${System.currentTimeMillis()}.txt")
+            val out = File(dir, "shark-zn-live-log-${System.currentTimeMillis()}.txt")
             out.writeText(text)
             val uri = runCatching {
                 FileProvider.getUriForFile(
@@ -2183,7 +2183,7 @@ class MainActivity : ComponentActivity() {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Shark-en live log")
+                    putExtra(Intent.EXTRA_SUBJECT, "Shark-zn live log")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 runCatching {
@@ -2259,14 +2259,14 @@ class MainActivity : ComponentActivity() {
                         ) {
                             Image(
                                 painter = painterResource(R.mipmap.ic_launcher_foreground),
-                                contentDescription = "Shark-en",
+                                contentDescription = "Shark-zn",
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .padding(6.dp)
                             )
                         }
                         Text(
-                            text = "Shark-en",
+                            text = "Shark-zn",
                             kind = CouiTextKind.SectionTitle,
                             color = colors.title
                         )
@@ -2721,7 +2721,7 @@ class MainActivity : ComponentActivity() {
                 Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
             )
         }.getOrNull() ?: return false
-        val target = "$packageName/com.shark.kty.PairingAccessibilityService"
+        val target = "$packageName/com.shark.zn.PairingAccessibilityService"
         return enabled.split(':').any { it.equals(target, ignoreCase = true) }
     }
 

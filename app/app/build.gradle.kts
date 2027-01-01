@@ -17,7 +17,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shark.kty"
+    namespace = "com.shark.zn"
     compileSdk {
         version = release(37) {
             minorApiLevel = 0
@@ -25,12 +25,12 @@ android {
     }
     buildToolsVersion = "37.0.0"
     defaultConfig {
-        applicationId = "com.shark.kty"
+        applicationId = "com.shark.zn"
         minSdk = 33
         targetSdk = 37
         // CI stamps the release tag so the in-app updater can compare versions.
-        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 20620
-        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.6.20"
+        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 20621
+        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.6.21"
         buildConfigField(
             "boolean",
             "ALLOW_EXPERIMENTAL_PROFILES",

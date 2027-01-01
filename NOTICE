@@ -109,7 +109,7 @@ profile-switch module described in entry 9.
             (manager/src/main/kotlin/roro/stellar/manager/adb,
              manager/src/main/jni/adb_pairing.cpp, manager/src/main/jni/starter.cpp)
     License: MPL-2.0 (full text: app/src/main/assets/licenses/MPL-2.0.txt)
-    Used: ADB protocol/pairing core under app/src/main/java/com/shark/kty/adb,
+    Used: ADB protocol/pairing core under app/src/main/java/com/shark/zn/adb,
           with local modifications (package rename, Conscrypt reflection,
           English integration). The modified source stays in this repository;
           the original is available at the link above.
