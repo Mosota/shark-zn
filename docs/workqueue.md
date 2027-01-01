@@ -10565,6 +10565,30 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 16:30 JST Jan1 2027 own-side check: no new activity; .302 evidence caveat
+
+- Live16:30:05 JST; scope since16:00:15. Open Issue#282 c3,
+  enhancement unchanged; openPR#253 c4,needs-info,reviews0,
+  reviewcomments0,MERGEABLE/CLEAN (list read transient UNKNOWN; REST
+  confirmed). Period: no new issues/PRs/comments/reviewcomments/reviews/
+  updates/closed. No actionable Shark-en own-side code task.
+- main=origin80e9094fdb00a017c380b1c303215715a4c3a56f; android-build
+  53104032700 completed/success. Latest Shark-en_2.6.20 unchanged.
+- Waiting:#282 fix02f702e is on main+device-verified; open until owner
+  release decision / next published release (no ETA). PR#253 awaits
+  author3/3 clean-boot evidence (not subject to48h close). #276 closed.
+- OP16 .302 assessment correction from this conversation: the boot failure
+  is first-hand actual evidence (also already recorded in this file's
+  2026-12-25 unit2 entry: after update to PYB110_17.0.2.302, patching
+  gbl-root-hawi1.1.28/qmcs before reboot led to black/no ADB/no fastboot).
+  Upstream XingChenRS/qc-hawi-customloader issue#4's statement that no
+  new TA code-hash check was found is a static, untested opinion; it does
+  not show .302 is safe. Practical assessment: .302 has an unexplained
+  boot failure with no proven recovery path and should not be treated as
+  safe or tested for these patchers. Keymaster RPMB unlock alone also does
+  not unlock fastboot, so it is not a recovery guarantee. No new device
+  action/flash/test was performed.
+
 ### 16:00 JST Jan1 2027 patrol: no activity, waits only
 
 - Scope 15:00:15-16:00:15 JST. Open Issue1:#282 c3,enhancement unchanged
