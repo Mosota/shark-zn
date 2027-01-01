@@ -10565,6 +10565,42 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 19:00 JST Jan1 2027 patrol: #285 new-device request triaged, no other activity
+
+- Scope 18:00:15-19:00:17 JST. Current open Issue1:#282 c3,enhancement;
+  snapshot equal18:00. Open PR1:#253 c4,needs-info,reviews0,reviewcomments0,
+  MERGEABLE/CLEAN. Period: new Issue1 (#285), normal comments1 (our
+  closure notice), reviewcomments0,reviews0,PR updates0,finished/closed1
+  (#285). Current open normal comments7 (3 issue+4 PR).
+- #285 `Requesting support for iQOO 15 CN` (author naibesalatanat-svg,
+  created09:26:24Z, body only a kernel version and external offsets link)
+  was a new-device request. Already triaged during18:30 check: one short
+  English closure comment8277990617 at09:30:26Z, `wontfix`, closed
+  NOT_PLANNED09:30:29Z; locked=true after Lock closed issues53119592391
+  success. #285 now c1,closed,not_planned. No support promised, no
+  external linked data adopted, no device test. Full snapshot saved as
+  issue285-closed.json.
+- main=origin6f386976978959fcbc23f618a042ac1f006ba66b; android-build
+  53119634869 completed/success. Latest Shark-en_2.6.20 unchanged.
+  Current Open Issue#282 fix02f702e is on main+device-verified; remains
+  open until owner release decision / next published release (no ETA).
+  PR#253 awaits author3/3 clean-boot evidence (not subject to48h close).
+  #276 closed; the16:30 record retains the firsthand OP16 .302 caveat.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0;
+  latest scheduled Sync upstream52953899384 success,no dispatch needed.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical,upstream dated
+  2026-12-22T18:46:13Z; release0,tag0,openPR0,open issues0; MPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: strongest future OP16 fallback candidate for R&D,
+  but still lacks3 consecutive clean-boot successes and a proper profile
+  plan; per-boot LKO not distributed. MPL-2.0 file-level obligations and
+  GPL-2.0-only/Shark-en GPL-3.0 concern remain watch-only;no code
+  imported/no device test.
+
 ### 18:30 JST Jan1 2027 own-side check + new-device triage: #285 closed
 
 - At the18:30 scheduled own-side live check (18:30:06 JST), a new Issue
