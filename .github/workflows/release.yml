@@ -1,4 +1,5 @@
 name: release
+# zh fork (2027-01-02): release tags are Shark-zn_*
 
 on:
   push:
